@@ -34,12 +34,14 @@
         .game-full-bg {
             position: fixed; inset: 0; width: 100vw; height: 100vh;
             z-index: 1; transition: background 0.6s ease, filter 0.6s ease;
-            background: radial-gradient(circle at 22% 18%, #4d3726 0%, #1d1519 62%, #141118 100%);
-        }
-        .game-full-bg::after {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(18, 14, 22, 0.36) 0%, rgba(34, 25, 24, 0.25) 100%);
-            z-index: 2;
+            background-color: #3d2c20;
+            background-image:
+                linear-gradient(135deg, rgba(44, 34, 30, 0.38) 0%, rgba(28, 22, 26, 0.48) 100%),
+                url('./bg-corridor.webp'),
+                radial-gradient(circle at 22% 18%, #8c6244 0%, #4b3429 55%, #2a1e23 100%);
+            background-size: cover, cover, cover;
+            background-position: center, center, center;
+            background-repeat: no-repeat;
         }
         .game-container {
             width: 100%; max-width: 1040px; padding: 20px;
@@ -630,7 +632,7 @@
             return scenes[themeKey] || scenes.daily;
         }
 
-        // ─── 4. 4 週（28 天）主線情境（融入社會工作管理面向，精簡自然） ───
+        // ─── 4. 4 週（28 天）主線情境（精簡為 3 個具社工管理與策略差異的選項） ───
         const weeklyMajorEvents = {
             1: {
                 phase: "第 1 週 · 薪資與工時",
@@ -665,16 +667,6 @@
                             state.health -= 10;
                             floatText("工作日均工時 +1.5h", "warn", e);
                             pushLog("正面衝突保住薪資，但後續被指派較多高耗能舊案。");
-                            nextStep();
-                        }
-                    },
-                    {
-                        text: "委屈簽字配合：怕影響考核含淚簽署，每月實拿薪資 -$3,000",
-                        resolve: (e) => {
-                            state.salary -= 3000;
-                            state.health -= 8;
-                            floatText("實拿薪資 -$3,000", "down", e);
-                            pushLog("簽署回捐同意書，本月實拿薪資減少 $3,000。");
                             nextStep();
                         }
                     }
@@ -718,16 +710,6 @@
                             pushLog("配合先刷卡後趕工，並留存實際工時軌跡。");
                             nextStep();
                         }
-                    },
-                    {
-                        text: "默默無償趕工：不吭聲自己扛到深夜才走，身心與工時雙雙承壓",
-                        resolve: (e) => {
-                            state.avgHours += 2.0;
-                            state.health -= 12;
-                            floatText("身心健康 -12%", "down", e);
-                            pushLog("未提出負荷調整，獨自超時趕工至深夜。");
-                            nextStep();
-                        }
                     }
                 ]
             },
@@ -765,16 +747,6 @@
                             addItemUnique("夜間違法派工紀錄");
                             floatText("留存夜間派工紀錄", "warn", e);
                             pushLog("完成夜間危機協作處遇，並留存夜間派工紀錄。");
-                            nextStep();
-                        }
-                    },
-                    {
-                        text: "單獨衝去現場：硬著頭皮一個人趕過去安撫到半夜，隔天照常上班",
-                        resolve: (e) => {
-                            state.avgHours += 1.5;
-                            state.health -= 15;
-                            floatText("身心健康 -15%", "down", e);
-                            pushLog("單獨涉險處理高危機現場，身心高度緊繃。");
                             nextStep();
                         }
                     }
@@ -816,15 +788,6 @@
                             pushLog("因重大個案衝擊出現替代創傷反應，請假就醫調適。");
                             nextStep();
                         }
-                    },
-                    {
-                        text: "簽字獨自扛責：相信高層承諾簽下檢討書，隔天卻成為對外唯一追究對象",
-                        resolve: (e) => {
-                            state.health -= 20;
-                            floatText("身心健康 -20%", "down", e);
-                            pushLog("簽下個人疏失檢討書，承受沉重輿論與心理壓力。");
-                            nextStep();
-                        }
                     }
                 ]
             },
@@ -861,12 +824,6 @@
                         resolve: () => {
                             state.salary += 20000;
                             endGame("compromise");
-                        }
-                    },
-                    {
-                        text: "缺乏準備硬碰硬破局：未備妥紀錄也未尋求支援，調解陷入僵局後身心俱疲離職",
-                        resolve: () => {
-                            endGame("burnout");
                         }
                     }
                 ]
@@ -1292,6 +1249,10 @@
             document.getElementById('endingScreen').classList.remove('hidden');
             document.body.classList.remove('dizzy-mode', 'danger-border');
             document.body.style.backgroundColor = "#ede3d4";
+            const bgLayer = document.getElementById('gameBgLayer');
+            if (bgLayer) {
+                bgLayer.style.background = "radial-gradient(circle at 50% 20%, #fffaf0 0%, #e6d7c3 78%)";
+            }
 
             document.getElementById('endSalary').innerText = `$${state.salary.toLocaleString()}`;
             document.getElementById('endHours').innerText = `${state.avgHours.toFixed(1)} h / 工作日`;
