@@ -85,7 +85,7 @@
             background: linear-gradient(135deg, rgba(255, 254, 250, 0.94) 0%, rgba(252, 246, 238, 0.97) 100%);
             border: 3px solid #2c2520; border-radius: 28px 12px 32px 16px; 
             padding: 44px 36px 32px 36px; position: relative; display: flex; flex-direction: column; 
-            justify-content: space-between; min-height: 420px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            justify-content: space-between; min-height: 440px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
             box-shadow: 0 30px 70px rgba(19,15,22,0.4);
             transform: rotate(-0.4deg);
         }
@@ -94,34 +94,52 @@
             background: linear-gradient(135deg, #e11d48, #be123c); 
             color: white; padding: 6px 24px; border-radius: 12px 6px; 
             font-size: 0.92rem; font-weight: 700; letter-spacing: 1px; 
-            box-shadow: 4px 4px 0px #2c2520; border: 2px solid #2c2520;
+            box-shadow: 4px 4px 0px #2c2520; border: 2px solid #2c2520; z-index: 20;
+        }
+        /* ─── 【重大情境專屬插畫框】支援零上傳內建插畫 + 本地 WebP 自動替換 ─── */
+        .event-scene-banner {
+            width: calc(100% - 74px);
+            height: 152px;
+            border-radius: 16px 8px 18px 10px;
+            border: 2.5px solid #2c2520;
+            box-shadow: 4px 4px 0px #2c2520;
+            margin-bottom: 18px;
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            position: relative;
+            transition: opacity 0.35s ease, transform 0.35s ease;
         }
         .dialogue-text { 
-            font-size: 1.12rem; font-weight: 700; line-height: 2.1; color: #1e1512; 
-            padding-right: 84px; text-align: justify; letter-spacing: 0.8px;
+            font-size: 1.08rem; font-weight: 700; line-height: 2.0; color: #1e1512; 
+            padding-right: 76px; text-align: justify; letter-spacing: 0.7px;
             white-space: pre-line;
         }
-        .options-container { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+        .dialogue-text.has-banner {
+            padding-right: 8px;
+        }
+        .options-container { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
         
         /* ─── 【不對稱動漫風】硬派選項按鈕樣式 ─── */
         .option-btn { 
             background: linear-gradient(135deg, #ffffff 0%, #fffdf4 100%);
             border: 3px solid #2c2520; color: #2c2520; 
-            padding: 18px 26px; border-radius: 16px 32px 14px 28px; cursor: pointer; text-align: left; 
-            font-size: 1.02rem; font-weight: 700; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            box-shadow: 6px 6px 0px #2c2520; margin-bottom: 12px; width: 100%; display: block; line-height: 1.5;
+            padding: 16px 24px; border-radius: 16px 32px 14px 28px; cursor: pointer; text-align: left; 
+            font-size: 1.0rem; font-weight: 700; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            box-shadow: 6px 6px 0px #2c2520; margin-bottom: 10px; width: 100%; display: block; line-height: 1.5;
             font-family: inherit;
         }
         .option-btn:hover { 
             background: linear-gradient(135deg, #fffdf4 0%, #fff9e6 100%);
             border-color: #be123c; color: #be123c; box-shadow: 10px 10px 0px #be123c; 
-            transform: scale(1.025) rotate(-0.8deg) translate(-2px, -2px);
+            transform: scale(1.02) rotate(-0.6deg) translate(-2px, -2px);
         }
         
         .inline-calendar-card {
             position: absolute; top: 20px; right: 24px; background: #fff; border: 2px solid #2c2520;
             border-radius: 10px; width: 56px; height: 60px; display: flex; flex-direction: column;
-            overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.18); transform: rotate(2deg);
+            overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.18); transform: rotate(2deg); z-index: 20;
         }
         .inline-calendar-card.flip-anim { animation: calendarFlip 0.6s cubic-bezier(0.25, 0.8, 0.25, 1.25); }
         @keyframes calendarFlip {
@@ -135,7 +153,11 @@
         .inline-calendar-num { font-size: 1.15rem; color: #1e293b; }
         
         .sidebar { display: flex; flex-direction: column; gap: 16px; }
-        .side-card { background: var(--bg-card); border: 3px solid #2c2520; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 192px; box-shadow: var(--shadow-game); }
+        .side-card { background: var(--bg-card); border: 3px solid #2c2520; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 192px; box-shadow: var(--shadow-game); transition: box-shadow 0.35s ease, border-color 0.35s ease; }
+        .side-card.log-flash {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.45), var(--shadow-game);
+        }
         .side-card-title { font-size: 0.82rem; color: var(--color-muted); border-bottom: 1px solid rgba(62,50,45,0.1); padding-bottom: 8px; font-weight: 700; letter-spacing: 0.5px; }
         
         /* ─── FFXIV 經典網格化卡通圖鑑背包 UI ─── */
@@ -174,6 +196,91 @@
             white-space: nowrap;
             transform: translateX(-50%);
             animation: statusFloatBadge 3.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* ─── 【黑底文字過場遮罩與收入行動日誌飛行特效】 ─── */
+        .black-interlude-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9500;
+            background: rgba(11, 9, 14, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 28px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.38s ease;
+        }
+        .black-interlude-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+            cursor: pointer;
+        }
+        .interlude-card {
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+        .interlude-day-badge {
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(245, 158, 11, 0.65);
+            background: rgba(245, 158, 11, 0.14);
+            color: #fbbf24;
+            font-size: 0.86rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        .interlude-text {
+            font-size: 1.24rem;
+            font-weight: 700;
+            line-height: 2.0;
+            color: #f1f5f9;
+            letter-spacing: 0.8px;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+        }
+        .interlude-meta {
+            font-size: 0.86rem;
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+        .flying-log-ghost {
+            position: fixed;
+            z-index: 9800;
+            background: #1c1917;
+            color: #fef3c7;
+            border: 2px solid #f59e0b;
+            border-radius: 14px;
+            padding: 12px 18px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            max-width: 340px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+            pointer-events: none;
+            line-height: 1.5;
+            transform-origin: center center;
+            transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.72s ease;
+        }
+        .log-entry-new {
+            animation: logHighlight 1.6s ease;
+            border-left: 3px solid #f59e0b;
+            padding-left: 6px;
+            margin-bottom: 4px;
+        }
+        @keyframes logHighlight {
+            0% { background-color: rgba(245, 158, 11, 0.32); color: #1e1512; }
+            100% { background-color: transparent; }
         }
 
         body.dizzy-mode { animation: dizzyShake 3s infinite; }
@@ -235,8 +342,8 @@
                 grid-template-columns: 1fr !important; display: flex; flex-direction: column; gap: 16px;
             }
             .dialogue-box { 
-                height: 480px !important; 
-                min-height: 480px !important;
+                height: auto !important;
+                min-height: 490px !important;
                 padding: 36px 18px 20px 18px !important; 
                 border-radius: 24px 12px 28px 14px !important;
                 display: flex !important; 
@@ -245,12 +352,18 @@
                 position: relative !important;
                 transform: none !important;
             }
+            .event-scene-banner {
+                width: calc(100% - 54px) !important;
+                height: 118px !important;
+                margin-top: 6px !important;
+                margin-bottom: 12px !important;
+            }
             .dialogue-text { 
-                font-size: 1.02rem !important; 
-                line-height: 1.85 !important; 
+                font-size: 1.0rem !important; 
+                line-height: 1.82 !important; 
                 padding-right: 0px !important; 
-                margin-top: 14px !important;
-                letter-spacing: 0.6px !important; 
+                margin-top: 10px !important;
+                letter-spacing: 0.5px !important; 
                 flex: 1 !important;
                 overflow-y: auto !important;
                 text-align: justify !important;
@@ -295,6 +408,9 @@
             .bag-grid-container {
                 grid-template-columns: repeat(4, 1fr) !important; max-height: 140px;
             }
+            .interlude-text {
+                font-size: 1.05rem;
+            }
         }
 
         @media (max-height: 500px) and (orientation: landscape) {
@@ -308,6 +424,7 @@
             .pie-chart-box { width: 24px; height: 24px; }
             .main-stage { display: grid !important; grid-template-columns: 1.8fr 1fr !important; gap: 12px; flex-direction: row !important; }
             .dialogue-box { height: auto !important; min-height: 260px !important; padding: 28px 16px 16px 16px; }
+            .event-scene-banner { height: 92px !important; margin-bottom: 8px !important; }
             .dialogue-text { font-size: 0.98rem; line-height: 1.6; }
             .option-btn { padding: 10px 14px; font-size: 0.88rem; margin-bottom: 6px; }
             .side-card { min-height: 120px; padding: 10px; }
@@ -317,6 +434,16 @@
 </head>
 <body id="gameBody">
     <div id="gameBgLayer" class="game-full-bg"></div>
+
+    <!-- 黑底文字過場遮罩（未選擇之非重大日過場與日誌收錄動畫） -->
+    <div id="blackInterludeOverlay" class="black-interlude-overlay" onclick="fastForwardInterlude()">
+        <div id="interludeCard" class="interlude-card">
+            <div id="interludeDayBadge" class="interlude-day-badge">DAY 04 · 日常消耗紀錄</div>
+            <div id="interludeText" class="interlude-text"></div>
+            <div id="interludeMeta" class="interlude-meta">身心健康 -2% · 即將自動寫入行動日誌（點擊可略過）</div>
+        </div>
+    </div>
+
     <div class="game-container">
         <div id="homeScreen" class="screen-panel">
             <h1 style="font-size: 1.6rem; text-align: center; margin-bottom: 22px; font-weight: 700; color: #b45309; line-height: 1.4;">是人，是工具？更是工具人！──社工的勞動權益之路</h1>
@@ -354,6 +481,7 @@
                         <div class="inline-calendar-top"></div>
                         <div class="inline-calendar-body"><span class="inline-calendar-prefix">Day</span><span id="calendarDayLabel" class="inline-calendar-num">01</span></div>
                     </div>
+                    <div id="eventSceneBanner" class="event-scene-banner hidden"></div>
                     <div id="dialogueText" class="dialogue-text"></div>
                     <div id="optionsContainer" class="options-container"></div>
                 </div>
@@ -362,7 +490,7 @@
                         <div class="side-card-title">🎒 蒐證物品欄 (FFXIV 規格) (<span id="bagCount">0</span>/6)</div>
                         <div id="bagContent" class="bag-grid-container"></div>
                     </div>
-                    <div class="side-card">
+                    <div id="logSideCard" class="side-card">
                         <div class="side-card-title">📝 即時行動日誌</div>
                         <div id="logContent" style="font-size: 0.8rem; color: var(--color-muted); overflow-y: auto; line-height: 1.65; max-height: 220px;"><div style="font-style: italic; color: #a0aec0;">[ 💼 尚未打卡上班，日誌未啟動... ]</div></div>
                     </div>
@@ -410,7 +538,7 @@
             });
         })();
 
-        let state = { currentDay: 1, health: 100, avgHours: 8.0, salary: 38898, awaken: 0, evidence: [], log: [] };
+        let state = { currentDay: 1, health: 100, avgHours: 8.0, salary: 38898, awaken: 0, evidence: [], log: [], nonMajorCount: 0 };
         let isTyping = false;
         let typingTimer = null;
         let currentFullText = "";
@@ -449,6 +577,49 @@
                 desc: "頂住高壓排擠，集結全機構基層夥伴暗中蓋章按印的勞資爭議調解聯合抵抗陣線連署書。", 
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%23ec4899'><path d='M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z'/></svg>` 
             }
+        };
+
+        // ─── 3. 13 個重大情境專屬插畫庫（零上傳純內建向量場景 + 支援本地 event-X.webp 自動替換） ───
+        function makeSceneIllustration(c1, c2, accent, tag, title, subtitle, emoji) {
+            const svg = `<svg xmlns='${SVG_NS}' width='760' height='220' viewBox='0 0 760 220'>
+                <defs>
+                    <linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'>
+                        <stop offset='0%' stop-color='${c1}'/>
+                        <stop offset='100%' stop-color='${c2}'/>
+                    </linearGradient>
+                    <pattern id='dots' width='22' height='22' patternUnits='userSpaceOnUse'>
+                        <circle cx='3' cy='3' r='1.4' fill='${accent}' fill-opacity='0.18'/>
+                    </pattern>
+                </defs>
+                <rect width='760' height='220' fill='url(%23bg)'/>
+                <rect width='760' height='220' fill='url(%23dots)'/>
+                <circle cx='665' cy='40' r='110' fill='${accent}' fill-opacity='0.14'/>
+                <circle cx='85' cy='195' r='90' fill='${accent}' fill-opacity='0.12'/>
+                <rect x='26' y='24' width='136' height='28' rx='14' fill='${accent}'/>
+                <text x='94' y='43' text-anchor='middle' fill='#ffffff' font-family='sans-serif' font-size='13' font-weight='900' letter-spacing='1'>${tag}</text>
+                <text x='28' y='108' fill='%231e1512' font-family='sans-serif' font-size='27' font-weight='900'>${title}</text>
+                <text x='28' y='146' fill='%23574640' font-family='sans-serif' font-size='15' font-weight='700'>${subtitle}</text>
+                <line x1='28' y1='172' x2='470' y2='172' stroke='${accent}' stroke-width='3' stroke-dasharray='8 6' stroke-opacity='0.55'/>
+                <rect x='552' y='28' width='168' height='164' rx='26' fill='%23ffffff' fill-opacity='0.88' stroke='${accent}' stroke-width='3.5'/>
+                <text x='636' y='132' text-anchor='middle' font-size='78'>${emoji}</text>
+            </svg>`;
+            return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+        }
+
+        const eventIllustrations = {
+            1:  makeSceneIllustration('#fef3c7', '#fde68a', '#d97706', 'EVENT 01 · 薪資回捐', '「共體時艱」的樂捐同意書', '公積金名義下的變相減薪與勞動基準紅線', '💸'),
+            3:  makeSceneIllustration('#ffedd5', '#fed7aa', '#ea580c', 'EVENT 03 · 評鑑防責', '三千字防衛性檢討報告', '1999 投訴壓力與無止盡的行政文書自保戰', '📑'),
+            5:  makeSceneIllustration('#e0f2fe', '#bae6fd', '#0284c7', 'EVENT 05 · 核銷困境', '門牌與公務車牌同框佐證', '公部門防弊核銷規定與個案隱私信任的拉扯', '📸'),
+            8:  makeSceneIllustration('#fef9c3', '#fef08a', '#ca8a04', 'EVENT 08 · 評鑑造假', '直接服務全面停擺趕工', '修改個案日誌與無薪佈置會場的指標演戲', '📕'),
+            11: makeSceneIllustration('#fee2e2', '#fecaca', '#dc2626', 'EVENT 11 · 職安危機', '隻身訪視高風險酗酒案主', '缺乏防護裝備與督導口頭指示的風險現場', '🚨'),
+            14: makeSceneIllustration('#ede9fe', '#ddd6fe', '#7c3aed', 'EVENT 14 · 執照加給', '考取社工師證照的同工不同酬', '責任全包卻零加給的薪資結構與工會諮詢', '🎓'),
+            17: makeSceneIllustration('#f3e8ff', '#e9d5ff', '#9333ea', 'EVENT 17 · 替代創傷', '深夜焦慮失眠與雙手發抖', '長期承接重案情緒後急需啟動的自我照顧', '🧠'),
+            20: makeSceneIllustration('#dbeafe', '#bfdbfe', '#2563eb', 'EVENT 20 · 隱形工時', '看得到卻用不到的過期補休', '深夜自主加班與系統登入日誌的數位軌跡', '⏱️'),
+            22: makeSceneIllustration('#dcfce7', '#bbf7d0', '#059669', 'EVENT 22 · 專案勞檢', '17:30 準時下班的完美假出勤表', '面對勞動檢查員時的簽名演戲或軌跡揭露', '🕵️'),
+            24: makeSceneIllustration('#ffe4e6', '#fecdd3', '#e11d48', 'EVENT 24 · 職場孤立', '週會公開影射與死角爛帳派案', '敵意工作環境下的冷暴力蒐證與反制籌碼', '🎙️'),
+            26: makeSceneIllustration('#fae8ff', '#f5d0fe', '#c026d3', 'EVENT 26 · 休假界線', '週六深夜十點的群組 Tag 召喚', '「社工要有大愛」的道德規訓與職安法界線', '📱'),
+            28: makeSceneIllustration('#fce7f3', '#fbcfe8', '#db2777', 'EVENT 28 · 集體串聯', '「機構倒閉小孩去哪」的勒索', '突破同儕道德顧慮、簽下基層抗爭連署書', '📜'),
+            29: makeSceneIllustration('#ecfdf5', '#a7f3d0', '#047857', 'FINAL · 爭議調解', '月底勞資爭議調解庭前夕', '成為沉默的齒輪，或帶齊鐵證正面迎戰體制', '⚖️')
         };
 
         function addEvidenceUnique(itemName) {
@@ -549,10 +720,16 @@
             setTimeout(() => el.remove(), 3300);
         }
 
-        function pushLog(txt) {
-            state.log.unshift(`[第${state.currentDay}天] ${txt}`);
+        function pushLog(txt, highlightNew = false) {
+            state.log.unshift({ day: state.currentDay, text: txt, isNew: highlightNew });
             const box = document.getElementById('logContent');
-            if (box) { box.innerHTML = state.log.map(l => `<div>${l}</div>`).join(''); }
+            if (box) {
+                box.innerHTML = state.log.map((l, idx) => {
+                    const cls = (idx === 0 && l.isNew) ? ' class="log-entry-new"' : '';
+                    return `<div${cls}>[第${l.day}天] ${l.text}</div>`;
+                }).join('');
+                box.scrollTop = 0;
+            }
         }
 
         function updateStatus() {
@@ -841,6 +1018,22 @@
             triggerEvent(1);
         }
 
+        function setSceneBanner(day) {
+            const banner = document.getElementById('eventSceneBanner');
+            const textEl = document.getElementById('dialogueText');
+            if (!banner) return;
+
+            if (eventIllustrations[day]) {
+                banner.classList.remove('hidden');
+                if (textEl) textEl.classList.add('has-banner');
+                // 優先支援本地 event-{day}.webp，無檔時無縫降級為內建專屬向量插畫
+                banner.style.backgroundImage = `url('event-${day}.webp'), url("${eventIllustrations[day]}")`;
+            } else {
+                banner.classList.add('hidden');
+                if (textEl) textEl.classList.remove('has-banner');
+            }
+        }
+
         function triggerEvent(day) {
             updateStatus();
             if (state.health <= 0) {
@@ -865,6 +1058,7 @@
                 document.getElementById('calendarDayLabel').innerText = day < 10 ? `0${day}` : day;
             }
             if (timelineEvents[day]) {
+                setSceneBanner(day);
                 const ev = timelineEvents[day];
                 document.getElementById('speakerTag').innerText = ev.speaker;
                 typeWriter(ev.text, 'dialogueText', () => {
@@ -882,20 +1076,119 @@
                     });
                 });
             } else {
-                showOverlay();
+                // 非重大事件日：第 1 次（第 2 天）觸發選擇，之後每累計跳過 6 個非重大日觸發一次（第 13、25 天）
+                state.nonMajorCount++;
+                const shouldPromptChoice = (state.nonMajorCount === 1) || ((state.nonMajorCount - 1) % 7 === 0);
+                if (shouldPromptChoice) {
+                    setSceneBanner(null);
+                    showOverlay();
+                } else {
+                    playBlackInterlude(day);
+                }
             }
+        }
+
+        // ─── 4. 黑底文字過場 + 飛入行動日誌動畫引擎 ───
+        let interludeTimer = null;
+        let currentInterludeData = null;
+
+        function playBlackInterlude(day) {
+            const idx = Math.floor(Math.random() * continuousDamages.length);
+            const rawText = continuousDamages[idx];
+            state.health -= 2;
+            updateStatus();
+
+            if (state.health <= 0) {
+                endGame("collapse");
+                return;
+            }
+
+            const overlay = document.getElementById('blackInterludeOverlay');
+            const card = document.getElementById('interludeCard');
+            const badge = document.getElementById('interludeDayBadge');
+            const textEl = document.getElementById('interludeText');
+
+            const dayStr = day < 10 ? `0${day}` : `${day}`;
+            badge.innerText = `DAY ${dayStr} · 日常血汗紀錄`;
+            textEl.innerText = rawText;
+            card.style.opacity = "1";
+            card.style.transform = "scale(1)";
+            overlay.classList.add('active');
+
+            currentInterludeData = { day, rawText, finished: false };
+
+            clearTimeout(interludeTimer);
+            interludeTimer = setTimeout(() => {
+                completeInterludeToLog();
+            }, 1900);
+        }
+
+        function fastForwardInterlude() {
+            if (currentInterludeData && !currentInterludeData.finished) {
+                clearTimeout(interludeTimer);
+                completeInterludeToLog();
+            }
+        }
+
+        function completeInterludeToLog() {
+            if (!currentInterludeData || currentInterludeData.finished) return;
+            currentInterludeData.finished = true;
+
+            const overlay = document.getElementById('blackInterludeOverlay');
+            const textEl = document.getElementById('interludeText');
+            const logBox = document.getElementById('logContent');
+            const logCard = document.getElementById('logSideCard');
+
+            const sourceRect = textEl.getBoundingClientRect();
+            const targetRect = logBox ? logBox.getBoundingClientRect() : { left: window.innerWidth - 200, top: 320, width: 160, height: 60 };
+
+            // 建立飛入行動日誌的文字分身
+            const ghost = document.createElement('div');
+            ghost.className = 'flying-log-ghost';
+            ghost.innerText = `📝 [第${currentInterludeData.day}天] ${currentInterludeData.rawText}`;
+            ghost.style.left = `${Math.max(16, sourceRect.left + sourceRect.width / 2 - 170)}px`;
+            ghost.style.top = `${Math.max(40, sourceRect.top)}px`;
+            document.body.appendChild(ghost);
+
+            // 關閉黑底過場遮罩
+            overlay.classList.remove('active');
+
+            const deltaX = (targetRect.left + targetRect.width / 2) - (sourceRect.left + sourceRect.width / 2);
+            const deltaY = (targetRect.top + 24) - sourceRect.top;
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    ghost.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.28)`;
+                    ghost.style.opacity = '0.15';
+                });
+            });
+
+            const savedText = currentInterludeData.rawText;
+            setTimeout(() => {
+                ghost.remove();
+                pushLog(savedText, true);
+                if (logCard) {
+                    logCard.classList.add('log-flash');
+                    setTimeout(() => logCard.classList.remove('log-flash'), 800);
+                }
+                nextStep();
+            }, 680);
         }
 
         function showOverlay() {
             const idx = Math.floor(Math.random() * continuousDamages.length);
-            document.getElementById('speakerTag').innerText = "日常血汗消耗";
+            const isFirstChoice = (state.nonMajorCount === 1);
+            document.getElementById('speakerTag').innerText = isFirstChoice ? "日常配置（首次規劃）" : "階段日常重心配置";
             state.health -= 3;
             updateStatus();
             if (state.health <= 0) {
                 endGame("collapse");
                 return;
             }
-            const mainText = continuousDamages[idx] + "\n\n⏱️ 【日常時間配置】今天高壓案量依舊，下班前的核心空檔你決定拿來做什麼？";
+            const cadenceHint = isFirstChoice
+                ? "⏱️ 【日常時間配置】在日復一日的瑣碎消耗中，你決定這段期間下班前的核心空檔要優先投入在哪裡？（之後每累計 6 個日常日才會再次調整重心）"
+                : "⏱️ 【週期重心檢視】又熬過了六天高壓日常，接下來這段期間的核心空檔你決定怎麼配置？";
+            const mainText = continuousDamages[idx] + "\n\n" + cadenceHint;
             
             typeWriter(mainText, 'dialogueText', () => {
                 const container = document.getElementById('optionsContainer');
@@ -903,40 +1196,43 @@
                 
                 const opt1 = document.createElement('button');
                 opt1.className = 'option-btn';
-                opt1.innerText = "🚗 密集家訪並狂補『防衛性處遇紀錄』以防出事（平均工時 ▼ 0.4h / 健康度 ▼ 3%）";
+                opt1.innerText = "🚗 密集家訪並狂補『防衛性處遇紀錄』以防出事（平均工時 ▼ 0.6h / 健康度 ▼ 4%）";
                 opt1.onclick = (e) => {
                     e.stopPropagation();
                     if (isTyping) return;
-                    state.avgHours = Math.max(8.0, state.avgHours - 0.4);
-                    state.health -= 3;
+                    state.avgHours = Math.max(8.0, state.avgHours - 0.6);
+                    state.health -= 4;
                     floatText("防責文書進度推進 ▲", "up", e);
                     floatText("肉體勞累消耗 ▼", "down", e);
+                    pushLog("集中火力清理家訪與防衛性處遇紀錄，平均工時下降。");
                     nextStep();
                 };
                 
                 const opt2 = document.createElement('button');
                 opt2.className = 'option-btn';
-                opt2.innerText = "📝 參與專業進修，改善個案處遇與方案品質（每月實拿薪資 ▲ $450 / 健康度 ▼ 2%）";
+                opt2.innerText = "📝 參與專業進修，改善個案處遇與方案品質（每月實拿薪資 ▲ $2,200 / 健康度 ▼ 3%）";
                 opt2.onclick = (e) => {
                     e.stopPropagation();
                     if (isTyping) return;
-                    state.salary += 450;
-                    state.health -= 2;
+                    state.salary += 2200;
+                    state.health -= 3;
                     floatText("專業知能與方案品質 ▲", "up", e);
                     floatText("研習精神內耗 ▼", "down", e);
+                    pushLog("利用空檔持續進修累積高階資歷，專業價值與預期待遇大幅提升。");
                     nextStep();
                 };
                 
                 const opt3 = document.createElement('button');
                 opt3.className = 'option-btn';
-                opt3.innerText = "🧘 用工會喘息資源請假看諮商（身心健康度 ▲ 8% / 工時 ▲ 0.5h）";
+                opt3.innerText = "🧘 用工會喘息資源請假看諮商（身心健康度 ▲ 18% / 工時 ▲ 0.6h）";
                 opt3.onclick = (e) => {
                     e.stopPropagation();
                     if (isTyping) return;
-                    state.health = Math.min(100, state.health + 8);
-                    state.avgHours += 0.5;
+                    state.health = Math.min(100, state.health + 18);
+                    state.avgHours += 0.6;
                     floatText("替代性創傷得到修補 ▲", "up", e);
                     floatText("積壓公文與連帶罪惡感 ▼", "warn", e);
+                    pushLog("申請工會外部心理喘息諮商，身心獲得顯著修補。");
                     nextStep();
                 };
                 
@@ -955,7 +1251,7 @@
             }
         }
 
-        // ─── 3. 純內嵌極速結局插畫引擎（免外部圖床網路下載，html2canvas 秒出不卡頓） ───
+        // ─── 5. 純內嵌極速結局插畫引擎（免外部圖床網路下載，html2canvas 秒出不卡頓） ───
         function createEndingIllustration(bgStart, bgEnd, accent, badgeText, subText, mainIcon) {
             const svg = `<svg xmlns='${SVG_NS}' width='800' height='320' viewBox='0 0 800 320'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${bgStart}'/><stop offset='100%' stop-color='${bgEnd}'/></linearGradient></defs><rect width='800' height='320' fill='url(%23g)'/><circle cx='660' cy='80' r='135' fill='${accent}' fill-opacity='0.14'/><circle cx='140' cy='260' r='115' fill='${accent}' fill-opacity='0.12'/><rect x='220' y='38' width='360' height='244' rx='24' fill='%23ffffff' fill-opacity='0.94' stroke='${accent}' stroke-width='4'/><text x='400' y='138' text-anchor='middle' font-size='74'>${mainIcon}</text><text x='400' y='206' text-anchor='middle' fill='%232c221e' font-family='sans-serif' font-size='23' font-weight='900'>${badgeText}</text><text x='400' y='242' text-anchor='middle' fill='${accent}' font-family='sans-serif' font-size='15' font-weight='700'>${subText}</text></svg>`;
             return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
@@ -1005,7 +1301,7 @@
             }
         }
 
-        // ─── 4. 極速無延遲導出引擎（純本地繪製 + 防連點載入回饋 + toBlob 加速） ───
+        // ─── 6. 極速無延遲導出引擎（純本地繪製 + 防連點載入回饋 + toBlob 加速） ───
         function downloadCard() {
             const card = document.getElementById('captureArea');
             const btn = document.getElementById('btnDownloadCard');
