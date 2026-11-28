@@ -63,7 +63,7 @@
             display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bg-card); 
             border: 3px solid #2c2520; border-radius: 16px; padding: 20px 16px; 
             backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow-game);
-            align-items: center;
+            align-items: center; position: relative;
         }
         .status-item { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; }
         .status-label { font-size: 0.78rem; color: var(--color-muted); font-weight: 700; letter-spacing: 0.8px; }
@@ -159,20 +159,21 @@
         }
         .item-tooltip-title { font-weight: 700; color: #f59e0b; margin-bottom: 4px; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 4px; }
 
-        /* 數值浮動提示 */
+        /* 狀態列上方浮動提示（防重疊分欄定位 + 延長 1.5 倍至 3.3 秒） */
         .floating-indicator {
             position: fixed;
             z-index: 9999;
             font-weight: 900;
-            font-size: 1rem;
-            background: rgba(28, 25, 23, 0.92);
+            font-size: 0.94rem;
+            background: rgba(28, 25, 23, 0.95);
             padding: 6px 14px;
             border-radius: 999px;
             border: 2px solid currentColor;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
             pointer-events: none;
             white-space: nowrap;
-            animation: floatUpAndFade 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform: translateX(-50%);
+            animation: statusFloatBadge 3.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
         body.dizzy-mode { animation: dizzyShake 3s infinite; }
@@ -185,10 +186,11 @@
             0%, 100% { transform: translate(0,0); filter: blur(0px); } 
             50% { transform: translate(1px,-1px); filter: blur(0.5px); } 
         }
-        @keyframes floatUpAndFade { 
-            0% { transform: translateY(0) scale(0.95); opacity: 1; } 
-            20% { transform: translateY(-16px) scale(1.05); opacity: 1; }
-            100% { transform: translateY(-75px) scale(0.92); opacity: 0; } 
+        @keyframes statusFloatBadge { 
+            0% { transform: translate(-50%, 0) scale(0.9); opacity: 0; } 
+            10% { transform: translate(-50%, 6px) scale(1.04); opacity: 1; }
+            75% { transform: translate(-50%, 18px) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, 30px) scale(0.94); opacity: 0; } 
         }
 
         .btn-primary { background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: 3px solid #2c2520; padding: 15px 30px; font-size: 1.05rem; font-weight: 700; border-radius: 14px; cursor: pointer; transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275); width: 100%; box-shadow: 4px 4px 0px #2c2520; text-align: center; font-family: inherit; }
@@ -338,12 +340,12 @@
         </div>
 
         <div id="gamePlayScreen" class="hidden" style="display: flex; flex-direction: column; gap: 20px; width: 100%;">
-            <div class="status-bar">
-                <div class="status-item"><span class="status-label">⚖️ 階段</span><span id="phaseLabel" class="status-value" style="color: #b45309; font-size: 0.95rem;">意識覺醒</span></div>
-                <div class="status-item"><span class="status-label">📅 時間天數</span><span id="dayLabel" class="status-value" style="font-size: 0.95rem;">第 1 天 / 30</span></div>
-                <div class="status-item"><span class="status-label">❤️ 身心健康 (<span id="healthLabel">100%</span>)</span><div class="pixel-health-bar"><div id="healthFill" class="pixel-health-fill"></div></div></div>
-                <div class="status-item"><span class="status-label">⏳ 平均工時 (<span id="hoursLabel">8.0h</span>)</span><div id="pieChart" class="pie-chart-box"></div></div>
-                <div class="status-item"><span class="status-label">💰 實拿薪資</span><span id="salaryLabel" class="status-value" style="font-size: 0.95rem;">$38,898</span></div>
+            <div id="topStatusBar" class="status-bar">
+                <div id="statusPhaseItem" class="status-item"><span class="status-label">⚖️ 階段</span><span id="phaseLabel" class="status-value" style="color: #b45309; font-size: 0.95rem;">意識覺醒</span></div>
+                <div id="statusDayItem" class="status-item"><span class="status-label">📅 時間天數</span><span id="dayLabel" class="status-value" style="font-size: 0.95rem;">第 1 天 / 30</span></div>
+                <div id="statusHealthItem" class="status-item"><span class="status-label">❤️ 身心健康 (<span id="healthLabel">100%</span>)</span><div class="pixel-health-bar"><div id="healthFill" class="pixel-health-fill"></div></div></div>
+                <div id="statusHoursItem" class="status-item"><span class="status-label">⏳ 平均工時 (<span id="hoursLabel">8.0h</span>)</span><div id="pieChart" class="pie-chart-box"></div></div>
+                <div id="statusSalaryItem" class="status-item"><span class="status-label">💰 實拿薪資</span><span id="salaryLabel" class="status-value" style="font-size: 0.95rem;">$38,898</span></div>
             </div>
             <div class="main-stage">
                 <div class="dialogue-box" onclick="skipTypewriter()">
@@ -498,31 +500,53 @@
             }
         }
 
+        // ─── 狀態列分欄對齊浮動提示（自動避開重疊 + 延長 1.5 倍顯示至 3.3 秒） ───
+        const statusFloatSlots = {};
         function floatText(text, type, e) {
             const el = document.createElement('div');
             el.className = 'floating-indicator';
             let icon = "⚙️ ";
-            if (text.includes("健康") || text.includes("身心") || text.includes("創傷")) {
+            let targetId = 'statusPhaseItem';
+
+            if (text.includes("健康") || text.includes("身心") || text.includes("創傷") || text.includes("尊嚴") || text.includes("內耗") || text.includes("勞累") || text.includes("操守") || text.includes("指責") || text.includes("逆襲") || text.includes("情緒勒索")) {
                 icon = text.includes("▲") ? "💖 " : "🚑 ";
-            } else if (text.includes("薪資") || text.includes("實拿") || text.includes("薪水")) {
+                targetId = 'statusHealthItem';
+            } else if (text.includes("薪資") || text.includes("實拿") || text.includes("薪水") || text.includes("知能")) {
                 icon = text.includes("▲") ? "💵 " : "💸 ";
-            } else if (text.includes("工會") || text.includes("自保") || text.includes("事證") || text.includes("鐵證")) {
+                targetId = 'statusSalaryItem';
+            } else if (text.includes("工時") || text.includes("行政") || text.includes("文書") || text.includes("案量") || text.includes("消耗") || text.includes("半夜") || text.includes("公私") || text.includes("公文")) {
+                icon = text.includes("▼") && !text.includes("半夜") && !text.includes("公文") ? "⏱️ " : "💥 ";
+                targetId = 'statusHoursItem';
+            } else if (text.includes("工會") || text.includes("自保") || text.includes("事證") || text.includes("鐵證") || text.includes("覺醒") || text.includes("軌跡") || text.includes("反擊") || text.includes("防禦")) {
                 icon = "📁 ";
-            } else if (text.includes("工時") || text.includes("行政")) {
-                icon = text.includes("▼") ? "⏱️ " : "💥 ";
-            } else if (text.includes("逆襲") || text.includes("反擊")) {
-                icon = "🔥 ";
+                targetId = 'statusPhaseItem';
             }
+
             el.innerText = icon + text;
             if (type === 'down') el.style.color = '#ef4444';
             if (type === 'up') el.style.color = '#10b981';
             if (type === 'warn') el.style.color = '#f59e0b';
-            let posX = (e && e.clientX) ? e.clientX : window.innerWidth / 2;
-            let posY = (e && e.clientY) ? e.clientY : window.innerHeight / 2;
-            el.style.left = `${Math.max(16, Math.min(posX - 80, window.innerWidth - 240))}px`;
-            el.style.top = `${Math.max(40, posY - 30)}px`;
+
+            const targetEl = document.getElementById(targetId) || document.getElementById('topStatusBar');
+            const rect = targetEl ? targetEl.getBoundingClientRect() : { left: window.innerWidth / 2, width: 0, bottom: 80 };
+            
+            const now = Date.now();
+            if (!statusFloatSlots[targetId] || now - statusFloatSlots[targetId].time > 1200) {
+                statusFloatSlots[targetId] = { count: 0, time: now };
+            } else {
+                statusFloatSlots[targetId].count += 1;
+                statusFloatSlots[targetId].time = now;
+            }
+            const stackOffset = statusFloatSlots[targetId].count * 42;
+
+            const centerX = rect.left + rect.width / 2;
+            const safeX = Math.max(125, Math.min(centerX, window.innerWidth - 125));
+            const startY = Math.max(16, rect.bottom - 10 + stackOffset);
+
+            el.style.left = `${safeX}px`;
+            el.style.top = `${startY}px`;
             document.body.appendChild(el);
-            setTimeout(() => el.remove(), 2200);
+            setTimeout(() => el.remove(), 3300);
         }
 
         function pushLog(txt) {
