@@ -6,26 +6,27 @@
     <title>是人，是工具？更是工具人！──社工的勞動權益之路</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
     <style>
         :root {
             --bg-main: #3c2e24;
-            --bg-card: rgba(255, 252, 247, 0.95);
+            --bg-card: rgba(255, 252, 247, 0.96);
             --color-text: #2c221e;
             --color-muted: #766059;
             --color-danger: #dc2626;
             --color-success: #059669;
             --color-warning: #d97706;
             --shadow-game: 0 20px 50px rgba(0, 0, 0, 0.28);
-            /* ─── 主頁面與辦公室預設背景圖（若你有自己的辦公室背景圖，可把下方 ./bg-office.webp 改成你的圖檔名稱） ─── */
+            --font-display: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+            --font-body: 'Noto Sans TC', sans-serif;
             --bg-office-image: url('./bg-office.webp'), url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22wallGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e8dcc8%22%2F%3E%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%23d8c5a8%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23bfa684%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22sunBeam%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fffbeb%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fef3c7%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22deskGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%239c6b43%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236e4729%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url(%23wallGrad)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22540%22%20width%3D%221600%22%20height%3D%22360%22%20fill%3D%22%23b89872%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22540%22%20x2%3D%221600%22%20y2%3D%22540%22%20stroke%3D%22%236e5338%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%2295%22%20width%3D%22420%22%20height%3D%22390%22%20rx%3D%228%22%20fill%3D%22%23fef9c3%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%228%22%2F%3E%3Crect%20x%3D%22126%22%20y%3D%22111%22%20width%3D%22388%22%20height%3D%22358%22%20fill%3D%22%23bae6fd%22%20fill-opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22390%22%20r%3D%2285%22%20fill%3D%22%2386efac%22%20fill-opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22410%22%20r%3D%2295%22%20fill%3D%22%234ade80%22%20fill-opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22445%22%20cy%3D%22395%22%20r%3D%2275%22%20fill%3D%22%2386efac%22%20fill-opacity%3D%220.65%22%2F%3E%3Cline%20x1%3D%22320%22%20y1%3D%2295%22%20x2%3D%22320%22%20y2%3D%22485%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%227%22%2F%3E%3Cline%20x1%3D%22110%22%20y1%3D%22290%22%20x2%3D%22530%22%20y2%3D%22290%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%227%22%2F%3E%3Cpolygon%20points%3D%22110%2C95%20530%2C95%20960%2C900%20240%2C900%22%20fill%3D%22url(%23sunBeam)%22%2F%3E%3Crect%20x%3D%22610%22%20y%3D%22135%22%20width%3D%22250%22%20height%3D%22190%22%20rx%3D%226%22%20fill%3D%22%23d97706%22%20stroke%3D%22%234a3520%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22624%22%20y%3D%22149%22%20width%3D%22222%22%20height%3D%22162%22%20fill%3D%22%23fef3c7%22%2F%3E%3Crect%20x%3D%22642%22%20y%3D%22168%22%20width%3D%2290%22%20height%3D%2262%22%20rx%3D%224%22%20fill%3D%22%23fca5a5%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22746%22%20y%3D%22174%22%20width%3D%2284%22%20height%3D%2272%22%20rx%3D%224%22%20fill%3D%22%2393c5fd%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22652%22%20y%3D%22244%22%20width%3D%22165%22%20height%3D%2250%22%20rx%3D%224%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%2378350f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221080%22%20y%3D%22110%22%20width%3D%22410%22%20height%3D%22610%22%20rx%3D%226%22%20fill%3D%22%237c5638%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%221102%22%20y%3D%22132%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22%2F%3E%3Crect%20x%3D%221102%22%20y%3D%22280%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22%2F%3E%3Crect%20x%3D%221102%22%20y%3D%22428%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22%2F%3E%3Crect%20x%3D%221116%22%20y%3D%22152%22%20width%3D%2228%22%20height%3D%22110%22%20rx%3D%223%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221148%22%20y%3D%22158%22%20width%3D%2228%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221180%22%20y%3D%22150%22%20width%3D%2228%22%20height%3D%22112%22%20rx%3D%223%22%20fill%3D%22%232563eb%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221212%22%20y%3D%22162%22%20width%3D%2228%22%20height%3D%22100%22%20rx%3D%223%22%20fill%3D%22%23059669%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221244%22%20y%3D%22154%22%20width%3D%2232%22%20height%3D%22108%22%20rx%3D%223%22%20fill%3D%22%23e2e8f0%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221320%22%20y%3D%22300%22%20width%3D%2230%22%20height%3D%22110%22%20rx%3D%223%22%20fill%3D%22%23d97706%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221354%22%20y%3D%22306%22%20width%3D%2230%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22%237c3aed%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221388%22%20y%3D%22298%22%20width%3D%2234%22%20height%3D%22112%22%20rx%3D%223%22%20fill%3D%22%230284c7%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Cpolygon%20points%3D%22175%2C660%20235%2C660%20225%2C720%20185%2C720%22%20fill%3D%22%23c2410c%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%224%22%2F%3E%3Cellipse%20cx%3D%22205%22%20cy%3D%22635%22%20rx%3D%2238%22%20ry%3D%2228%22%20fill%3D%22%2315803d%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22%2F%3E%3Cellipse%20cx%3D%22185%22%20cy%3D%22645%22%20rx%3D%2226%22%20ry%3D%2218%22%20fill%3D%22%2322c55e%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22%2F%3E%3Cellipse%20cx%3D%22225%22%20cy%3D%22645%22%20rx%3D%2226%22%20ry%3D%2218%22%20fill%3D%22%2316a34a%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22715%22%20width%3D%221600%22%20height%3D%22185%22%20fill%3D%22url(%23deskGrad)%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%221220%22%20y%3D%22688%22%20width%3D%22170%22%20height%3D%2226%22%20rx%3D%224%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%221235%22%20y%3D%22666%22%20width%3D%22150%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%22662%22%20width%3D%2244%22%20height%3D%2252%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M334%20674%20Q352%20674%20352%20688%20Q352%20702%20334%20702%22%20fill%3D%22none%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E");
             --bg-corridor-image: url('./bg-corridor.webp'), url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22nightWall%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22lampGlow%22%20x1%3D%220.5%22%20y1%3D%220%22%20x2%3D%220.5%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef08a%22%20stop-opacity%3D%220.42%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fef08a%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url(%23nightWall)%22%2F%3E%3Cpolygon%20points%3D%22320%2C0%201280%2C0%201600%2C900%200%2C900%22%20fill%3D%22%23334155%22%20fill-opacity%3D%220.55%22%2F%3E%3Cpolygon%20points%3D%22660%2C70%20940%2C70%201280%2C900%20320%2C900%22%20fill%3D%22url(%23lampGlow)%22%2F%3E%3Crect%20x%3D%22710%22%20y%3D%2252%22%20width%3D%22180%22%20height%3D%2222%22%20rx%3D%228%22%20fill%3D%22%23fef9c3%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22180%22%20width%3D%22240%22%20height%3D%22560%22%20rx%3D%228%22%20fill%3D%22%23475569%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%221120%22%20y%3D%22180%22%20width%3D%22240%22%20height%3D%22560%22%20rx%3D%228%22%20fill%3D%22%23475569%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22740%22%20width%3D%221600%22%20height%3D%22160%22%20fill%3D%22%231e293b%22%2F%3E%3C%2Fsvg%3E");
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
         body {
-            font-family: 'Noto Sans TC', sans-serif;
+            font-family: var(--font-body);
             background-color: var(--bg-main);
             color: var(--color-text);
             min-height: 100vh;
@@ -36,7 +37,7 @@
             overflow-x: hidden;
         }
 
-        /* ─── 全螢幕背景設定（預設為溫暖社工辦公室） ─── */
+        /* ─── 全螢幕背景設定 ─── */
         .game-full-bg {
             position: fixed; inset: 0; width: 100vw; height: 100vh;
             z-index: 1; transition: background-image 0.6s ease, filter 0.6s ease;
@@ -60,11 +61,28 @@
         }
         .screen-panel {
             background: var(--bg-card); border: 3px solid #2c2520; border-radius: 26px 14px 28px 16px / 14px 26px 16px 24px;
-            padding: 36px; box-shadow: 7px 7px 0px #2c221e, var(--shadow-game);
+            padding: 34px; box-shadow: 7px 7px 0px #2c221e, var(--shadow-game);
         }
         .hidden { display: none !important; }
 
-        /* ─── 手繪手帳風頂部狀態列（不規則墨線外框 + 紙張紋理 + 手繪 SVG 圖示） ─── */
+        /* ─── 首頁手繪封面徽章 ─── */
+        .cover-emblem-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .cover-title {
+            font-family: var(--font-display);
+            font-size: 1.62rem;
+            text-align: center;
+            margin-bottom: 18px;
+            font-weight: 900;
+            color: #b45309;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── 手繪手帳風頂部狀態列 ─── */
         .status-bar {
             display: grid;
             grid-template-columns: 1.38fr 0.88fr 1.06fr 1.06fr 0.94fr;
@@ -132,7 +150,8 @@
             min-height: 30px;
         }
         .status-value {
-            font-size: 0.98rem;
+            font-family: var(--font-display);
+            font-size: 1.0rem;
             font-weight: 900;
             color: #1e1512;
             font-variant-numeric: tabular-nums;
@@ -209,20 +228,21 @@
             pointer-events: none;
         }
 
-        /* ─── 主舞台與對話框 ─── */
-        .main-stage { display: grid; grid-template-columns: 2.15fr 1fr; gap: 22px; align-items: stretch; }
+        /* ─── 主舞台與對話框（視覺層級：主角區強墨線＋硬陰影） ─── */
+        .main-stage { display: grid; grid-template-columns: 2.25fr 0.95fr; gap: 22px; align-items: stretch; }
         .dialogue-box {
             background: linear-gradient(135deg, rgba(255, 254, 250, 0.98) 0%, rgba(252, 246, 238, 0.98) 100%);
             border: 3px solid #2c2520; border-radius: 28px 12px 32px 16px;
-            padding: 42px 32px 28px 32px; position: relative; display: flex; flex-direction: column;
-            justify-content: space-between; min-height: 450px; box-shadow: 6px 6px 0px #2c221e, 0 24px 60px rgba(19, 15, 22, 0.35);
-            transform: rotate(-0.3deg);
+            padding: 40px 30px 26px 30px; position: relative; display: flex; flex-direction: column;
+            justify-content: space-between; min-height: 455px; box-shadow: 6px 6px 0px #2c221e, 0 24px 60px rgba(19, 15, 22, 0.35);
+            transform: rotate(-0.25deg);
         }
         .dialogue-speaker {
             position: absolute; top: -16px; left: 28px;
             background: linear-gradient(135deg, #e11d48, #be123c);
             color: white; padding: 6px 20px; border-radius: 12px 6px;
-            font-size: 0.9rem; font-weight: 700; letter-spacing: 0.8px;
+            font-family: var(--font-display);
+            font-size: 0.92rem; font-weight: 900; letter-spacing: 0.8px;
             box-shadow: 4px 4px 0px #2c2520; border: 2px solid #2c2520; z-index: 20;
         }
         /* 右上角迷你手繪小日曆 */
@@ -251,11 +271,11 @@
             font-weight: 900; line-height: 1.1;
         }
         .inline-calendar-prefix { font-size: 0.5rem; color: var(--color-muted); text-transform: uppercase; font-weight: 700; }
-        .inline-calendar-num { font-size: 1.1rem; color: #1e293b; font-variant-numeric: tabular-nums; }
+        .inline-calendar-num { font-family: var(--font-display); font-size: 1.12rem; color: #1e293b; font-variant-numeric: tabular-nums; }
 
         .event-scene-banner {
             width: calc(100% - 70px);
-            height: 154px;
+            height: 150px;
             border-radius: 16px 8px 18px 10px;
             border: 2.5px solid #2c2520;
             box-shadow: 4px 4px 0px #2c2520;
@@ -269,18 +289,52 @@
         .event-scene-banner svg { width: 100%; height: 100%; display: block; }
 
         .dialogue-text {
-            font-size: 1.04rem; font-weight: 700; line-height: 1.9; color: #1e1512;
-            padding-right: 70px; text-align: justify; letter-spacing: 0.5px;
+            font-size: 1.03rem; font-weight: 700; line-height: 1.88; color: #1e1512;
+            padding-right: 70px; text-align: justify; letter-spacing: 0.4px;
             white-space: pre-line;
         }
         .dialogue-text.has-banner { padding-right: 4px; }
 
-        .options-container { display: flex; flex-direction: column; gap: 11px; margin-top: 20px; }
+        /* 選擇後的白話現場回饋與防身小筆記卡 */
+        .resolution-feedback-card {
+            margin-top: 14px;
+            background: #fffbeb;
+            border: 2.2px solid #2c221e;
+            border-radius: 16px 8px 18px 10px;
+            padding: 13px 16px;
+            box-shadow: 3px 3px 0px #2c221e;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            animation: feedbackFadeIn 0.28s ease forwards;
+        }
+        @keyframes feedbackFadeIn {
+            0% { opacity: 0; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .resolution-reaction {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #2c221e;
+            line-height: 1.65;
+        }
+        .resolution-tip-pill {
+            background: #fef3c7;
+            border-left: 4px solid #d97706;
+            padding: 7px 11px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #78350f;
+            line-height: 1.55;
+        }
+
+        .options-container { display: flex; flex-direction: column; gap: 11px; margin-top: 18px; }
         .option-btn {
             background: linear-gradient(135deg, #ffffff 0%, #fffdf4 100%);
             border: 2.5px solid #2c2520; color: #2c2520;
             padding: 13px 18px; border-radius: 14px 24px 12px 20px; cursor: pointer; text-align: left;
-            font-size: 0.94rem; font-weight: 700; transition: all 0.2s ease;
+            font-size: 0.94rem; font-weight: 700; transition: all 0.16s ease;
             box-shadow: 5px 5px 0px #2c2520; width: 100%; display: block; line-height: 1.55;
             font-family: inherit;
         }
@@ -288,32 +342,39 @@
             background: #fff9e6; border-color: #be123c; color: #be123c;
             box-shadow: 7px 7px 0px #be123c; transform: translate(-2px, -2px);
         }
+        .option-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px #2c2520;
+        }
 
-        /* ─── 側邊欄：策略箱與日誌 ─── */
+        /* ─── 側邊欄（輔助區：柔和虛線框＋輕陰影，與主舞台拉開視覺層次） ─── */
         .sidebar { display: flex; flex-direction: column; gap: 16px; }
         .side-card {
-            background: #fffdf8; border: 3px solid #2c2520; border-radius: 20px 10px 22px 12px;
-            padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1;
-            min-height: 190px; box-shadow: 5px 5px 0px #2c221e, var(--shadow-game); transition: box-shadow 0.35s ease, border-color 0.35s ease;
+            background: rgba(255, 253, 248, 0.94);
+            border: 2px dashed #574640;
+            border-radius: 18px 10px 20px 12px;
+            padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1;
+            min-height: 185px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+            transition: box-shadow 0.35s ease, border-color 0.35s ease;
         }
-        .side-card.log-flash { border-color: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.45), 5px 5px 0px #2c221e; }
-        .side-card-title { font-size: 0.82rem; color: var(--color-muted); border-bottom: 2px dashed rgba(62, 50, 45, 0.22); padding-bottom: 8px; font-weight: 800; }
+        .side-card.log-flash { border-color: #f59e0b; border-style: solid; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.38); }
+        .side-card-title { font-size: 0.82rem; color: #574640; border-bottom: 1.5px dashed rgba(62, 50, 45, 0.22); padding-bottom: 7px; font-weight: 800; }
 
         .bag-grid-container {
             display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-height: 170px; overflow-y: auto; padding: 2px;
         }
         .bag-slot {
-            width: 100%; aspect-ratio: 1; background: rgba(30, 25, 20, 0.05); border: 2px solid #3e322d;
+            width: 100%; aspect-ratio: 1; background: rgba(30, 25, 20, 0.04); border: 1.8px solid #574640;
             border-radius: 11px 7px 10px 8px; cursor: pointer; display: flex; align-items: center; justify-content: center;
             transition: transform 0.15s ease, border-color 0.15s ease;
         }
-        .bag-slot:hover { border-color: #be123c; transform: scale(1.04); }
+        .bag-slot:hover { border-color: #be123c; transform: scale(1.05); }
         .bag-icon { width: 74%; height: 74%; background-size: contain; background-position: center; background-repeat: no-repeat; }
-        .bag-empty-hint { grid-column: span 4; font-size: 0.82rem; font-style: italic; color: var(--color-muted); text-align: center; line-height: 1.6; padding: 18px 0; }
+        .bag-empty-hint { grid-column: span 4; font-size: 0.8rem; font-style: italic; color: var(--color-muted); text-align: center; line-height: 1.6; padding: 18px 0; }
 
         .item-tooltip {
             position: fixed; z-index: 9999; background: #2c2520; color: #f8fafc; border: 2px solid #be123c;
-            padding: 12px 15px; border-radius: 12px; font-size: 0.84rem; max-width: 250px;
+            padding: 12px 15px; border-radius: 12px; font-size: 0.84rem; max-width: 255px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); pointer-events: none; opacity: 0; transition: opacity 0.15s ease; line-height: 1.6;
         }
         .item-tooltip-title { font-weight: 700; color: #fbbf24; margin-bottom: 4px; border-bottom: 1px dashed rgba(255, 255, 255, 0.2); padding-bottom: 4px; }
@@ -409,6 +470,7 @@
             font-weight: 900;
         }
         .merge-cal-days-title {
+            font-family: var(--font-display);
             font-size: 1.05rem;
             letter-spacing: 0.5px;
         }
@@ -439,6 +501,10 @@
             background: #ecfdf5;
             border-color: #065f46;
         }
+        .merge-day-chip.weekend-chip.fatigue-chip {
+            background: #fef2f2;
+            border-color: #b91c1c;
+        }
         .merge-chip-head {
             display: flex;
             justify-content: space-between;
@@ -449,6 +515,9 @@
         }
         .merge-day-chip.weekend-chip .merge-chip-head {
             color: #047857;
+        }
+        .merge-day-chip.weekend-chip.fatigue-chip .merge-chip-head {
+            color: #b91c1c;
         }
         .merge-chip-desc {
             font-size: 0.86rem;
@@ -488,7 +557,7 @@
             font-weight: 800;
             line-height: 1.5;
             box-shadow: 4px 4px 0px #090706;
-            transition: all 0.18s ease;
+            transition: all 0.16s ease;
             font-family: inherit;
         }
         .merge-option-btn:hover {
@@ -497,6 +566,10 @@
             color: #92400e;
             transform: translate(-2px, -2px);
             box-shadow: 6px 6px 0px #f59e0b;
+        }
+        .merge-option-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #090706;
         }
 
         /* ─── 非重要事件選擇後的獨立「又要週一了😭」放大畫面 ─── */
@@ -544,6 +617,7 @@
             75% { transform: translateY(2px) rotate(1.8deg); }
         }
         .monday-shock-title {
+            font-family: var(--font-display);
             font-size: 2.05rem;
             font-weight: 900;
             color: #1e3a8a;
@@ -577,17 +651,20 @@
 
         .btn-primary {
             background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: 3px solid #2c2520;
-            padding: 14px 28px; font-size: 1.02rem; font-weight: 700; border-radius: 16px 10px 18px 12px; cursor: pointer;
-            transition: all 0.2s ease; width: 100%; box-shadow: 4px 4px 0px #2c2520; text-align: center; font-family: inherit;
+            padding: 14px 28px; font-size: 1.02rem; font-weight: 800; border-radius: 16px 10px 18px 12px; cursor: pointer;
+            transition: all 0.16s ease; width: 100%; box-shadow: 4px 4px 0px #2c2520; text-align: center; font-family: inherit;
         }
         .btn-primary:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px #be123c; border-color: #be123c; }
+        .btn-primary:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #2c2520; }
         .btn-primary:disabled { opacity: 0.7; cursor: wait; }
         .btn-secondary {
             background: rgba(255, 252, 248, 0.94); border: 2.5px solid #2c221e; color: #443630;
             padding: 12px 24px; font-size: 0.95rem; font-weight: 800; border-radius: 16px 10px 18px 12px; cursor: pointer;
             width: 100%; text-align: center; margin-top: 8px; font-family: inherit; box-shadow: 3px 3px 0px #2c221e;
+            transition: all 0.16s ease;
         }
         .btn-secondary:hover { background: #fff; color: var(--color-text); transform: translate(-1px, -1px); }
+        .btn-secondary:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #2c221e; }
 
         /* ─── 社群分享級手繪 Zine 海報風結算成就卡 ─── */
         .ending-poster-card {
@@ -608,13 +685,12 @@
             overflow: visible;
         }
 
-        /* 頂部手繪紙膠帶裝飾 */
         .poster-washi-tape {
             position: absolute;
             top: -13px;
             left: 50%;
             transform: translateX(-50%) rotate(-1.8deg);
-            width: 158px;
+            width: 166px;
             height: 26px;
             background: rgba(251, 191, 36, 0.88);
             border: 2px solid #2c221e;
@@ -623,9 +699,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.68rem;
+            font-family: var(--font-display);
+            font-size: 0.7rem;
             font-weight: 900;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             color: #451a03;
         }
 
@@ -640,20 +717,38 @@
             flex: 1;
             min-width: 0;
         }
+        .poster-tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
         .poster-series-tag {
             display: inline-block;
             font-size: 0.72rem;
             font-weight: 900;
-            letter-spacing: 1px;
+            letter-spacing: 0.6px;
             color: #78350f;
             background: #fef3c7;
             border: 2px solid #2c221e;
             border-radius: 12px 5px 12px 5px;
             padding: 2px 10px;
-            margin-bottom: 8px;
+            box-shadow: 2px 2px 0px #2c221e;
+        }
+        .poster-unlock-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: #065f46;
+            background: #d1fae5;
+            border: 2px solid #2c221e;
+            border-radius: 999px;
+            padding: 2px 10px;
             box-shadow: 2px 2px 0px #2c221e;
         }
         .ending-title {
+            font-family: var(--font-display);
             font-size: 1.32rem;
             font-weight: 900;
             line-height: 1.4;
@@ -663,7 +758,6 @@
         .ending-title.bad { color: #b91c1c; }
         .ending-title.normal { color: #1d4ed8; }
 
-        /* 右上角傾斜手繪成就郵戳章 */
         .poster-stamp-seal {
             width: 82px;
             height: 82px;
@@ -671,15 +765,14 @@
             transform: rotate(8deg);
         }
 
-        /* 全幅主題插畫 */
         .ending-visual-banner {
             width: 100%;
-            height: 168px;
+            height: 164px;
             border-radius: 22px 10px 24px 12px;
             overflow: hidden;
             border: 3px solid #2c221e;
             box-shadow: 5px 5px 0px #2c221e;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             background: #1e293b;
         }
         .ending-visual-banner svg { width: 100%; height: 100%; display: block; }
@@ -689,7 +782,7 @@
             display: grid;
             grid-template-columns: 1.05fr 0.95fr;
             gap: 12px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
         .sticker-badge {
             background: #ffffff;
@@ -721,7 +814,7 @@
             min-width: 0;
         }
         .ending-stat-label { font-size: 0.72rem; color: #574640; font-weight: 800; }
-        .ending-stat-val { font-size: 1.12rem; font-weight: 900; color: #1e1512; font-variant-numeric: tabular-nums; }
+        .ending-stat-val { font-family: var(--font-display); font-size: 1.12rem; font-weight: 900; color: #1e1512; font-variant-numeric: tabular-nums; }
 
         /* ─── 台灣社工現況：圖文並茂渲染區 ─── */
         .tw-reality-section {
@@ -730,10 +823,11 @@
             border: 3px solid #2c221e;
             border-radius: 24px 12px 26px 14px;
             box-shadow: 5px 5px 0px #d97706;
-            padding: 16px 16px 18px 16px;
-            margin-bottom: 18px;
+            padding: 16px 16px 16px 16px;
+            margin-bottom: 16px;
         }
         .tw-reality-heading {
+            font-family: var(--font-display);
             font-size: 1.02rem;
             font-weight: 900;
             color: #fde68a;
@@ -772,6 +866,7 @@
             justify-content: center;
         }
         .reality-num {
+            font-family: var(--font-display);
             font-size: 1.12rem;
             font-weight: 900;
             color: #be123c;
@@ -787,8 +882,17 @@
             color: #443630;
             line-height: 1.35;
         }
+        .tw-structure-note {
+            margin-top: 11px;
+            font-size: 0.78rem;
+            color: #fef3c7;
+            line-height: 1.55;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 11px;
+            border-radius: 10px;
+        }
 
-        /* 結語金句與社群標籤 */
+        /* 結語金句與多結局探索提示 */
         .ending-quote-box {
             position: relative;
             background: #ffffff;
@@ -798,10 +902,17 @@
             text-align: center;
         }
         .ending-quote {
+            font-family: var(--font-display);
             font-size: 1.0rem;
             font-weight: 900;
             color: #1e1512;
-            line-height: 1.68;
+            line-height: 1.65;
+        }
+        .ending-next-hint {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #92400e;
         }
         .poster-footer-tags {
             margin-top: 12px;
@@ -908,7 +1019,6 @@
     <div id="weeklyMergeOverlay" class="weekly-merge-overlay" onclick="handleOverlayBackgroundClick()">
         <!-- 第一階段：合併日程與日常選項 -->
         <div id="weeklyMergeContainer" class="weekly-merge-container" onclick="event.stopPropagation()">
-            <!-- 手繪雙線圈裝訂環 -->
             <svg class="merge-wire-svg" width="280" height="30" viewBox="0 0 280 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M36 26 C33 9, 48 5, 47 26" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
                 <path d="M36 26 C33 9, 48 5, 47 26" stroke="#2c221e" stroke-width="2.2" stroke-linecap="round"/>
@@ -941,12 +1051,12 @@
                         </div>
                         <div id="mergeWeekdayDesc" class="merge-chip-desc"></div>
                     </div>
-                    <div class="merge-day-chip weekend-chip">
+                    <div id="mergeWeekendChip" class="merge-day-chip weekend-chip">
                         <div class="merge-chip-head">
                             <span id="mergeWeekendLabel">🌿 DAY 06–07 · 週休二日</span>
-                            <span style="background:#d1fae5; padding:1px 7px; border-radius:999px; border:1.5px solid #065f46;">健康 +5%</span>
+                            <span id="mergeWeekendBadge" style="background:#d1fae5; padding:1px 7px; border-radius:999px; border:1.5px solid #065f46;">健康 +5%</span>
                         </div>
-                        <div class="merge-chip-desc">終於休假了！暫時離開訊息轟炸，好好喘口氣。</div>
+                        <div id="mergeWeekendDesc" class="merge-chip-desc">終於休假了！暫時離開訊息轟炸，好好喘口氣。</div>
                     </div>
                 </div>
             </div>
@@ -963,23 +1073,18 @@
             <div class="monday-shock-card">
                 <div class="monday-doodle-box">
                     <svg width="126" height="98" viewBox="0 0 118 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <!-- 手繪小鬧鐘 -->
                         <circle cx="59" cy="50" r="28" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.2"/>
                         <path d="M35 28 C29 22, 37 15, 44 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
                         <path d="M83 28 C89 22, 81 15, 74 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
-                        <!-- 哭哭眉眼 -->
                         <path d="M46 42 L53 45" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
                         <path d="M72 42 L65 45" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
                         <path d="M46 49 Q49.5 46 53 49" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
                         <path d="M65 49 Q68.5 46 72 49" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                        <!-- 瀑布淚水 -->
                         <path d="M47 51 C44 61, 43 72, 46 82" stroke="#38bdf8" stroke-width="4.2" stroke-linecap="round"/>
                         <path d="M71 51 C74 61, 75 72, 72 82" stroke="#38bdf8" stroke-width="4.2" stroke-linecap="round"/>
                         <ellipse cx="44" cy="84" rx="6" ry="2.5" fill="#bae6fd"/>
                         <ellipse cx="74" cy="84" rx="6" ry="2.5" fill="#bae6fd"/>
-                        <!-- 委屈波浪嘴 -->
                         <path d="M52 62 Q55.5 58 59 62 Q62.5 58 66 62" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                        <!-- 震動線條 -->
                         <path d="M21 44 L14 41 M21 54 L13 55" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
                         <path d="M97 44 L104 41 M97 54 L105 55" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
                     </svg>
@@ -992,26 +1097,43 @@
     </div>
 
     <div class="game-container">
-        <!-- 首頁 -->
+        <!-- 首頁（附手繪主題封面徽章） -->
         <div id="homeScreen" class="screen-panel">
-            <h1 style="font-size: 1.55rem; text-align: center; margin-bottom: 20px; font-weight: 900; color: #b45309; line-height: 1.4;">
+            <div class="cover-emblem-wrap">
+                <svg width="154" height="94" viewBox="0 0 154 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <!-- 手繪天平與社工識別證徽章 -->
+                    <ellipse cx="77" cy="84" rx="54" ry="6" fill="#fde68a"/>
+                    <line x1="52" y1="20" x2="52" y2="78" stroke="#2c221e" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="34" y1="78" x2="70" y2="78" stroke="#2c221e" stroke-width="3.2" stroke-linecap="round"/>
+                    <line x1="22" y1="32" x2="82" y2="26" stroke="#059669" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M14 48 L30 48 L22 32 Z" fill="#a7f3d0" stroke="#2c221e" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M74 42 L90 42 L82 26 Z" fill="#fef08a" stroke="#2c221e" stroke-width="2.2" stroke-linejoin="round"/>
+                    <!-- 社工識別證 -->
+                    <rect x="92" y="24" width="44" height="54" rx="8" fill="#ffffff" stroke="#2c221e" stroke-width="2.8" transform="rotate(6 92 24)"/>
+                    <rect x="106" y="18" width="14" height="8" rx="3" fill="#e11d48" stroke="#2c221e" stroke-width="2" transform="rotate(6 106 18)"/>
+                    <circle cx="111" cy="43" r="7" fill="#fb7185" stroke="#2c221e" stroke-width="2"/>
+                    <line x1="99" y1="57" x2="123" y2="60" stroke="#2c221e" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="98" y1="64" x2="117" y2="66" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1 class="cover-title">
                 是人，是工具？更是工具人！──社工的勞動權益之路
             </h1>
-            <p style="line-height: 1.9; color: var(--color-text); margin-bottom: 28px; text-align: justify; font-size: 1.0rem; letter-spacing: 0.4px;">
+            <p style="line-height: 1.9; color: var(--color-text); margin-bottom: 26px; text-align: justify; font-size: 1.0rem; letter-spacing: 0.4px;">
                 「哇！你是社工師ㄟ，你一定超有大愛、超有愛心的齁(´˘`)💖」<br>
                 只有日復一日喘不過氣的你，知道光靠苦撐與憤怒換不到真正的改變。<br><br>
-                這一個月將帶你直擊台灣社福現場，請運用你的知識守住專業尊嚴與勞動權益！
+                這 28 天將帶你直擊台灣社福現場，試著用有界線的溝通與紀錄，守住專業尊嚴與勞動權益！
             </p>
             <button class="btn-primary" onclick="showTutorial()">進入職場</button>
         </div>
 
         <!-- 說明頁 -->
         <div id="tutorialScreen" class="screen-panel hidden">
-            <h2 style="font-size: 1.25rem; margin-bottom: 18px; color: #b45309; font-weight: 900;">運用管理策略 🧭</h2>
+            <h2 style="font-family: var(--font-display); font-size: 1.28rem; margin-bottom: 18px; color: #b45309; font-weight: 900;">職場生存小提示 🧭</h2>
             <div style="font-size: 0.94rem; line-height: 1.88; color: var(--color-text); display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px;">
-                <p>1. <strong>【4 週節奏與合併日程】</strong>：每週處理完關鍵事件後，該週其餘平日與週休二日將合併呈現，並直接選擇本週管理與喘息重心。</p>
-                <p>2. <strong>【工具箱】</strong>：每關提供 3 種策略，請善用社工管理技巧化解壓迫，同時存證以作護身底牌。</p>
-                <p>3. <strong>【健康、工時與薪資】</strong>：健康度過低會觸發眩暈或過勞警報，合理的工時與健康才能長久走下去。</p>
+                <p>1. <strong>【4 週節奏】</strong>：每週處理完關鍵難題後，其餘平日與週休二日會合併成手繪日曆，讓你自由配置本週喘息或整頓重心。</p>
+                <p>2. <strong>【聰明拆招與留底】</strong>：遇到不合理要求時，硬碰硬或默默吞下去都很傷身；試著把問題拉回工作優先序與安全規範，並隨時留下書面紀錄。</p>
+                <p>3. <strong>【留意過勞警訊】</strong>：當工作日均工時長期超過 9.5 小時，連週末睡覺也補不回累積的疲勞，請務必看顧好自己的身心血條。</p>
             </div>
             <button class="btn-primary" onclick="startGame()">我明白了，打卡上班 💼</button>
         </div>
@@ -1022,7 +1144,6 @@
             <div id="topStatusBar" class="status-bar">
                 <div id="statusPhaseItem" class="status-item">
                     <div class="status-header">
-                        <!-- 手繪指南針 SVG -->
                         <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
                             <path d="M12 2.5C17.4 2.2 21.8 6.8 21.5 12.2C21.2 17.5 16.8 21.7 11.7 21.5C6.5 21.3 2.3 17.1 2.5 11.8C2.7 6.6 6.8 2.8 12 2.5Z" fill="#fef3c7" stroke="#2c221e" stroke-width="2.2" stroke-linecap="round"/>
                             <path d="M15.8 8.2L13.5 13.7L8.2 15.8L10.5 10.3L15.8 8.2Z" fill="#f59e0b" stroke="#2c221e" stroke-width="1.8" stroke-linejoin="round"/>
@@ -1036,7 +1157,6 @@
 
                 <div id="statusDayItem" class="status-item">
                     <div class="status-header">
-                        <!-- 手繪撕頁日曆 SVG -->
                         <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
                             <path d="M4 5.5C4 4.7 4.7 4 5.5 4H18.5C19.3 4 20 4.7 20 5.5V19C20 19.8 19.3 20.5 18.5 20.5H5.5C4.7 20.5 4 19.8 4 19V5.5Z" fill="#ffffff" stroke="#2c221e" stroke-width="2.2"/>
                             <path d="M4 9.5H20" stroke="#2c221e" stroke-width="2.2"/>
@@ -1052,7 +1172,6 @@
 
                 <div id="statusHealthItem" class="status-item">
                     <div class="status-header">
-                        <!-- 手繪愛心 SVG -->
                         <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
                             <path d="M12 20.4C12 20.4 3.6 15 3.6 8.9C3.6 6.1 5.8 4.1 8.4 4.1C10.1 4.1 11.4 4.9 12 6.1C12.6 4.9 13.9 4.1 15.6 4.1C18.2 4.1 20.4 6.1 20.4 8.9C20.4 15 12 20.4 12 20.4Z" fill="#fb7185" stroke="#2c221e" stroke-width="2.1" stroke-linejoin="round"/>
                         </svg>
@@ -1065,7 +1184,6 @@
 
                 <div id="statusHoursItem" class="status-item">
                     <div class="status-header">
-                        <!-- 手繪時鐘 SVG -->
                         <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" fill="#e0f2fe" stroke="#2c221e" stroke-width="2.2"/>
                             <path d="M12 7V12L15.6 14.2" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1075,7 +1193,6 @@
                     <div class="status-body">
                         <div class="pie-chart-wrap" title="以全日 24 小時比例呈現（8h = 三分之一圓）">
                             <div id="pieChart" class="pie-chart-box"></div>
-                            <!-- 24 小時三等分刻度（0h / 8h / 16h） -->
                             <svg class="pie-clock-ticks" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <line x1="18" y1="2" x2="18" y2="5.5" stroke="#2c221e" stroke-width="1.6" stroke-linecap="round"/>
                                 <line x1="31.8" y1="26" x2="28.8" y2="24.2" stroke="#2c221e" stroke-width="1.6" stroke-linecap="round"/>
@@ -1087,7 +1204,6 @@
 
                 <div id="statusSalaryItem" class="status-item">
                     <div class="status-header">
-                        <!-- 手繪金幣 SVG -->
                         <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
                             <circle cx="12" cy="12" r="9" fill="#fde68a" stroke="#2c221e" stroke-width="2.2"/>
                             <path d="M12 6.8V17.2M14.7 9.2C14.7 8.1 13.5 7.4 12 7.4C10.5 7.4 9.3 8.1 9.3 9.3C9.3 10.6 10.5 11.2 12 11.7C13.5 12.2 14.7 12.8 14.7 14.2C14.7 15.5 13.5 16.3 12 16.3C10.4 16.3 9.2 15.5 9.2 14.3" stroke="#047857" stroke-width="2.1" stroke-linecap="round"/>
@@ -1112,12 +1228,16 @@
                     </div>
                     <div id="eventSceneBanner" class="event-scene-banner hidden"></div>
                     <div id="dialogueText" class="dialogue-text"></div>
+                    <div id="resolutionBox" class="resolution-feedback-card hidden">
+                        <div id="resolutionReaction" class="resolution-reaction"></div>
+                        <div id="resolutionTip" class="resolution-tip-pill"></div>
+                    </div>
                     <div id="optionsContainer" class="options-container"></div>
                 </div>
 
                 <div class="sidebar">
                     <div class="side-card">
-                        <div class="side-card-title">🧰 管理策略與證據箱 (<span id="bagCount">0</span>)</div>
+                        <div class="side-card-title">🧰 應對策略與證據箱 (<span id="bagCount">0</span>)</div>
                         <div id="bagContent" class="bag-grid-container"></div>
                     </div>
                     <div id="logSideCard" class="side-card">
@@ -1137,17 +1257,17 @@
 
                 <div class="poster-header-row">
                     <div class="poster-title-block">
-                        <div class="poster-series-tag">是人，是工具？更是工具人！</div>
+                        <div class="poster-tag-row">
+                            <span class="poster-series-tag">是人，是工具？更是工具人！</span>
+                            <span id="unlockedEndingsBadge" class="poster-unlock-tag">已解鎖結局：1 / 4</span>
+                        </div>
                         <div id="endingTitle" class="ending-title"></div>
                     </div>
-                    <!-- 動態生成手繪成就郵戳章 -->
                     <div id="posterStampSeal" class="poster-stamp-seal"></div>
                 </div>
 
-                <!-- 主題全幅手繪情境插畫 -->
                 <div id="endingVisual" class="ending-visual-banner"></div>
 
-                <!-- 手繪貼紙風個人結算指標 -->
                 <div class="poster-stickers-grid">
                     <div class="sticker-badge">
                         <div class="sticker-icon-wrap">
@@ -1175,7 +1295,7 @@
                     <div class="sticker-badge">
                         <div class="sticker-icon-wrap">
                             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M18 31C18 31 5 22.8 5 13.5C5 9.2 8.4 6 12.4 6C15 6 17 7.3 18 9.2C19 7.3 21 6 23.6 6C27.6 6 31 9.2 31 13.5C31 22.8 18 31 18 31Z" fill="#fb7185" stroke="#2c221e" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M18 31C18 31 5 22.8 5 13.5C5 9.2 8.4 6 12.4 6C15 6 17 7.3 18 9.2C19.3 7.3 21 6 23.6 6C27.6 6 31 9.2 31 13.5C31 22.8 18 31 18 31Z" fill="#fb7185" stroke="#2c221e" stroke-width="2.5" stroke-linejoin="round"/>
                                 <path d="M11 16H14.5L16.5 12L19.5 20L21.5 16H25" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         </div>
@@ -1199,7 +1319,7 @@
                     </div>
                 </div>
 
-                <!-- 台灣社工現況：含過勞、替代創傷手繪圖示 -->
+                <!-- 台灣社工現況：含過勞、替代創傷手繪圖示與結構白話說明 -->
                 <div class="tw-reality-section">
                     <div class="tw-reality-heading">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1210,7 +1330,6 @@
                     </div>
 
                     <div class="tw-reality-cards">
-                        <!-- 1. 慢性過勞圖示 -->
                         <div class="reality-card">
                             <div class="reality-illus">
                                 <svg width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1228,7 +1347,6 @@
                             </div>
                         </div>
 
-                        <!-- 2. 替代創傷圖示 -->
                         <div class="reality-card">
                             <div class="reality-illus">
                                 <svg width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1244,7 +1362,6 @@
                             </div>
                         </div>
 
-                        <!-- 3. 2026 基準薪資參考圖示 -->
                         <div class="reality-card">
                             <div class="reality-illus">
                                 <svg width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1261,15 +1378,20 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="tw-structure-note">
+                        💡 這些困境不只是個別主管的問題：在政府方案委外制度下，補助款撥付延遲、行政費不足與評鑑指標壓力，往往一層層轉嫁到了第一線社工的薪資與工時上。
+                    </div>
                 </div>
 
                 <div class="ending-quote-box">
                     <div id="endingQuote" class="ending-quote"></div>
+                    <div id="endingNextHint" class="ending-next-hint"></div>
                 </div>
 
                 <div class="poster-footer-tags">
                     <span>#社工的勞動權益之路</span>
-                    <span>#專業管理 × 守護尊嚴</span>
+                    <span>#有界線的助人 × 守護尊嚴</span>
                 </div>
             </div>
 
@@ -1308,6 +1430,7 @@
             salary: 38898,
             compHours: 0,
             unionConnected: false,
+            networkEdge: false,
             weeklyChoiceCount: 0,
             pendingEnding: null,
             items: [],
@@ -1319,56 +1442,56 @@
         let currentFullText = "";
         let currentTypeCallback = null;
 
-        /* ─── 2. 管理策略與證據道具圖鑑 ─── */
+        /* ─── 2. 白話版應對策略與證據道具圖鑑 ─── */
         const itemDatabase = {
-            "財務風險轉譯": {
-                title: "💡 策略：財務風險轉譯",
-                desc: "將薪資回捐連結至補助稽核與機構公信力風險，用管理語言守住薪資。",
+            "稽核風險說帖": {
+                title: "💡 溝通籌碼：稽核風險說帖",
+                desc: "把拒絕回捐說成「幫機構避開補助查核風險」，讓主管很難用大愛繼續施壓。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%23059669'><path d='M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1 14l-3-3 1.41-1.41L11 13.17l4.59-4.58L17 10l-6 6z'/></svg>`
             },
             "回捐同意書": {
-                title: "📄 底牌：回捐同意書影本",
-                desc: "留存的書面文件紀錄，可在必要時作為勞動爭議佐證。",
+                title: "📄 證據：回捐同意書影本",
+                desc: "拍下來的書面文件，萬一未來要申訴或調解，這是最直接的證據。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%23d97706'><path d='M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z'/></svg>`
             },
-            "負荷優先排序": {
-                title: "🧭 策略：負荷優先排序",
-                desc: "把模糊的「先刷卡再做事」轉化為主管拍板的優先順序決策。",
+            "工作排序共識": {
+                title: "🧭 溝通籌碼：工作排序共識",
+                desc: "把「做不完」變成「請主管決定先做哪一件」，不再自己默默吞下超時。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%232563eb'><path d='M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z'/></svg>`
             },
-            "負荷透明化": {
-                title: "⏱️ 策略：負荷透明化",
-                desc: "搭配結構化紀錄模板與正式補休排程，讓工時與產出可被合理管理。",
+            "正式補休單": {
+                title: "⏱️ 紀錄：正式補休申請",
+                desc: "加班有報備、有紀錄，讓超時工作被看見，也能換回真正的休息時間。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%230284c7'><path d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z'/></svg>`
             },
             "隱形工時紀錄": {
-                title: "🗂️ 底牌：隱形工時紀錄",
-                desc: "下班刷卡後仍留在系統或趕工的時間軌跡存檔。",
+                title: "🗂️ 證據：隱形工時紀錄",
+                desc: "下班刷卡後仍留在系統打紀錄的時間截圖，證明自己不是自願留下。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%236366f1'><path d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z'/></svg>`
             },
-            "安全管理與網絡協作": {
-                title: "🛡️ 策略：安全管理 SOP",
-                desc: "高危機現場啟動雙人警消跨網絡協作，落實機構照顧責任。",
+            "警消協作紀錄": {
+                title: "🛡️ 安全底線：警消會同出勤",
+                desc: "高危機現場不單槍匹馬硬闖，守住人身安全才是長久助人的前提。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%23dc2626'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z'/></svg>`
             },
-            "督導功能啟動術": {
-                title: "🤝 策略：督導功能啟動",
-                desc: "運用 Kadushin 督導理論，請求行政調度與危機後支持性減壓。",
+            "督導支援請求": {
+                title: "🤝 溝通籌碼：請求督導分擔",
+                desc: "危機時刻把督導拉進來一起調度資源、事後減壓，不把所有責任自己扛。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%237c3aed'><path d='M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z'/></svg>`
             },
-            "夜間違法派工紀錄": {
-                title: "📱 底牌：夜間派工紀錄",
-                desc: "留下夜間涉險訪視的訊息與通話紀錄。",
+            "夜間派工紀錄": {
+                title: "📱 證據：夜間派工對話",
+                desc: "留存主管在深夜要求獨自前往高風險現場的訊息紀錄。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%23db2777'><path d='M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z'/></svg>`
             },
-            "制度失靈鐵證": {
-                title: "📌 底牌：處遇通報歷程",
-                desc: "多次通報案家風險卻未獲升級的紀錄，戳破「單一社工疏失」說法。",
+            "通報歷程時間軸": {
+                title: "📌 證據：歷次通報時間軸",
+                desc: "白紙黑字的通報與評估紀錄，證明風險早已向上反映，不是個人疏失。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%23b91c1c'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/></svg>`
             },
-            "工會聲援": {
-                title: "✊ 策略：工會與專業支持",
-                desc: "在危機時刻尋求外部工會與法律支持，避免單打獨鬥。",
+            "工會與律師後援": {
+                title: "✊ 後援：工會與專業諮詢",
+                desc: "遇到重大勞資爭議時，有外部夥伴陪你一起看合約、談條件。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%23047857'><path d='M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z'/></svg>`
             }
         };
@@ -1377,113 +1500,142 @@
             if (!state.items.includes(name)) state.items.push(name);
         }
 
-        /* ─── 3. 內嵌 SVG 向量情境插畫庫 ─── */
+        /* ─── 3. 純圖像敘事手繪 SVG 情境插畫（減少文字塞滿的簡報感） ─── */
         function renderSceneSVG(themeKey) {
             const scenes = {
                 salary: `
                     <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#fef3c7"/>
-                        <circle cx="610" cy="36" r="95" fill="#f59e0b" fill-opacity="0.18"/>
-                        <rect x="58" y="24" width="205" height="132" rx="12" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
-                        <text x="160" y="52" text-anchor="middle" font-size="16" font-weight="900" fill="#b45309">本月薪資明細</text>
-                        <line x1="82" y1="68" x2="238" y2="68" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
-                        <text x="84" y="96" font-size="15" font-weight="700" fill="#334155">本俸與專業加給</text>
-                        <text x="84" y="126" font-size="16" font-weight="900" fill="#059669">$38,898</text>
-                        <circle cx="360" cy="90" r="46" fill="#fbbf24" stroke="#2c221e" stroke-width="3.5"/>
-                        <text x="360" y="102" text-anchor="middle" font-size="34" font-weight="900" fill="#2c221e">$</text>
-                        <rect x="462" y="34" width="200" height="112" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
-                        <text x="562" y="72" text-anchor="middle" font-size="19" font-weight="900" fill="#dc2626">自願回捐同意書</text>
-                        <text x="562" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#475569">擬扣回：-$3,000 / 月</text>
-                        <line x1="492" y1="122" x2="632" y2="122" stroke="#fca5a5" stroke-width="3" stroke-dasharray="6 4"/>
+                        <circle cx="590" cy="40" r="88" fill="#f59e0b" fill-opacity="0.16"/>
+                        <!-- 左側薪資袋與金幣 -->
+                        <path d="M125 66 C115 44, 165 44, 155 66 L176 138 C178 148, 102 148, 104 138 Z" fill="#fde68a" stroke="#2c221e" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M122 66 L158 66" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="140" cy="108" r="18" fill="#ffffff" stroke="#2c221e" stroke-width="2.5"/>
+                        <text x="140" y="115" text-anchor="middle" font-size="20" font-weight="900" fill="#047857">$</text>
+                        <!-- 中間雙向拉扯箭頭 -->
+                        <path d="M235 90 H315 M298 76 L316 90 L298 104" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <!-- 右側同意書與鋼筆 -->
+                        <rect x="365" y="28" width="142" height="124" rx="10" fill="#ffffff" stroke="#2c221e" stroke-width="3" transform="rotate(-2 365 28)"/>
+                        <line x1="388" y1="54" x2="480" y2="51" stroke="#2c221e" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="388" y1="74" x2="468" y2="71" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="388" y1="92" x2="452" y2="90" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="435" y="112" width="54" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+                        <path d="M535 136 L582 54 L594 61 L547 143 L531 148 Z" fill="#3b82f6" stroke="#2c221e" stroke-width="2.8" stroke-linejoin="round"/>
                     </svg>`,
                 clock: `
                     <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#e0f2fe"/>
-                        <circle cx="135" cy="90" r="52" fill="#ffffff" stroke="#2c221e" stroke-width="3.5"/>
-                        <line x1="135" y1="90" x2="135" y2="54" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
-                        <line x1="135" y1="90" x2="165" y2="104" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
-                        <circle cx="135" cy="90" r="5" fill="#2c221e"/>
-                        <rect x="250" y="96" width="160" height="22" rx="6" fill="#ffffff" stroke="#2c221e" stroke-width="2.5"/>
-                        <rect x="262" y="72" width="148" height="22" rx="6" fill="#fef08a" stroke="#2c221e" stroke-width="2.5"/>
-                        <rect x="274" y="48" width="136" height="22" rx="6" fill="#fde68a" stroke="#2c221e" stroke-width="2.5"/>
-                        <rect x="475" y="42" width="180" height="96" rx="16" fill="#1e293b" stroke="#2c221e" stroke-width="3"/>
-                        <text x="565" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#fbbf24">17:30 刷卡</text>
-                        <text x="565" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">負荷排序與補休</text>
+                        <!-- 牆上掛鐘指著 5:30 -->
+                        <circle cx="155" cy="90" r="54" fill="#ffffff" stroke="#2c221e" stroke-width="3.5"/>
+                        <line x1="155" y1="90" x2="180" y2="104" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+                        <line x1="155" y1="90" x2="155" y2="132" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="155" cy="90" r="5" fill="#2c221e"/>
+                        <!-- 疊成小山的公文夾與冷掉的咖啡杯 -->
+                        <rect x="275" y="114" width="165" height="22" rx="6" fill="#ffffff" stroke="#2c221e" stroke-width="2.5"/>
+                        <rect x="285" y="90" width="150" height="22" rx="6" fill="#fef08a" stroke="#2c221e" stroke-width="2.5"/>
+                        <rect x="272" y="66" width="158" height="22" rx="6" fill="#fed7aa" stroke="#2c221e" stroke-width="2.5"/>
+                        <rect x="292" y="42" width="136" height="22" rx="6" fill="#fecaca" stroke="#2c221e" stroke-width="2.5"/>
+                        <!-- 打卡機卡片 -->
+                        <rect x="505" y="54" width="96" height="82" rx="12" fill="#334155" stroke="#2c221e" stroke-width="3"/>
+                        <rect x="523" y="34" width="60" height="44" rx="4" fill="#fffdf8" stroke="#2c221e" stroke-width="2.5"/>
+                        <line x1="533" y1="48" x2="573" y2="48" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="533" y1="60" x2="562" y2="60" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
                     </svg>`,
                 crisis: `
                     <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#fee2e2"/>
-                        <rect x="85" y="32" width="130" height="116" rx="12" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
-                        <rect x="175" y="86" width="14" height="14" rx="7" fill="#2c221e"/>
-                        <polygon points="360,34 418,136 302,136" fill="#f59e0b" stroke="#2c221e" stroke-width="3"/>
-                        <text x="360" y="122" text-anchor="middle" font-size="44" font-weight="900" fill="#ffffff">!</text>
-                        <rect x="465" y="44" width="190" height="92" rx="16" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
-                        <text x="560" y="84" text-anchor="middle" font-size="18" font-weight="900" fill="#dc2626">21:30 緊急通報</text>
-                        <text x="560" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#2c221e">安全 SOP 與網絡協作</text>
+                        <!-- 深夜半掩的門縫與微光 -->
+                        <rect x="130" y="26" width="110" height="132" rx="8" fill="#1e293b" stroke="#2c221e" stroke-width="3"/>
+                        <polygon points="130,26 205,36 205,148 130,158" fill="#fef08a" stroke="#2c221e" stroke-width="2.5"/>
+                        <circle cx="192" cy="94" r="5" fill="#2c221e"/>
+                        <!-- 震動響起的手機 -->
+                        <rect x="330" y="36" width="66" height="108" rx="12" fill="#ffffff" stroke="#2c221e" stroke-width="3" transform="rotate(-6 330 36)"/>
+                        <circle cx="366" cy="86" r="16" fill="#fecaca"/>
+                        <path d="M366 77 V88 M366 93 H366.01" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M306 64 L294 58 M304 82 L290 82" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M416 58 L428 52 M418 76 L432 76" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+                        <!-- 守護盾牌與雙人協作 -->
+                        <path d="M530 36 L584 54 V96 C584 128 530 148 530 148 C530 148 476 128 476 96 V54 L530 36 Z" fill="#ffffff" stroke="#2c221e" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M530 62 V114 M504 88 H556" stroke="#dc2626" stroke-width="8" stroke-linecap="round"/>
                     </svg>`,
                 media: `
                     <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#ede9fe"/>
-                        <rect x="90" y="34" width="210" height="112" rx="16" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
-                        <text x="195" y="76" text-anchor="middle" font-size="18" font-weight="900" fill="#5b21b6">組織責信檢視</text>
-                        <text x="195" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">制度通報 vs 個人扛責</text>
-                        <circle cx="430" cy="90" r="42" fill="#ddd6fe" stroke="#2c221e" stroke-width="3"/>
-                        <rect x="416" y="70" width="28" height="40" rx="12" fill="#7c3aed"/>
-                        <rect x="515" y="50" width="145" height="80" rx="14" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
-                        <text x="587" y="96" text-anchor="middle" font-size="17" font-weight="900" fill="#7c3aed">工會與紀錄</text>
+                        <!-- 聚光燈與麥克風 -->
+                        <polygon points="110,20 260,160 110,160" fill="#fef08a" fill-opacity="0.65"/>
+                        <circle cx="185" cy="92" r="24" fill="#94a3b8" stroke="#2c221e" stroke-width="3"/>
+                        <rect x="177" y="114" width="16" height="42" rx="4" fill="#334155" stroke="#2c221e" stroke-width="2.5"/>
+                        <!-- 指控箭頭 vs 疊起的通報卷宗 -->
+                        <path d="M275 90 H355 M338 76 L356 90 L338 104" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <rect x="415" y="42" width="150" height="104" rx="12" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
+                        <path d="M442 74 L455 87 L480 62" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <line x1="494" y1="74" x2="542" y2="74" stroke="#2c221e" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M442 108 L455 121 L480 96" stroke="#059669" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <line x1="494" y1="108" x2="542" y2="108" stroke="#2c221e" stroke-width="3" stroke-linecap="round"/>
                     </svg>`,
                 justice: `
                     <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#dcfce7"/>
-                        <line x1="210" y1="40" x2="210" y2="142" stroke="#2c221e" stroke-width="4"/>
-                        <line x1="165" y1="142" x2="255" y2="142" stroke="#2c221e" stroke-width="4"/>
-                        <line x1="140" y1="64" x2="280" y2="64" stroke="#047857" stroke-width="4"/>
-                        <path d="M125 96 L155 96 L140 64 Z" fill="#a7f3d0" stroke="#2c221e" stroke-width="2.5"/>
-                        <path d="M265 96 L295 96 L280 64 Z" fill="#a7f3d0" stroke="#2c221e" stroke-width="2.5"/>
-                        <rect x="350" y="40" width="305" height="100" rx="16" fill="#ffffff" stroke="#047857" stroke-width="3"/>
-                        <text x="502" y="84" text-anchor="middle" font-size="20" font-weight="900" fill="#047857">勞資調解與制度倡議</text>
-                        <text x="502" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">專業管理 × 權益保障</text>
+                        <!-- 平衡天平 -->
+                        <line x1="220" y1="36" x2="220" y2="146" stroke="#2c221e" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="170" y1="146" x2="270" y2="146" stroke="#2c221e" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="145" y1="62" x2="295" y2="62" stroke="#047857" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M128 96 L162 96 L145 62 Z" fill="#a7f3d0" stroke="#2c221e" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M278 96 L312 96 L295 62 Z" fill="#fef08a" stroke="#2c221e" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- 紅包信封 vs 握緊的合約與夥伴之手 -->
+                        <rect x="415" y="46" width="135" height="88" rx="14" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
+                        <path d="M445 92 Q468 70 485 92 Q502 114 522 88" stroke="#047857" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                        <circle cx="482" cy="64" r="10" fill="#fbbf24" stroke="#2c221e" stroke-width="2"/>
                     </svg>`
             };
             return scenes[themeKey] || '';
         }
 
-        /* ─── 4. 4 週（28 天）主線情境 ─── */
+        /* ─── 4. 4 週（28 天）主線情境（白話選項＋選擇後現場回饋與防身小筆記） ─── */
         const weeklyMajorEvents = {
             1: {
                 phase: "第 1 週 · 薪資與工時",
                 speaker: "督導",
                 scene: "salary",
-                text: "發薪前督導拿出《永續發展樂捐同意書》：「補助還沒下來，先『樂捐』3000元幫機構周轉。你也是助人工作者，能理解幫機構就是在幫案主吧？」",
+                text: "發薪前督導拿出《永續發展樂捐同意書》：「補助款還沒撥下來，大家先『樂捐』3,000 元幫機構周轉。你也是助人工作者，幫機構就是幫案主，對吧？」",
                 options: [
                     {
-                        text: "點出財務風險：點出補助核銷與公信力風險拒絕回捐，主動改以其他方式協助機構",
+                        text: "「可是這筆是政府補助款，帳面上如果出現回捐，萬一被稽核到會影響機構信譽，我改用其他行政方式幫忙好嗎？」",
                         resolve: (e) => {
-                            state.health -= 3;
-                            addItemUnique("財務風險轉譯");
-                            floatText("財務風險轉譯入庫", "up", e);
-                            pushLog("運用資源與責信觀點點出回捐風險，保住全額薪資並提出行政協助方案。");
-                            nextStep();
+                            state.health -= 4;
+                            addItemUnique("稽核風險說帖");
+                            floatText("守住全額薪資", "up", e);
+                            pushLog("用核銷與稽核風險婉拒回捐，保住薪資，但督導表情明顯冷了下來。");
+                            showResolution(
+                                "督導愣了一下，臉色有些僵硬地收回同意書：「……算了，既然你這麼算計，那這件事先別張揚。」雖然氣氛變冷，但你成功守住了 $3,000 薪資。",
+                                "💡 職場防身筆記：不直接用「違法」硬碰硬，而是幫主管指出「機構查核風險」，往往比講大道理更容易讓對方退步。"
+                            );
                         }
                     },
                     {
-                        text: "策略性緩兵＋留證：先帶回與家人討論再回覆，並拍下同意書正本存證",
+                        text: "「這筆錢我需要先跟家人商量一下，同意書我先帶回去看，明天再回覆您。」（順手拍下正本留存）",
                         resolve: (e) => {
                             state.health -= 2;
                             addItemUnique("回捐同意書");
-                            floatText("留存回捐同意書影本", "up", e);
-                            pushLog("採取緩兵之計避免當場簽字，並留存同意書文件紀錄。");
-                            nextStep();
+                            floatText("留存同意書影本", "up", e);
+                            pushLog("先拖延簽字並拍下回捐同意書正本存證。");
+                            showResolution(
+                                "督導皺了皺眉說：「好吧，明天中午前給我答覆。」你順利脫身，手機裡也多了一張白紙黑字的關鍵照片。",
+                                "💡 職場防身筆記：遇到當場施壓簽文件時，先用「家人／再確認」爭取緩衝時間，並把文件拍下來，永遠別在壓力下立刻簽名。"
+                            );
                         }
                     },
                     {
-                        text: "直接翻臉拒絕：當場表態要檢舉，保住薪資但隔天被塞入棘手舊案",
+                        text: "「這本來就是違法的薪資回捐，我不可能簽，而且我會保留檢舉的權利！」",
                         resolve: (e) => {
                             state.avgHours = Number((state.avgHours + 1.5).toFixed(1));
                             state.health -= 10;
                             floatText("工作日均工時 +1.5h", "warn", e);
-                            pushLog("正面衝突保住薪資，但後續被指派較多高耗能舊案。");
-                            nextStep();
+                            pushLog("正面翻臉拒簽保住薪資，但隔天立刻被塞入好幾件棘手舊案。");
+                            showResolution(
+                                "督導冷笑一聲轉身離開。薪水雖然保住了，但隔天早上你的桌上突然多出三疊沒人想接的陳年棘手個案。",
+                                "💡 職場防身筆記：正面對決雖然痛快，但在缺乏外部後援前容易遭職場冷處理或塞案報復，記得同步留下派案紀錄。"
+                            );
                         }
                     }
                 ]
@@ -1492,39 +1644,48 @@
                 phase: "第 1 週 · 負荷管理",
                 speaker: "督導",
                 scene: "clock",
-                text: "下午五點半，工作還剩一堆。督導走過來說：「時間到了先刷下班卡再回來，系統別掛著，不然月底報表超時不好交代。」",
+                text: "下午五點半，急難救助申請跟評鑑表單還剩一堆。督導經過你座位：「時間到了先刷下班卡再回來弄，系統別掛著，不然月底報表超時很難交代。」",
                 options: [
                     {
-                        text: "負荷優先排序：今晚先做「急難紀錄」或「評鑑總表」，其餘明早處理",
+                        text: "「督導，我現在準時下班的話，今晚只能先送出『急難救助』或『評鑑總表』其中一樣，您覺得哪件最急？」",
                         resolve: (e) => {
-                            state.health = Math.min(100, state.health + 2);
-                            addItemUnique("負荷優先排序");
-                            floatText("與主管商議負荷排序", "up", e);
-                            pushLog("透過協商優先順序讓督導同意準時下班。");
-                            nextStep();
+                            state.health = Math.min(100, state.health + 1);
+                            addItemUnique("工作排序共識");
+                            floatText("建立工作排序共識", "up", e);
+                            pushLog("請主管拍板工作優先順序，準時下班，但仍掛心沒做完的文書。");
+                            showResolution(
+                                "督導嘆了口氣：「那就先送急難救助，評鑑明天再說。不過別人都能做完，你自己效率也要抓緊一點。」你準時走出了辦公室，心裡仍隱約掛念著案家。",
+                                "💡 職場防身筆記：社工常因為「怕耽誤案主」而自己吞下超時；把「先做哪一件」交回給主管拍板，才能讓超載的工作量被看見。"
+                            );
                         }
                     },
                     {
-                        text: "結構化模板＋報備補休：用重點摘要模板加快進度，正式申請 1 小時補休並排休",
+                        text: "「這兩件今天都卡期限，我先用精簡模板趕完，但系統上我會正式申請 1 小時補休，這週五提早走。」",
                         resolve: (e) => {
-                            state.avgHours = Number((state.avgHours + 0.2).toFixed(1));
+                            state.avgHours = Number((state.avgHours + 0.3).toFixed(1));
                             state.compHours += 1;
                             state.health -= 3;
-                            addItemUnique("負荷透明化");
+                            addItemUnique("正式補休單");
                             floatText("累積補休 +1 小時", "up", e);
-                            pushLog("運用結構化紀錄模板並正式申請補休，工時與產出更透明。");
-                            nextStep();
+                            pushLog("堅持正式報備補休並完成急件，守住加班事實紀錄。");
+                            showResolution(
+                                "督導雖然嘟囔了幾句「核銷很麻煩」，但看你態度堅定還是簽了補休單。你多留了一小時把急件送出，至少這段時間沒有白白消失。",
+                                "💡 職場防身筆記：只要還在處理公務，就應該留下正式加班或補休紀錄，「先刷卡再做事」會讓過勞在帳面上完全隱形。"
+                            );
                         }
                     },
                     {
-                        text: "配合刷卡＋留存軌跡：先刷卡但拍下關機時間與存檔畫面留底",
+                        text: "「好，我先去刷卡……」（刷卡後默默回座位趕工，順手拍下電腦關機時間）",
                         resolve: (e) => {
                             state.avgHours = Number((state.avgHours + 1.5).toFixed(1));
                             state.health -= 8;
                             addItemUnique("隱形工時紀錄");
                             floatText("留存隱形工時紀錄", "warn", e);
-                            pushLog("配合先刷卡後趕工，並留存實際工時軌跡。");
-                            nextStep();
+                            pushLog("配合先刷卡後趕工到深夜，並拍下實際存檔與關機畫面。");
+                            showResolution(
+                                "你不想在試用期跟主管起衝突，刷完卡又坐到晚上八點半才離開。雖然案家明天能順利拿到補助，但你的肩膀已經緊繃到發痛。",
+                                "💡 職場防身筆記：如果當下真的被迫先刷卡，請務必拍下「下班後的檔案修改時間或通訊紀錄」，這些都是未來主張加班費的依據。"
+                            );
                         }
                     }
                 ]
@@ -1534,37 +1695,46 @@
                 speaker: "督導",
                 scene: "crisis",
                 bgClass: "scene-corridor",
-                text: "高風險個案情緒失控揚言輕生。你回報督導，督導卻說：「現在我沒人，你離那邊最近，先自己過去安撫一下，記得拍照回報。」",
+                text: "晚上九點半，高危機個案在電話裡情緒失控揚言輕生。督導在群組回你：「現在沒其他人力，你住最近，先自己過去敲門安撫，記得拍照回報。」",
                 options: [
                     {
-                        text: "啟動安全 SOP 與跨網絡協作：通報 110/119，在安全處與警消會合後再進入",
+                        text: "「這已經有立即生命危險，我先打 110 和 119 同步通報，到樓下安全處等警消會合後再一起上樓。」",
+                        resolve: (e) => {
+                            state.health -= 4;
+                            addItemUnique("警消協作紀錄");
+                            floatText("啟動警消會同出勤", "up", e);
+                            pushLog("堅持在樓下與警消會合後才進門，在煎熬等待中守住安全底線。");
+                            showResolution(
+                                "在樓下等警消的 12 分鐘裡，你聽見樓上傳來摔東西的巨響，手心全是冷汗、自責著是不是該先衝上去；直到警消到場破門協助送醫，你才終於鬆了一口氣。",
+                                "💡 職場防身筆記：沒有安全防護的單獨夜間家訪，容易讓社工暴露在不可控風險中；跨網絡通報警消會同，既是保護案主也是保護自己。"
+                            );
+                        }
+                    },
+                    {
+                        text: "「我現在出發去現場外圍，但請督導同步聯繫家屬並調度另一位夥伴支援，結束後我需要時間做事件減壓。」",
                         resolve: (e) => {
                             state.health -= 3;
-                            addItemUnique("安全管理與網絡協作");
-                            floatText("啟動安全管理與網絡協作", "up", e);
-                            pushLog("依危機處遇安全規範通報警消會同，守住人身安全底線。");
-                            nextStep();
+                            addItemUnique("督導支援請求");
+                            floatText("請求督導分擔調度", "up", e);
+                            pushLog("要求督導同步聯絡家屬與支援人力，不獨自承擔夜間危機。");
+                            showResolution(
+                                "督導原本想推託，但在你明確列出需要聯絡的家屬與危機等級後，終於願意在電話端協助聯繫警政與家屬，你不再是孤身一人面對黑暗走廊。",
+                                "💡 職場防身筆記：督導不只是派案的人，更有責任在危機時刻提供行政調度與情緒支持，遇到高風險狀況一定要把督導拉進來。"
+                            );
                         }
                     },
                     {
-                        text: "啟動督導支持與行政功能：請求調度備勤救援支援，並安排事後減壓討論",
-                        resolve: (e) => {
-                            state.health -= 2;
-                            addItemUnique("督導功能啟動術");
-                            floatText("啟動督導行政與支持功能", "up", e);
-                            pushLog("運用督導功能請求跨系統支援與事件後減壓。");
-                            nextStep();
-                        }
-                    },
-                    {
-                        text: "警消會同出勤＋留存派工紀錄：依規協作處理後，留存夜間派工交辦紀錄",
+                        text: "「收到，我現在過去，但我會把這段派工訊息截圖備份，並同步通報 110 到場協助。」",
                         resolve: (e) => {
                             state.avgHours = Number((state.avgHours + 1.2).toFixed(1));
                             state.health -= 8;
-                            addItemUnique("夜間違法派工紀錄");
+                            addItemUnique("夜間派工紀錄");
                             floatText("留存夜間派工紀錄", "warn", e);
-                            pushLog("完成夜間危機處遇，並存證夜間派工紀錄。");
-                            nextStep();
+                            pushLog("備份夜間要求獨自訪視的對話紀錄，並通報警方到場。");
+                            showResolution(
+                                "處理完送醫程序回到家已經凌晨一點。你把督導那句「先自己過去」的截圖存進雲端資料夾，心裡對這間機構的信任又少了一截。",
+                                "💡 職場防身筆記：機構對員工負有安全保護義務，若主管仍要求深夜獨自涉險，留存派工紀錄能在關鍵時刻釐清責任歸屬。"
+                            );
                         }
                     }
                 ]
@@ -1573,37 +1743,46 @@
                 phase: "第 3 週 · 組織責信",
                 speaker: "執行長",
                 scene: "media",
-                text: "你追蹤的高風險案發生出事了，媒體與檢調介入。執行長拍著你的肩說：「機構募款不能毀，對外先說是『個別社工訪視未落實』，你先扛下來。」",
+                text: "你追蹤的高風險家庭還是出了意外，媒體與主管機關都來關切。執行長把你叫進辦公室：「機構募款不能垮，對外先說是『個別社工訪視未落實』，你先扛一下。」",
                 options: [
                     {
-                        text: "檢視組織責信並亮出通報歷程：拒絕背黑鍋，出示歷次依法通報與處遇紀錄",
+                        text: "「執行長，這三個月我每次訪視都有依規定評估並向上通報，這是完整紀錄時間軸，我不能簽字承認個人疏失。」",
                         resolve: (e) => {
                             state.health -= 9;
-                            addItemUnique("制度失靈鐵證");
-                            floatText("留存處遇通報歷程", "up", e);
-                            pushLog("提出歷次處遇通報紀錄，釐清系統性風險與個人職責邊界。");
-                            nextStep();
+                            addItemUnique("通報歷程時間軸");
+                            floatText("提出通報歷程自保", "up", e);
+                            pushLog("亮出歷次依法通報與評估紀錄，拒絕成為機構推卸責任的代罪羔羊。");
+                            showResolution(
+                                "執行長看著那一疊白紙黑字的通報單，臉色鐵青地沉默了半分鐘：「……行，那檢討報告我再跟董事會討論。」雖然壓力大到胃痛，但你守住了清白。",
+                                "💡 職場防身筆記：重大意外發生時，組織常本能想找基層「止血」；平時寫清楚的評估與向上通報紀錄，就是最硬的護身符。"
+                            );
                         }
                     },
                     {
-                        text: "連結工會與專業支持：你在有工會與法律諮詢前不簽署單方歸責文件",
+                        text: "「這件事牽涉到法律與專業聲譽，在跟社工工會和律師討論完之前，我不會簽任何檢討或自白文件。」",
                         resolve: (e) => {
                             state.health -= 7;
                             state.unionConnected = true;
-                            addItemUnique("工會聲援");
-                            floatText("連結工會與專業支持", "up", e);
-                            pushLog("聯繫社工工會與專業支持資源，避免單獨面對高壓歸責。");
-                            nextStep();
+                            addItemUnique("工會與律師後援");
+                            floatText("連結工會與專業後援", "up", e);
+                            pushLog("聯繫社工工會與法律諮詢，拒絕在孤立無援下簽署單方歸責文件。");
+                            showResolution(
+                                "聽到「工會和律師」，執行長原本強硬的語氣立刻軟了半截：「我也只是隨口提個方向，你別這麼激動。」當天晚上工會夥伴就陪你逐條檢視了所有紀錄。",
+                                "💡 職場防身筆記：面對高層施壓時，千萬別一個人關在會議室裡簽任何切結書，引入工會或外部專業支持能立刻打破權力不對等。"
+                            );
                         }
                     },
                     {
-                        text: "身心重創請病假就醫：出現恐慌與失眠症狀，先請假就醫調適創傷",
+                        text: "（連續失眠加上胸悶恐慌，你決定先向身心科求診並請病假休養幾天，暫時離開高壓現場）",
                         resolve: (e) => {
                             state.salary -= 1500;
-                            state.health = Math.min(100, state.health + 5);
-                            floatText("就醫休養健康 +5%", "up", e);
-                            pushLog("因重大個案衝擊出現替代創傷反應，請假就醫調適。");
-                            nextStep();
+                            state.health = Math.min(100, state.health + 6);
+                            floatText("請假就醫健康 +6%", "up", e);
+                            pushLog("察覺嚴重替代創傷與恐慌反應，選擇請病假就醫調適。");
+                            showResolution(
+                                "雖然請病假扣了部分薪資，主管也有微詞，但坐在診間哭出來的那一刻，你終於承認自己不是鐵打的——先接住自己，才有機會面對接下來的風暴。",
+                                "💡 職場防身筆記：重大創傷事件後的失眠、自責與恐慌是正常的壓力反應，及時就醫與暫離現場不是軟弱，而是必要的心理急救。"
+                            );
                         }
                     }
                 ]
@@ -1612,40 +1791,52 @@
                 phase: "第 4 週 · 制度倡議",
                 speaker: "工會與夥伴",
                 scene: "justice",
-                text: "第 4 週進入勞資調解與制度檢討關頭。執行長在走廊攔住你：「鬧大不好看，我私下包兩萬塊給你，撤案吧。」",
+                text: "第 4 週進入勞資調解與檢討關頭。執行長在走廊攔住你：「事情鬧大對你以後找工作也不好，我私下包兩萬塊給你，這件事就這樣算了。」",
                 options: [
                     {
-                        text: "內部倡議與制度改善提案：結合管理策略與紀錄，推動合理補休、安全 SOP 與薪資透明",
-                        resolve: () => {
-                            const hasStrategy = state.items.some(k => ["財務風險轉譯", "負荷優先排序", "負荷透明化", "安全管理與網絡協作", "督導功能啟動術"].includes(k));
+                        text: "「我不要私下紅包。我希望今天在會議上把補休制度、夜間派工安全規範與薪資透明寫進正式決議。」",
+                        resolve: (e) => {
+                            const hasStrategy = state.items.some(k => ["稽核風險說帖", "工作排序共識", "正式補休單", "警消協作紀錄", "督導支援請求"].includes(k));
                             state.pendingEnding = (hasStrategy && state.items.length >= 2) ? "reform" : "compromise";
-                            pushLog("在調解會議提出制度改善提案，進入第 4 週最終結算階段。");
-                            nextStep();
+                            floatText("提交制度改善提案", "up", e);
+                            pushLog("拒絕私下和解，將這個月累積的溝通經驗化為具體的制度改善提案。");
+                            showResolution(
+                                "調解委員與幾位資深同事都點頭認同你的提案。執行長雖然無奈，但在外部見證下不得不承諾重新檢討加班補休與夜間出勤規範。",
+                                "💡 職場防身筆記：把個人委屈轉化為「大家都能受惠的制度規則」，是讓社福職場真正往前走一步的最強力量。"
+                            );
                         }
                     },
                     {
-                        text: "依法調解＋工會協作：拒絕私下紅包，出示留存紀錄與工會協同爭取法定權益",
-                        resolve: () => {
-                            const hasRecord = state.items.some(k => ["回捐同意書", "隱形工時紀錄", "夜間違法派工紀錄", "制度失靈鐵證"].includes(k));
+                        text: "「這兩萬塊我不能收。我已經把這一個月的紀錄交給工會，我們照法定調解程序把該還的權益算清楚。」",
+                        resolve: (e) => {
+                            const hasRecord = state.items.some(k => ["回捐同意書", "隱形工時紀錄", "夜間派工紀錄", "通報歷程時間軸"].includes(k));
                             state.pendingEnding = (state.unionConnected || hasRecord) ? "good" : "compromise";
-                            pushLog("拒絕私下和解紅包，與工會共同提交正式紀錄與訴求。");
-                            nextStep();
+                            floatText("啟動正式勞資調解", "up", e);
+                            pushLog("拒絕封口紅包，帶著留存的書面證據與工會共同進行正式調解。");
+                            showResolution(
+                                "當你在調解桌上攤開這幾週留存的紀錄與工會支援時，資方再也無法用「誤會一場」帶過，只能依法核算積欠的補休與勞動條件。",
+                                "💡 職場防身筆記：面對不當對待時，留存證據加上集體發聲，能讓法律條文從紙上文字變成真正保護你的盾牌。"
+                            );
                         }
                     },
                     {
-                        text: "收下兩萬塊和解金撤案：不想再拉扯，拿錢簽保密協議後默默離職",
-                        resolve: () => {
+                        text: "「我真的累了，這兩萬塊我收下，但我會先看清楚和解書上有沒有奇怪的保密條款，拿完這筆就準備離職休息。」",
+                        resolve: (e) => {
                             state.salary += 20000;
                             state.pendingEnding = "compromise";
-                            pushLog("收下和解金並簽署協議，著手辦理交接與後續職涯規劃。");
-                            nextStep();
+                            floatText("和解金 +$20,000 · 啟動止損", "up", e);
+                            pushLog("決定離開消耗身心的環境，審慎確認和解條件後為自己按下止損鍵。");
+                            showResolution(
+                                "你沒有讓自己繼續留在有毒的環境裡內耗，在確認未喪失基本法定保障後收下補償、遞出辭呈。走出大門那一刻，天空比過去四週都還要藍。",
+                                "💡 職場防身筆記：離開不健康的組織是勇敢的自我保護！唯一要小心的是：簽和解書前務必看清「是否拋棄一切民事／勞動請求權」，別輕易簽下不對等的保密條款。"
+                            );
                         }
                     }
                 ]
             }
         };
 
-        /* ─── 5. 每週非重要事件日期合併呈現（選擇後獨立呈現週一哭哭訊息） ─── */
+        /* ─── 5. 每週非重要事件日期合併呈現（含慢性過勞判定與獨立週一哭哭畫面） ─── */
         const weeklyMergedSchedules = {
             3: {
                 weekNum: 1,
@@ -1654,7 +1845,7 @@
                 weekdayRange: "DAY 03–05",
                 weekendRange: "DAY 06–07",
                 weekdaySummary: "依序完成個案訪視紀錄、服務量能盤點與核銷單據整理。",
-                prompt: "第 1 週日常空檔，你想優先強化哪一塊管理重心？",
+                prompt: "第 1 週日常空檔，你想優先把力氣花在哪裡？",
                 showMondayCry: true
             },
             9: {
@@ -1664,7 +1855,7 @@
                 weekdayRange: "DAY 09–12",
                 weekendRange: "DAY 13–14",
                 weekdaySummary: "完成夜間危機追蹤照會、個案研討會與方案評鑑資料彙整。",
-                prompt: "方案評鑑與家訪同時逼近，第 2 週你想把重心放在哪裡？",
+                prompt: "評鑑與家訪同時逼近，第 2 週你想優先顧好哪一塊？",
                 showMondayCry: true
             },
             16: {
@@ -1673,8 +1864,8 @@
                 dayEnd: 21,
                 weekdayRange: "DAY 16–19",
                 weekendRange: "DAY 20–21",
-                weekdaySummary: "彙整歷次依法通報時間軸、出席內部案情檢討並與夥伴互相支持。",
-                prompt: "面對高壓工作與行政期待，第 3 週你希望優先......？",
+                weekdaySummary: "彙整歷次通報時間軸、出席內部案情檢討並與夥伴互相打氣。",
+                prompt: "面對高壓工作與外界檢視，第 3 週你希望優先......？",
                 showMondayCry: true
             },
             23: {
@@ -1683,8 +1874,8 @@
                 dayEnd: 28,
                 weekdayRange: "DAY 23–26",
                 weekendRange: "DAY 27–28",
-                weekdaySummary: "追蹤勞資調解會議紀錄、完成本月結案交接清冊與職場紀錄盤點。",
-                prompt: "第 4 週收尾階段，你打算如何配置最後的能量與時間？",
+                weekdaySummary: "追蹤調解會議後續、完成本月結案交接清冊與職場紀錄盤點。",
+                prompt: "第 4 週收尾階段，你打算如何配置最後的能量？",
                 showMondayCry: false
             }
         };
@@ -1715,6 +1906,26 @@
             const dStartStr = String(block.dayStart).padStart(2, '0');
             const dEndStr = String(block.dayEnd).padStart(2, '0');
 
+            /* 慢性過勞檢核：日均工時 >= 9.5h 時，週末休息也補不回累積消耗 */
+            const isOverworked = state.avgHours >= 9.5;
+            const weekendChip = document.getElementById('mergeWeekendChip');
+            const weekendBadge = document.getElementById('mergeWeekendBadge');
+            const weekendDesc = document.getElementById('mergeWeekendDesc');
+
+            if (isOverworked) {
+                weekendChip.classList.add('fatigue-chip');
+                weekendBadge.style.background = '#fee2e2';
+                weekendBadge.style.borderColor = '#b91c1c';
+                weekendBadge.innerText = '慢性過勞 -4%';
+                weekendDesc.innerText = `日均工時已達 ${state.avgHours.toFixed(1)}h！週末光靠補眠也追不上身體透支。`;
+            } else {
+                weekendChip.classList.remove('fatigue-chip');
+                weekendBadge.style.background = '#d1fae5';
+                weekendBadge.style.borderColor = '#065f46';
+                weekendBadge.innerText = '健康 +5%';
+                weekendDesc.innerText = '終於休假了！暫時離開訊息轟炸，好好喘口氣。';
+            }
+
             document.getElementById('mergeCalTitle').innerText = `第 ${block.weekNum} 週日程合併 · DAY ${dStartStr} – DAY ${dEndStr}`;
             document.getElementById('mergeWeekdayLabel').innerText = `📅 ${block.weekdayRange} · 平日實務`;
             document.getElementById('mergeWeekdayDesc').innerText = block.weekdaySummary;
@@ -1724,32 +1935,35 @@
             const container = document.getElementById('mergeOptionsContainer');
             container.innerHTML = '';
 
+            const weekendDelta = isOverworked ? -4 : 5;
+
             const choices = [
                 {
-                    label: "🧭 精簡紀錄流程與盤點派案負荷（工作日均工時 -0.4h / 週末淨健康 +3%）",
+                    label: `🧭 整理標準化紀錄模板、簡化重複文書（工作日均工時 -0.4h）`,
                     apply: (e) => {
                         state.avgHours = Math.max(8.0, Number((state.avgHours - 0.4).toFixed(1)));
-                        state.health = Math.max(0, Math.min(100, state.health + 5 - 2));
-                        floatText("均工時 -0.4h · 週末恢復", "up", e);
-                        pushLog(`第 ${block.dayStart}–${block.dayEnd} 天合併結算：週末休假恢復並精簡文書流程，均工時下降 0.4h。`, true);
+                        state.health = Math.max(0, Math.min(100, state.health + weekendDelta - 1));
+                        floatText(isOverworked ? "均工時 -0.4h · 過勞耗損" : "均工時 -0.4h · 週末恢復", isOverworked ? "warn" : "up", e);
+                        pushLog(`第 ${block.dayStart}–${block.dayEnd} 天合併結算：簡化文書流程讓日均工時下降 0.4h。`, true);
                     }
                 },
                 {
-                    label: "📚 參與社工管理與專業實務進修（每月實拿薪資 +$1,500 / 週末淨健康 +3%）",
+                    label: `🤝 盤點外部資源與同儕聯絡網（累積談判底氣＋均工時 -0.2h）`,
                     apply: (e) => {
-                        state.salary += 1500;
-                        state.health = Math.max(0, Math.min(100, state.health + 5 - 2));
-                        floatText("實拿薪資 +$1,500", "up", e);
-                        pushLog(`第 ${block.dayStart}–${block.dayEnd} 天合併結算：週末休假恢復並完成專業進修，實拿薪資 +$1,500。`, true);
+                        state.networkEdge = true;
+                        state.avgHours = Math.max(8.0, Number((state.avgHours - 0.2).toFixed(1)));
+                        state.health = Math.max(0, Math.min(100, state.health + weekendDelta));
+                        floatText("跨網絡資源與人脈 +1", "up", e);
+                        pushLog(`第 ${block.dayStart}–${block.dayEnd} 天合併結算：建立外部支援人脈，面對機構施壓更有底氣。`, true);
                     }
                 },
                 {
-                    label: "🧘 安排督導支持討論與自我喘息（週末＋支持身心健康 +15% / 累積補休 +1h）",
+                    label: `🧘 找信任的夥伴聊聊＋週末徹底斷網休息（身心健康 +14% / 補休 +1h）`,
                     apply: (e) => {
-                        state.health = Math.max(0, Math.min(100, state.health + 5 + 10));
+                        state.health = Math.max(0, Math.min(100, state.health + weekendDelta + 14));
                         state.compHours += 1;
-                        floatText("身心健康 +15% · 補休 +1h", "up", e);
-                        pushLog(`第 ${block.dayStart}–${block.dayEnd} 天合併結算：透過支持討論與週末充分喘息，健康大幅回升並留存 1h 補休。`, true);
+                        floatText("身心健康大幅回升 · 補休 +1h", "up", e);
+                        pushLog(`第 ${block.dayStart}–${block.dayEnd} 天合併結算：透過支持對話與徹底休息，身心狀態明顯回穩。`, true);
                     }
                 }
             ];
@@ -1782,7 +1996,6 @@
                     }
 
                     if (block.showMondayCry) {
-                        /* 非重要事件選擇後，獨立呈現「又要週一了😭」放大畫面 */
                         mergeContainer.classList.add('hidden');
                         const nextWeek = block.weekNum + 1;
                         document.getElementById('mondayShockTitle').innerText = "……又要週一了 😭";
@@ -1873,6 +2086,32 @@
             }
         }
 
+        /* 重大事件選擇後，顯示簡潔白話的現場反應與防身小筆記 */
+        function showResolution(reactionText, tipText) {
+            updateStatus();
+            if (state.health <= 0) {
+                endGame("burnout");
+                return;
+            }
+
+            const resBox = document.getElementById('resolutionBox');
+            document.getElementById('resolutionReaction').innerText = reactionText;
+            document.getElementById('resolutionTip').innerText = tipText;
+            resBox.classList.remove('hidden');
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn-primary';
+            nextBtn.innerText = '繼續推進本週日程 ➔';
+            nextBtn.onclick = (e) => {
+                e.stopPropagation();
+                resBox.classList.add('hidden');
+                nextStep();
+            };
+            container.appendChild(nextBtn);
+        }
+
         function triggerEvent(day) {
             updateStatus();
             if (state.health <= 0) {
@@ -1881,6 +2120,8 @@
             }
 
             const weekNum = Math.ceil(day / 7);
+            const resBox = document.getElementById('resolutionBox');
+            if (resBox) resBox.classList.add('hidden');
 
             const calEl = document.getElementById('inlineCalendar');
             if (calEl) {
@@ -1946,7 +2187,7 @@
                     isTyping = false;
                     if (callback) callback();
                 }
-            }, 18);
+            }, 16);
         }
 
         function skipTypewriter() {
@@ -1966,9 +2207,9 @@
             el.style.color = type === 'down' ? '#f87171' : (type === 'warn' ? '#fbbf24' : '#34d399');
 
             let targetId = 'statusPhaseItem';
-            if (msg.includes("健康") || msg.includes("恢復")) targetId = 'statusHealthItem';
+            if (msg.includes("健康") || msg.includes("恢復") || msg.includes("過勞")) targetId = 'statusHealthItem';
             else if (msg.includes("工時") || msg.includes("補休")) targetId = 'statusHoursItem';
-            else if (msg.includes("薪資")) targetId = 'statusSalaryItem';
+            else if (msg.includes("薪資") || msg.includes("和解金")) targetId = 'statusSalaryItem';
 
             const targetEl = document.getElementById(targetId) || document.getElementById('topStatusBar');
             const rect = targetEl.getBoundingClientRect();
@@ -2034,11 +2275,10 @@
                 fill.style.backgroundColor = state.health < 35 ? '#ef4444' : (state.health < 65 ? '#f59e0b' : '#10b981');
             }
 
-            /* 依照全日 24 小時比例計算圓餅圖角度（8h = 33.33% = 1/3 圓） */
             const pct = Math.min(100, Math.max(0, (state.avgHours / 24) * 100));
             const pie = document.getElementById('pieChart');
             if (pie) {
-                const col = state.avgHours > 10 ? '#ef4444' : (state.avgHours > 8.5 ? '#f59e0b' : '#10b981');
+                const col = state.avgHours >= 9.5 ? '#ef4444' : (state.avgHours > 8.5 ? '#f59e0b' : '#10b981');
                 pie.style.background = `conic-gradient(${col} 0% ${pct.toFixed(2)}%, #f5efe6 ${pct.toFixed(2)}% 100%)`;
             }
 
@@ -2046,7 +2286,7 @@
             if (bag) {
                 bag.innerHTML = '';
                 if (state.items.length === 0) {
-                    bag.innerHTML = `<div class="bag-empty-hint">[ 運用管理策略與留存關鍵紀錄，將在這裡累積 ]</div>`;
+                    bag.innerHTML = `<div class="bag-empty-hint">[ 每次溝通與留存的紀錄，都會收進這裡 ]</div>`;
                 } else {
                     state.items.forEach(key => {
                         const info = itemDatabase[key];
@@ -2081,7 +2321,26 @@
             }
         }
 
-        /* ─── 7. 社群分享級手繪 Zine 結算畫面 ─── */
+        /* ─── 7. 社群分享級手繪 Zine 結算畫面與多結局進度 ─── */
+        function recordUnlockedEnding(type) {
+            const validTypes = ["reform", "good", "compromise", "burnout"];
+            const normalized = validTypes.includes(type) ? type : "burnout";
+            let unlocked = [];
+            try {
+                unlocked = JSON.parse(localStorage.getItem('sw_labor_endings_v1') || '[]');
+                if (!Array.isArray(unlocked)) unlocked = [];
+            } catch (err) {
+                unlocked = [];
+            }
+            if (!unlocked.includes(normalized)) {
+                unlocked.push(normalized);
+                try {
+                    localStorage.setItem('sw_labor_endings_v1', JSON.stringify(unlocked));
+                } catch (err) {}
+            }
+            return unlocked.length;
+        }
+
         function makeStampSealSVG(color, topTxt, bottomTxt) {
             return `<svg width="82" height="82" viewBox="0 0 82 82" fill="none" xmlns="${SVG_NS}">
                 <circle cx="41" cy="41" r="36" fill="#ffffff" stroke="${color}" stroke-width="3.2" stroke-dasharray="6 3"/>
@@ -2104,8 +2363,8 @@
                     <path d="M234 104 L266 104 L250 68 Z" fill="#fde68a" stroke="#2c221e" stroke-width="2.5"/>
                     <path d="M175 42 C175 24, 198 18, 206 32 C194 38, 182 38, 175 42 Z" fill="#10b981" stroke="#2c221e" stroke-width="2.2"/>
                     <rect x="310" y="36" width="356" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
-                    <text x="488" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#047857">SYSTEM ADVOCACY · 制度倡議</text>
-                    <text x="488" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">以專業管理轉譯風險，建立永續工作規範</text>
+                    <text x="488" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#047857">推動制度改變 · 雙贏實踐</text>
+                    <text x="488" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">把管理溝通化為正式規範，讓助人走得長久</text>
                 </svg>`;
             }
             if (type === "good") {
@@ -2114,8 +2373,8 @@
                     <path d="M170 30 L236 54 V104 C236 142 170 170 170 170 C170 170 104 142 104 104 V54 L170 30 Z" fill="#38bdf8" stroke="#2c221e" stroke-width="3.5" stroke-linejoin="round"/>
                     <path d="M144 98 L163 117 L200 78" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
                     <rect x="305" y="36" width="360" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
-                    <text x="485" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#0369a1">RIGHTS &amp; COALITION · 依法維權</text>
-                    <text x="485" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">結合紀錄留存與工會支持，守住勞動底線</text>
+                    <text x="485" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#0369a1">有憑有據 · 依法守住底線</text>
+                    <text x="485" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">結合白紙黑字紀錄與工會後援，不孤軍奮戰</text>
                 </svg>`;
             }
             if (type === "compromise") {
@@ -2125,8 +2384,8 @@
                     <polygon points="198,72 182,112 142,128 158,88" fill="#f59e0b" stroke="#2c221e" stroke-width="2.5"/>
                     <circle cx="170" cy="100" r="7" fill="#2c221e"/>
                     <rect x="300" y="36" width="366" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
-                    <text x="483" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#b45309">PRAGMATIC STEP · 務實調整</text>
-                    <text x="483" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">盤點自身承受度，為下一段職涯保留能量</text>
+                    <text x="483" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#b45309">及時止損 · 為自己重新出發</text>
+                    <text x="483" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">辨識消耗環境並轉身離開，留住力氣走向下一站</text>
                 </svg>`;
             }
             return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
@@ -2134,8 +2393,8 @@
                 <path d="M170 166 C170 166 86 114 86 64 C86 38 106 22 130 22 C146 22 160 30 170 42 C180 30 194 22 210 22 C234 22 254 38 254 64 C254 114 170 166 170 166 Z" fill="#ef4444" stroke="#2c221e" stroke-width="3.5" stroke-linejoin="round"/>
                 <path d="M170 44 L154 84 L182 102 L162 152" stroke="#fef08a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                 <rect x="300" y="36" width="366" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
-                <text x="483" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#b91c1c">BURNOUT ALERT · 過勞警訊</text>
-                <text x="483" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">當負荷超出承載，及時停損與求助至關重要</text>
+                <text x="483" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#b91c1c">過勞警訊 · 身心電量耗盡</text>
+                <text x="483" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">長期超時與高壓累積，連週末都補不回透支</text>
             </svg>`;
         }
 
@@ -2145,6 +2404,9 @@
             document.getElementById('endingScreen').classList.remove('hidden');
             document.body.classList.remove('dizzy-mode', 'danger-border');
 
+            const unlockedCount = recordUnlockedEnding(type);
+            document.getElementById('unlockedEndingsBadge').innerText = `已解鎖結局：${unlockedCount} / 4`;
+
             document.getElementById('endSalary').innerText = `$${state.salary.toLocaleString()}`;
             document.getElementById('endHours').innerText = `${state.avgHours.toFixed(1)} h / 日`;
             document.getElementById('endHealth').innerText = `${Math.max(0, state.health)}%`;
@@ -2153,7 +2415,7 @@
             const pct = Math.min(100, Math.max(0, (state.avgHours / 24) * 100));
             const endPie = document.getElementById('endPieMini');
             if (endPie) {
-                const col = state.avgHours > 10 ? '#ef4444' : (state.avgHours > 8.5 ? '#f59e0b' : '#10b981');
+                const col = state.avgHours >= 9.5 ? '#ef4444' : (state.avgHours > 8.5 ? '#f59e0b' : '#10b981');
                 endPie.style.background = `conic-gradient(${col} 0% ${pct.toFixed(2)}%, #f5efe6 ${pct.toFixed(2)}% 100%)`;
             }
 
@@ -2161,31 +2423,36 @@
             const stampEl = document.getElementById('posterStampSeal');
             const visualEl = document.getElementById('endingVisual');
             const quoteEl = document.getElementById('endingQuote');
+            const hintEl = document.getElementById('endingNextHint');
 
             if (type === "reform") {
-                titleEl.innerText = "制度倡議與雙贏：推動管理的社工實踐者";
+                titleEl.innerText = "制度倡議與雙贏：推動改變的社工實踐者";
                 titleEl.className = "ending-title good";
                 stampEl.innerHTML = makeStampSealSVG("#047857", "ADVOCATE", "制度倡議");
                 visualEl.innerHTML = makeEndingBannerSVG("reform");
-                quoteEl.innerText = "「善用管理語言與制度倡議，讓專業尊嚴與組織運作找到可長久的平衡。」";
+                quoteEl.innerText = "「把每一次有界線的溝通變成正式制度，讓助人工作不必靠燃燒自己來維持。」";
+                hintEl.innerText = "✨ 試試看：若在前幾週多留存書面證據並連結工會，第 4 週也能走上「依法維權」路線喔！";
             } else if (type === "good") {
                 titleEl.innerText = "依法維權與協作：穩健守護權益的行動者";
                 titleEl.className = "ending-title good";
                 stampEl.innerHTML = makeStampSealSVG("#0369a1", "SOLIDARITY", "依法維權");
                 visualEl.innerHTML = makeEndingBannerSVG("good");
-                quoteEl.innerText = "「有界線、有紀錄、有夥伴，勞權爭取不必靠孤軍奮戰。」";
+                quoteEl.innerText = "「有界線、有紀錄、有夥伴，守住自己的勞動權益，才能接住更多需要幫助的人。」";
+                hintEl.innerText = "✨ 試試看：若累積兩項以上的溝通籌碼，第 4 週也能嘗試提出「制度改善提案」結局！";
             } else if (type === "compromise") {
-                titleEl.innerText = "務實調整與再出發：在現實中尋找下一步";
+                titleEl.innerText = "止損與再出發：在現實中保護自己的轉身";
                 titleEl.className = "ending-title normal";
-                stampEl.innerHTML = makeStampSealSVG("#b45309", "NEXT STEP", "務實調整");
+                stampEl.innerHTML = makeStampSealSVG("#b45309", "SELF CARE", "止損轉身");
                 visualEl.innerHTML = makeEndingBannerSVG("compromise");
-                quoteEl.innerText = "「每一次選擇都是對當下處境的回應，照顧好自己永遠是起點。」";
+                quoteEl.innerText = "「離開消耗身心的環境不是逃避，而是看清界線後，為自己做出的勇敢保護。」";
+                hintEl.innerText = "✨ 試試看：前幾週多累積溝通籌碼或書面紀錄，第 4 週就能解鎖「制度倡議」或「依法維權」！";
             } else {
                 titleEl.innerText = "過勞警訊：高壓消耗下的喘息提醒";
                 titleEl.className = "ending-title bad";
                 stampEl.innerHTML = makeStampSealSVG("#b91c1c", "WARNING", "過勞警訊");
                 visualEl.innerHTML = makeEndingBannerSVG("burnout");
-                quoteEl.innerText = "「大愛不是無限透支，看見消耗界線才能走得更遠。」";
+                quoteEl.innerText = "「大愛不是無限透支，當身體發出警報時，請允許自己先停下來被接住。」";
+                hintEl.innerText = "✨ 試試看：適時用工作排序降低日均工時（避免超過 9.5h），週末才能真正恢復身心電量！";
             }
         }
 
