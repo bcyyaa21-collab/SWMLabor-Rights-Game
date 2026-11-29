@@ -11,7 +11,7 @@
     <style>
         :root {
             --bg-main: #3c2e24;
-            --bg-card: rgba(255, 252, 247, 0.94);
+            --bg-card: rgba(255, 252, 247, 0.95);
             --color-text: #2c221e;
             --color-muted: #766059;
             --color-danger: #dc2626;
@@ -59,39 +59,48 @@
             display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 10;
         }
         .screen-panel {
-            background: var(--bg-card); border: 3px solid #2c2520; border-radius: 24px;
-            padding: 36px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-            box-shadow: var(--shadow-game);
+            background: var(--bg-card); border: 3px solid #2c2520; border-radius: 26px 14px 28px 16px / 14px 26px 16px 24px;
+            padding: 36px; box-shadow: 7px 7px 0px #2c221e, var(--shadow-game);
         }
         .hidden { display: none !important; }
 
-        /* ─── 頂部狀態列（SVG 圖示 + 響應式防擠壓卡片排版） ─── */
+        /* ─── 1. 手繪手帳風頂部狀態列（不規則墨線外框 + 紙張紋理 + 手繪 SVG 圖示） ─── */
         .status-bar {
             display: grid;
-            grid-template-columns: 1.35fr 0.9fr 1.05fr 1.05fr 0.95fr;
-            background: var(--bg-card);
-            border: 3px solid #2c2520;
-            border-radius: 18px;
-            padding: 12px;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: var(--shadow-game);
+            grid-template-columns: 1.38fr 0.88fr 1.06fr 1.06fr 0.94fr;
+            background-color: #fffdf8;
+            background-image:
+                radial-gradient(circle at 12% 20%, rgba(245, 158, 11, 0.09) 0%, transparent 45%),
+                repeating-linear-gradient(to bottom, transparent 0px, transparent 19px, rgba(168, 162, 158, 0.14) 20px);
+            border: 3px solid #2c221e;
+            border-radius: 24px 11px 22px 13px / 13px 22px 11px 24px;
+            padding: 12px 14px;
+            box-shadow: 6px 6px 0px #2c221e, 0 14px 32px rgba(0, 0, 0, 0.24);
             align-items: stretch;
             gap: 10px;
+            position: relative;
         }
         .status-item {
-            background: rgba(255, 255, 255, 0.65);
-            border: 1.5px solid rgba(44, 37, 32, 0.14);
-            border-radius: 12px;
-            padding: 9px 10px;
+            background: #ffffff;
+            border: 2.2px solid #2c221e;
+            border-radius: 16px 8px 15px 9px / 9px 15px 8px 16px;
+            box-shadow: 3px 3px 0px #2c221e;
+            padding: 8px 10px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
             text-align: center;
-            gap: 6px;
+            gap: 5px;
             min-width: 0;
+            transition: transform 0.18s ease;
         }
+        .status-item:nth-child(1) { transform: rotate(-0.45deg); background: #fffbeb; }
+        .status-item:nth-child(2) { transform: rotate(0.4deg); }
+        .status-item:nth-child(3) { transform: rotate(-0.35deg); }
+        .status-item:nth-child(4) { transform: rotate(0.45deg); }
+        .status-item:nth-child(5) { transform: rotate(-0.3deg); background: #f0fdf4; }
+
         .status-header {
             display: inline-flex;
             align-items: center;
@@ -101,15 +110,15 @@
         }
         .status-svg-icon {
             display: block;
-            width: 15px;
-            height: 15px;
+            width: 17px;
+            height: 17px;
             flex-shrink: 0;
         }
         .status-label {
             font-size: 0.76rem;
-            color: var(--color-muted);
-            font-weight: 700;
-            letter-spacing: 0.4px;
+            color: #443630;
+            font-weight: 800;
+            letter-spacing: 0.3px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -120,67 +129,93 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 28px;
+            min-height: 30px;
         }
         .status-value {
             font-size: 0.98rem;
             font-weight: 900;
-            color: #1e293b;
+            color: #1e1512;
             font-variant-numeric: tabular-nums;
             line-height: 1.25;
         }
         .phase-pill {
             display: inline-block;
-            background: #fef3c7;
-            color: #92400e;
-            border: 1.5px solid #f59e0b;
+            background: #fde68a;
+            color: #78350f;
+            border: 2px solid #2c221e;
+            box-shadow: 2px 2px 0px #2c221e;
             padding: 3px 10px;
-            border-radius: 999px;
-            font-size: 0.85rem;
+            border-radius: 14px 6px 15px 7px;
+            font-size: 0.83rem;
             font-weight: 900;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             max-width: 100%;
         }
+        /* 手繪塗鴉血條 */
         .pixel-health-bar {
             width: 100%;
             max-width: 112px;
-            height: 13px;
-            background: #3e322d;
-            border: 2px solid #2c2520;
-            border-radius: 999px;
-            padding: 1.5px;
+            height: 15px;
+            background: #f5efe6;
+            border: 2.2px solid #2c221e;
+            border-radius: 12px 6px 11px 7px / 7px 11px 6px 12px;
+            box-shadow: 2px 2px 0px #2c221e;
+            padding: 2px;
             display: flex;
             align-items: center;
             overflow: hidden;
+            position: relative;
         }
         .pixel-health-fill {
             height: 100%;
-            border-radius: 999px;
+            border-radius: 8px 4px 8px 4px;
             background: var(--color-success);
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.24) 0px,
+                rgba(255, 255, 255, 0.24) 4px,
+                transparent 4px,
+                transparent 8px
+            );
             width: 100%;
             transition: width 0.4s ease, background-color 0.4s ease;
         }
-        /* 全日 24 小時比例圓餅圖（8h = 33.33% = 1/3 圓） */
+        /* 手繪 24 小時比例圓餅圖（8h = 33.33% = 1/3 圓） */
+        .pie-chart-wrap {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
         .pie-chart-box {
             width: 34px;
             height: 34px;
-            border-radius: 50%;
-            border: 2px solid #2c2520;
-            background: conic-gradient(var(--color-success) 0% 33.33%, rgba(0, 0, 0, 0.08) 33.33% 100%);
-            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+            border-radius: 52% 48% 51% 49% / 49% 52% 48% 51%;
+            border: 2.2px solid #2c221e;
+            box-shadow: 2px 2px 0px #2c221e;
+            background: conic-gradient(var(--color-success) 0% 33.33%, #f5efe6 33.33% 100%);
             transition: background 0.5s ease;
-            flex-shrink: 0;
+        }
+        .pie-clock-ticks {
+            position: absolute;
+            inset: 0;
+            width: 36px;
+            height: 36px;
+            pointer-events: none;
         }
 
         /* ─── 主舞台與對話框 ─── */
         .main-stage { display: grid; grid-template-columns: 2.15fr 1fr; gap: 22px; align-items: stretch; }
         .dialogue-box {
-            background: linear-gradient(135deg, rgba(255, 254, 250, 0.97) 0%, rgba(252, 246, 238, 0.98) 100%);
+            background: linear-gradient(135deg, rgba(255, 254, 250, 0.98) 0%, rgba(252, 246, 238, 0.98) 100%);
             border: 3px solid #2c2520; border-radius: 28px 12px 32px 16px;
             padding: 42px 32px 28px 32px; position: relative; display: flex; flex-direction: column;
-            justify-content: space-between; min-height: 450px; box-shadow: 0 24px 60px rgba(19, 15, 22, 0.35);
+            justify-content: space-between; min-height: 450px; box-shadow: 6px 6px 0px #2c221e, 0 24px 60px rgba(19, 15, 22, 0.35);
             transform: rotate(-0.3deg);
         }
         .dialogue-speaker {
@@ -257,19 +292,19 @@
         /* ─── 側邊欄：策略箱與日誌 ─── */
         .sidebar { display: flex; flex-direction: column; gap: 16px; }
         .side-card {
-            background: var(--bg-card); border: 3px solid #2c2520; border-radius: 18px;
+            background: #fffdf8; border: 3px solid #2c2520; border-radius: 20px 10px 22px 12px;
             padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1;
-            min-height: 190px; box-shadow: var(--shadow-game); transition: box-shadow 0.35s ease, border-color 0.35s ease;
+            min-height: 190px; box-shadow: 5px 5px 0px #2c221e, var(--shadow-game); transition: box-shadow 0.35s ease, border-color 0.35s ease;
         }
-        .side-card.log-flash { border-color: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.45), var(--shadow-game); }
-        .side-card-title { font-size: 0.82rem; color: var(--color-muted); border-bottom: 1px solid rgba(62, 50, 45, 0.12); padding-bottom: 8px; font-weight: 700; }
+        .side-card.log-flash { border-color: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.45), 5px 5px 0px #2c221e; }
+        .side-card-title { font-size: 0.82rem; color: var(--color-muted); border-bottom: 2px dashed rgba(62, 50, 45, 0.22); padding-bottom: 8px; font-weight: 800; }
 
         .bag-grid-container {
             display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-height: 170px; overflow-y: auto; padding: 2px;
         }
         .bag-slot {
-            width: 100%; aspect-ratio: 1; background: rgba(30, 25, 20, 0.06); border: 2px solid #3e322d;
-            border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            width: 100%; aspect-ratio: 1; background: rgba(30, 25, 20, 0.05); border: 2px solid #3e322d;
+            border-radius: 11px 7px 10px 8px; cursor: pointer; display: flex; align-items: center; justify-content: center;
             transition: transform 0.15s ease, border-color 0.15s ease;
         }
         .bag-slot:hover { border-color: #be123c; transform: scale(1.04); }
@@ -297,251 +332,190 @@
             100% { transform: translate(-50%, 28px) scale(0.95); opacity: 0; }
         }
 
-        /* ─── 手繪風格日曆翻頁過場 + 週末後「又要週一了」獨立放大卡 ─── */
-        .calendar-flip-overlay {
+        /* ─── 2. 每週合併非重要日期黑畫面＋手繪日曆＋下方直接附加選項 ─── */
+        .weekly-merge-overlay {
             position: fixed; inset: 0; z-index: 9500;
-            background: rgba(24, 18, 15, 0.88);
+            background: rgba(15, 11, 10, 0.91);
             backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
             display: flex; flex-direction: column; justify-content: center; align-items: center;
-            padding: 24px; opacity: 0; pointer-events: none;
-            transition: opacity 0.32s ease;
+            padding: 18px; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+            overflow-y: auto;
         }
-        .calendar-flip-overlay.active {
-            opacity: 1; pointer-events: auto; cursor: pointer;
+        .weekly-merge-overlay.active {
+            opacity: 1; pointer-events: auto;
         }
 
-        .desk-calendar-stage {
-            perspective: 1400px;
+        .weekly-merge-container {
             width: 100%;
-            max-width: 400px;
+            max-width: 560px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
+            margin: auto;
+            animation: mergeCardPop 0.42s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+        }
+        @keyframes mergeCardPop {
+            0% { transform: translateY(18px) scale(0.94); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
         }
 
-        /* 手繪雙線圈裝訂環（SVG） */
-        .desk-calendar-wire {
+        .merge-wire-svg {
             width: 280px;
-            height: 34px;
-            margin-bottom: -18px;
-            z-index: 30;
+            height: 30px;
+            margin-bottom: -24px;
+            z-index: 5;
             pointer-events: none;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-        }
-        .desk-calendar-stage.monday-shock-mode .desk-calendar-wire {
-            opacity: 0;
-            transform: translateY(-10px) scale(0.9);
         }
 
-        .desk-calendar-stack {
-            position: relative;
+        .merge-calendar-sheet {
             width: 100%;
-            height: 325px;
-            transform-style: preserve-3d;
-            transition: transform 0.38s cubic-bezier(0.22, 1.25, 0.36, 1);
-        }
-        /* 「又要週一了😭」獨立畫面放大模式 */
-        .desk-calendar-stage.monday-shock-mode .desk-calendar-stack {
-            transform: scale(1.07);
-        }
-
-        /* 手繪質感撕頁紙張 */
-        .desk-calendar-page {
-            position: absolute;
-            inset: 0;
             background-color: #fffdf7;
             background-image:
-                radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.1) 0%, transparent 45%),
                 repeating-linear-gradient(to bottom, transparent 0px, transparent 23px, rgba(168, 162, 158, 0.16) 24px);
             border: 3.5px solid #2c221e;
-            /* 不規則手繪圓角 */
             border-radius: 26px 14px 28px 16px / 16px 26px 14px 24px;
-            box-shadow: 7px 8px 0px #1e1512, 0 22px 44px rgba(0, 0, 0, 0.5);
+            box-shadow: 7px 8px 0px #090706, 0 24px 50px rgba(0, 0, 0, 0.6);
+            padding: 16px 20px 18px 20px;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
-            transform-origin: top center;
-            backface-visibility: hidden;
-            transform: rotate(-0.6deg);
-        }
-        .desk-calendar-page.under-page {
-            z-index: 1;
-            transform: rotate(0.7deg) translate(2px, 3px);
-        }
-        .desk-calendar-page.active-page { z-index: 2; }
-
-        /* 撕頁動畫（帶有手繪紙張微扭轉感） */
-        .desk-calendar-page.tearing-away {
-            z-index: 5;
-            animation: tearPageUp 0.56s cubic-bezier(0.32, 0.04, 0.25, 1) forwards;
-        }
-        @keyframes tearPageUp {
-            0% { transform: rotate(-0.6deg) rotateX(0deg) translateY(0) scale(1); opacity: 1; }
-            45% { transform: rotate(2.5deg) rotateX(56deg) translateY(-18px) scale(1.02); opacity: 0.96; }
-            100% { transform: rotate(-3deg) rotateX(118deg) translateY(-68px) scale(0.95); opacity: 0; }
+            gap: 12px;
         }
 
-        /* 手繪紙張頂部打孔與撕線 */
-        .cal-punch-strip {
+        .merge-punch-row {
             display: flex;
             justify-content: space-around;
-            align-items: center;
-            padding: 12px 48px 4px 48px;
-            background: transparent;
+            padding: 0 54px;
         }
-        .cal-punch-hole {
-            width: 13px;
-            height: 13px;
-            border-radius: 55% 45% 50% 50% / 45% 55% 45% 55%;
-            background: #2c221e;
-            box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.8);
-        }
-        .cal-perforation {
-            margin: 4px 16px 0 16px;
-            border-bottom: 2px dashed rgba(44, 34, 30, 0.35);
+        .merge-punch-hole {
+            width: 12px;
+            height: 12px;
+            border-radius: 55% 45% 50% 50%;
+            background: #1c1512;
         }
 
-        /* 手繪塗鴉風格日曆標頭 */
-        .cal-page-header {
-            margin: 8px 16px 0 16px;
+        .merge-cal-banner {
             background: #ef4444;
             color: #ffffff;
-            padding: 9px 16px;
             border: 2.5px solid #2c221e;
-            border-radius: 14px 8px 16px 10px / 10px 14px 8px 12px;
+            border-radius: 14px 8px 16px 10px;
             box-shadow: 3px 3px 0px #2c221e;
+            padding: 8px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-weight: 900;
-            letter-spacing: 1px;
         }
-        .cal-page-header.weekend-header {
-            background: #10b981;
+        .merge-cal-days-title {
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
         }
-        .cal-page-week { font-size: 0.86rem; }
-        .cal-page-tag {
+        .merge-cal-badge {
             font-size: 0.76rem;
-            background: rgba(44, 34, 30, 0.25);
+            background: rgba(44, 34, 30, 0.26);
             padding: 2px 10px;
             border-radius: 999px;
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
         }
 
-        .cal-page-body {
-            flex: 1;
-            padding: 14px 22px 18px 22px;
+        .merge-timeline-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 10px;
+        }
+        .merge-day-chip {
+            background: #ffffff;
+            border: 2px solid #2c221e;
+            border-radius: 14px 8px 14px 9px;
+            box-shadow: 3px 3px 0px #2c221e;
+            padding: 10px 12px;
             display: flex;
             flex-direction: column;
+            gap: 5px;
+        }
+        .merge-day-chip.weekend-chip {
+            background: #ecfdf5;
+            border-color: #065f46;
+        }
+        .merge-chip-head {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: center;
-            text-align: center;
-            gap: 10px;
-            position: relative;
-        }
-        .cal-big-num {
-            font-size: 3.15rem;
+            font-size: 0.78rem;
             font-weight: 900;
-            line-height: 1.05;
-            color: #1e293b;
-            letter-spacing: -1px;
-            text-shadow: 2px 2px 0px rgba(245, 158, 11, 0.25);
+            color: #b45309;
         }
-        .cal-big-num.weekend-num {
-            font-size: 2.45rem;
+        .merge-day-chip.weekend-chip .merge-chip-head {
             color: #047857;
-            text-shadow: 2px 2px 0px rgba(16, 185, 129, 0.25);
         }
-        .cal-note-text {
-            font-size: 0.98rem;
+        .merge-chip-desc {
+            font-size: 0.86rem;
             font-weight: 700;
             color: #2c221e;
-            line-height: 1.65;
-            white-space: pre-line;
-            min-height: 2.8em;
+            line-height: 1.55;
+        }
+
+        /* 週末後「又要週一了😭」手繪提醒橫幅 */
+        .monday-cry-strip {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2.5px solid #1e1b4b;
+            border-radius: 18px 9px 18px 10px;
+            box-shadow: 3px 3px 0px #1e1b4b;
+            padding: 8px 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        .cal-delta-pill {
-            display: inline-block;
-            padding: 4px 14px;
-            border-radius: 14px 8px 16px 10px;
-            font-size: 0.8rem;
-            font-weight: 900;
-            background: #fef3c7;
-            color: #92400e;
-            border: 2px solid #2c221e;
-            box-shadow: 2px 2px 0px #2c221e;
-        }
-        .cal-delta-pill.heal {
-            background: #d1fae5;
-            color: #065f46;
-        }
-
-        /* ─── 「又要週一了😭」獨立放大哭哭畫面樣式 ─── */
-        .desk-calendar-page.monday-shock-card {
-            background: linear-gradient(165deg, #eff6ff 0%, #dbeafe 55%, #e0e7ff 100%);
-            border: 4px solid #1e1b4b;
-            border-radius: 30px 16px 32px 18px / 18px 30px 16px 28px;
-            box-shadow: 9px 10px 0px #1e1b4b, 0 28px 55px rgba(0, 0, 0, 0.6);
-            transform: rotate(-1.2deg);
-        }
-        .desk-calendar-page.monday-shock-card.active-page {
-            animation: mondayShockPop 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
-        }
-        @keyframes mondayShockPop {
-            0% { transform: scale(0.86) rotate(2deg); opacity: 0.5; }
-            65% { transform: scale(1.03) rotate(-1.8deg); opacity: 1; }
-            100% { transform: scale(1) rotate(-1.2deg); opacity: 1; }
-        }
-        .monday-shock-card .cal-punch-strip,
-        .monday-shock-card .cal-perforation,
-        .monday-shock-card .cal-page-header {
-            display: none;
-        }
-        .monday-shock-card .cal-page-body {
-            padding: 24px 22px;
             gap: 12px;
         }
-        .monday-doodle-box {
-            width: 118px;
-            height: 92px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: sobTremble 0.9s ease-in-out infinite;
-        }
-        @keyframes sobTremble {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(2px) rotate(-1.5deg); }
-            75% { transform: translateY(2px) rotate(1.5deg); }
-        }
-        .monday-shock-title {
-            font-size: 1.95rem;
+        .monday-cry-text {
+            font-size: 1.05rem;
             font-weight: 900;
             color: #1e3a8a;
-            letter-spacing: 1px;
-            line-height: 1.3;
-            text-shadow: 2px 2px 0px #ffffff;
-        }
-        .monday-shock-sub {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #334155;
-            background: rgba(255, 255, 255, 0.85);
-            border: 2px solid #1e1b4b;
-            border-radius: 999px;
-            padding: 5px 16px;
-            box-shadow: 3px 3px 0px #1e1b4b;
+            letter-spacing: 0.5px;
         }
 
-        .cal-skip-hint {
-            font-size: 0.82rem;
-            color: #e2e8f0;
-            letter-spacing: 0.8px;
-            font-weight: 700;
+        /* 黑畫面下方直接附加的本週選項區 */
+        .merge-options-panel {
+            width: 100%;
+            background: rgba(34, 26, 22, 0.92);
+            border: 2.5px solid #fbbf24;
+            border-radius: 20px 10px 22px 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+        .merge-options-prompt {
+            font-size: 0.94rem;
+            font-weight: 900;
+            color: #fde68a;
+            letter-spacing: 0.4px;
+            padding-left: 2px;
+        }
+        .merge-option-btn {
+            background: #fffdf8;
+            border: 2.5px solid #2c221e;
+            color: #1e1512;
+            padding: 11px 15px;
+            border-radius: 14px 20px 12px 18px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.9rem;
+            font-weight: 800;
+            line-height: 1.5;
+            box-shadow: 4px 4px 0px #090706;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+        .merge-option-btn:hover {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #f59e0b;
         }
 
         .log-entry-new { animation: logHighlight 1.6s ease; border-left: 3px solid #f59e0b; padding-left: 6px; margin-bottom: 4px; }
@@ -553,69 +527,241 @@
 
         .btn-primary {
             background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: 3px solid #2c2520;
-            padding: 14px 28px; font-size: 1.02rem; font-weight: 700; border-radius: 14px; cursor: pointer;
+            padding: 14px 28px; font-size: 1.02rem; font-weight: 700; border-radius: 16px 10px 18px 12px; cursor: pointer;
             transition: all 0.2s ease; width: 100%; box-shadow: 4px 4px 0px #2c2520; text-align: center; font-family: inherit;
         }
         .btn-primary:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px #be123c; border-color: #be123c; }
         .btn-primary:disabled { opacity: 0.7; cursor: wait; }
         .btn-secondary {
-            background: rgba(255, 252, 248, 0.92); border: 2px solid var(--color-muted); color: var(--color-muted);
-            padding: 12px 24px; font-size: 0.95rem; font-weight: 700; border-radius: 14px; cursor: pointer;
-            width: 100%; text-align: center; margin-top: 8px; font-family: inherit;
+            background: rgba(255, 252, 248, 0.94); border: 2.5px solid #2c221e; color: #443630;
+            padding: 12px 24px; font-size: 0.95rem; font-weight: 800; border-radius: 16px 10px 18px 12px; cursor: pointer;
+            width: 100%; text-align: center; margin-top: 8px; font-family: inherit; box-shadow: 3px 3px 0px #2c221e;
         }
-        .btn-secondary:hover { background: #fff; color: var(--color-text); border-color: var(--color-text); }
+        .btn-secondary:hover { background: #fff; color: var(--color-text); transform: translate(-1px, -1px); }
 
-        /* ─── 結算成就卡 ─── */
-        .ending-card-wrapper {
-            background: linear-gradient(160deg, #fffdf9 0%, #f7efe2 100%);
-            border: 3.5px solid #2c2520; border-radius: 28px;
-            padding: 34px 30px; width: 100%; max-width: 540px; margin: 0 auto;
-            box-shadow: 10px 10px 0px #2c2520; color: #2c221e;
+        /* ─── 3. 社群分享級手繪 Zine 海報風結算成就卡（非呆版方框） ─── */
+        .ending-poster-card {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            margin: 0 auto;
+            background-color: #fcf7ed;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 88% 92%, rgba(225, 29, 72, 0.10) 0%, transparent 42%),
+                repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(120, 113, 108, 0.11) 28px);
+            border: 4px solid #2c221e;
+            border-radius: 34px 16px 36px 18px / 18px 34px 16px 32px;
+            padding: 36px 28px 28px 28px;
+            box-shadow: 10px 12px 0px #1e1512, 0 26px 60px rgba(0, 0, 0, 0.45);
+            color: #2c221e;
+            overflow: visible;
         }
-        .ending-kicker {
-            font-size: 0.72rem; text-align: center; color: var(--color-muted);
-            letter-spacing: 2px; font-weight: 700; text-transform: uppercase;
+
+        /* 頂部手繪紙膠帶裝飾 */
+        .poster-washi-tape {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.8deg);
+            width: 158px;
+            height: 26px;
+            background: rgba(251, 191, 36, 0.88);
+            border: 2px solid #2c221e;
+            border-radius: 4px 10px 4px 8px;
+            box-shadow: 2px 2px 0px rgba(44, 34, 30, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.68rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #451a03;
+        }
+
+        .poster-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .poster-title-block {
+            flex: 1;
+            min-width: 0;
+        }
+        .poster-series-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #78350f;
+            background: #fef3c7;
+            border: 2px solid #2c221e;
+            border-radius: 12px 5px 12px 5px;
+            padding: 2px 10px;
+            margin-bottom: 8px;
+            box-shadow: 2px 2px 0px #2c221e;
         }
         .ending-title {
-            font-size: 1.26rem; font-weight: 900; text-align: center;
-            margin: 10px 0 18px 0; line-height: 1.45;
+            font-size: 1.32rem;
+            font-weight: 900;
+            line-height: 1.4;
+            text-align: left;
         }
         .ending-title.good { color: #047857; }
         .ending-title.bad { color: #b91c1c; }
         .ending-title.normal { color: #1d4ed8; }
 
+        /* 右上角傾斜手繪成就郵戳章 */
+        .poster-stamp-seal {
+            width: 82px;
+            height: 82px;
+            flex-shrink: 0;
+            transform: rotate(8deg);
+        }
+
+        /* 全幅主題插畫（帶手繪拍立得/畫框質感） */
         .ending-visual-banner {
-            width: 100%; height: 156px; border-radius: 18px; overflow: hidden;
-            border: 2.5px solid #2c2520; box-shadow: 4px 4px 0px #2c2520;
-            margin-bottom: 20px; background: #1e293b;
+            width: 100%;
+            height: 168px;
+            border-radius: 22px 10px 24px 12px;
+            overflow: hidden;
+            border: 3px solid #2c221e;
+            box-shadow: 5px 5px 0px #2c221e;
+            margin-bottom: 20px;
+            background: #1e293b;
         }
         .ending-visual-banner svg { width: 100%; height: 100%; display: block; }
 
-        .ending-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+        /* 不規則手繪貼紙風個人戰績區（非呆版對稱方格） */
+        .poster-stickers-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .sticker-badge {
+            background: #ffffff;
+            border: 2.5px solid #2c221e;
+            border-radius: 18px 8px 20px 10px / 10px 18px 8px 20px;
+            box-shadow: 4px 4px 0px #2c221e;
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .sticker-badge:nth-child(1) { transform: rotate(-0.8deg); background: #fffbeb; }
+        .sticker-badge:nth-child(2) { transform: rotate(0.7deg); background: #f0f9ff; }
+        .sticker-badge:nth-child(3) { transform: rotate(0.6deg); background: #fff1f2; }
+        .sticker-badge:nth-child(4) { transform: rotate(-0.7deg); background: #ecfdf5; }
+
+        .sticker-icon-wrap {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sticker-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+        .ending-stat-label { font-size: 0.72rem; color: #574640; font-weight: 800; }
+        .ending-stat-val { font-size: 1.12rem; font-weight: 900; color: #1e1512; font-variant-numeric: tabular-nums; }
+
+        /* ─── 台灣社工現況：圖文並茂渲染區 ─── */
+        .tw-reality-section {
+            background: #2c221e;
+            color: #fffdf8;
+            border: 3px solid #2c221e;
+            border-radius: 24px 12px 26px 14px;
+            box-shadow: 5px 5px 0px #d97706;
+            padding: 16px 16px 18px 16px;
             margin-bottom: 18px;
         }
-        .ending-stat-card {
-            background: rgba(255, 255, 255, 0.85); border: 2px solid #2c2520;
-            border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+        .tw-reality-heading {
+            font-size: 1.02rem;
+            font-weight: 900;
+            color: #fde68a;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        .ending-stat-label { font-size: 0.74rem; color: var(--color-muted); font-weight: 700; }
-        .ending-stat-val { font-size: 1.15rem; font-weight: 900; color: #1e293b; font-variant-numeric: tabular-nums; }
+        .tw-reality-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .reality-card {
+            background: rgba(255, 252, 247, 0.96);
+            color: #2c221e;
+            border: 2px solid #fbbf24;
+            border-radius: 16px 8px 16px 9px;
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 5px;
+        }
+        .reality-card:nth-child(1) { transform: rotate(-0.6deg); }
+        .reality-card:nth-child(2) { transform: rotate(0.5deg); }
+        .reality-card:nth-child(3) { transform: rotate(-0.4deg); }
 
-        .stats-pill-row {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-            margin-bottom: 18px;
+        .reality-illus {
+            width: 54px;
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .stats-pill {
-            background: #fff1f2; border: 1.5px solid #fda4af; border-radius: 12px;
-            padding: 10px 8px; text-align: center;
+        .reality-num {
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #be123c;
+            line-height: 1.15;
+            font-variant-numeric: tabular-nums;
         }
-        .stats-pill-num { font-size: 1.02rem; font-weight: 900; color: #be123c; }
-        .stats-pill-txt { font-size: 0.72rem; color: #574640; font-weight: 700; margin-top: 2px; }
+        .reality-card:nth-child(3) .reality-num {
+            color: #b45309;
+        }
+        .reality-desc {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #443630;
+            line-height: 1.35;
+        }
 
+        /* 結語金句與社群標籤 */
+        .ending-quote-box {
+            position: relative;
+            background: #ffffff;
+            border: 2.5px dashed #2c221e;
+            border-radius: 18px 10px 18px 10px;
+            padding: 14px 18px;
+            text-align: center;
+        }
         .ending-quote {
-            text-align: center; font-size: 1.02rem; font-weight: 800; color: #1e1512;
-            padding-top: 16px; border-top: 2px dashed rgba(44, 37, 32, 0.25); line-height: 1.7;
+            font-size: 1.0rem;
+            font-weight: 900;
+            color: #1e1512;
+            line-height: 1.68;
+        }
+        .poster-footer-tags {
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #766059;
+            padding: 0 4px;
         }
 
         /* 無美編純文字參考文獻折疊區 */
@@ -642,7 +788,7 @@
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 8px;
                 padding: 10px;
-                border-radius: 16px;
+                border-radius: 18px 10px 18px 12px;
             }
             #statusPhaseItem {
                 grid-column: 1 / -1;
@@ -652,6 +798,7 @@
                 align-items: center;
                 padding: 8px 12px;
                 gap: 8px;
+                transform: rotate(-0.2deg);
             }
             #statusPhaseItem .status-body {
                 flex: 0 1 auto;
@@ -667,7 +814,9 @@
             .status-item { padding: 8px; gap: 5px; }
             .status-label { font-size: 0.74rem; }
             .status-value { font-size: 0.95rem; }
+            .pie-chart-wrap { width: 32px; height: 32px; }
             .pie-chart-box { width: 30px; height: 30px; }
+            .pie-clock-ticks { width: 32px; height: 32px; }
 
             .main-stage { grid-template-columns: 1fr; gap: 16px; }
             .dialogue-box { min-height: 430px; padding: 36px 18px 20px 18px; transform: none; }
@@ -679,10 +828,17 @@
             .inline-calendar-prefix { font-size: 0.4rem; }
             .inline-calendar-num { font-size: 0.82rem; }
             .dialogue-speaker { left: 16px; font-size: 0.82rem; padding: 4px 14px; }
-            .stats-pill-row { grid-template-columns: 1fr; }
-            .desk-calendar-stack { height: 300px; }
-            .desk-calendar-stage.monday-shock-mode .desk-calendar-stack { transform: scale(1.03); }
-            .monday-shock-title { font-size: 1.65rem; }
+
+            .merge-timeline-grid { grid-template-columns: 1fr; }
+            .merge-calendar-sheet { padding: 14px 14px 16px 14px; }
+            .merge-options-panel { padding: 12px; }
+            .merge-option-btn { font-size: 0.86rem; padding: 10px 12px; }
+
+            .ending-poster-card { padding: 32px 18px 22px 18px; }
+            .poster-stickers-grid { grid-template-columns: 1fr; }
+            .tw-reality-cards { grid-template-columns: 1fr; }
+            .reality-card { flex-direction: row; text-align: left; padding: 10px 12px; gap: 12px; }
+            .reality-illus { width: 48px; height: 42px; flex-shrink: 0; }
         }
 
         @media (max-width: 380px) {
@@ -690,75 +846,79 @@
             .status-item { padding: 7px 6px; }
             .status-label { font-size: 0.7rem; letter-spacing: 0; }
             .phase-pill { font-size: 0.78rem; padding: 2px 8px; }
-            .pixel-health-bar { max-width: 88px; height: 11px; }
+            .pixel-health-bar { max-width: 88px; height: 12px; }
         }
     </style>
 </head>
 <body id="gameBody">
     <div id="gameBgLayer" class="game-full-bg"></div>
 
-    <!-- 手繪風格連續日曆翻頁過場 + 週末後「又要週一了」獨立放大卡 -->
-    <div id="calendarFlipOverlay" class="calendar-flip-overlay" onclick="advanceCalendarFlipManual()">
-        <div id="deskCalendarStage" class="desk-calendar-stage">
+    <!-- 每週非重要事件日期合併黑畫面＋手繪日曆＋下方直接附加選項 -->
+    <div id="weeklyMergeOverlay" class="weekly-merge-overlay">
+        <div class="weekly-merge-container">
             <!-- 手繪雙線圈裝訂環 -->
-            <svg class="desk-calendar-wire" width="280" height="34" viewBox="0 0 280 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M36 28 C33 10, 48 6, 47 28" stroke="#1e1512" stroke-width="5" stroke-linecap="round"/>
-                <path d="M36 28 C33 10, 48 6, 47 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-                <path d="M43 29 C41 12, 54 8, 53 29" stroke="#1e1512" stroke-width="4" stroke-linecap="round"/>
-
-                <path d="M104 28 C101 10, 116 6, 115 28" stroke="#1e1512" stroke-width="5" stroke-linecap="round"/>
-                <path d="M104 28 C101 10, 116 6, 115 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-                <path d="M111 29 C109 12, 122 8, 121 29" stroke="#1e1512" stroke-width="4" stroke-linecap="round"/>
-
-                <path d="M172 28 C169 10, 184 6, 183 28" stroke="#1e1512" stroke-width="5" stroke-linecap="round"/>
-                <path d="M172 28 C169 10, 184 6, 183 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-                <path d="M179 29 C177 12, 190 8, 189 29" stroke="#1e1512" stroke-width="4" stroke-linecap="round"/>
-
-                <path d="M236 28 C233 10, 248 6, 247 28" stroke="#1e1512" stroke-width="5" stroke-linecap="round"/>
-                <path d="M236 28 C233 10, 248 6, 247 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
-                <path d="M243 29 C241 12, 254 8, 253 29" stroke="#1e1512" stroke-width="4" stroke-linecap="round"/>
+            <svg class="merge-wire-svg" width="280" height="30" viewBox="0 0 280 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M36 26 C33 9, 48 5, 47 26" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+                <path d="M36 26 C33 9, 48 5, 47 26" stroke="#2c221e" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M104 26 C101 9, 116 5, 115 26" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+                <path d="M104 26 C101 9, 116 5, 115 26" stroke="#2c221e" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M172 26 C169 9, 184 5, 183 26" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+                <path d="M172 26 C169 9, 184 5, 183 26" stroke="#2c221e" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M236 26 C233 9, 248 5, 247 26" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
+                <path d="M236 26 C233 9, 248 5, 247 26" stroke="#2c221e" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
 
-            <div class="desk-calendar-stack">
-                <div id="calUnderPage" class="desk-calendar-page under-page">
-                    <div class="cal-punch-strip">
-                        <span class="cal-punch-hole"></span>
-                        <span class="cal-punch-hole"></span>
-                        <span class="cal-punch-hole"></span>
-                        <span class="cal-punch-hole"></span>
+            <div class="merge-calendar-sheet">
+                <div class="merge-punch-row">
+                    <span class="merge-punch-hole"></span>
+                    <span class="merge-punch-hole"></span>
+                    <span class="merge-punch-hole"></span>
+                    <span class="merge-punch-hole"></span>
+                </div>
+
+                <div class="merge-cal-banner">
+                    <span id="mergeCalTitle" class="merge-cal-days-title">第 1 週日程合併 · DAY 03 – DAY 07</span>
+                    <span class="merge-cal-badge">平日實務 ＋ 週休二日</span>
+                </div>
+
+                <div class="merge-timeline-grid">
+                    <div class="merge-day-chip">
+                        <div class="merge-chip-head">
+                            <span id="mergeWeekdayLabel">📅 DAY 03–05 · 平日實務</span>
+                            <span>紀錄與聯繫</span>
+                        </div>
+                        <div id="mergeWeekdayDesc" class="merge-chip-desc"></div>
                     </div>
-                    <div class="cal-perforation"></div>
-                    <div id="calUnderHeader" class="cal-page-header">
-                        <span id="calUnderWeek" class="cal-page-week">第 1 週</span>
-                        <span id="calUnderTag" class="cal-page-tag">平日實務</span>
-                    </div>
-                    <div id="calUnderBody" class="cal-page-body">
-                        <div id="calUnderNum" class="cal-big-num">DAY 05</div>
-                        <div id="calUnderNote" class="cal-note-text"></div>
-                        <div id="calUnderDelta" class="cal-delta-pill"></div>
+                    <div class="merge-day-chip weekend-chip">
+                        <div class="merge-chip-head">
+                            <span id="mergeWeekendLabel">🌿 DAY 06–07 · 週休二日</span>
+                            <span style="background:#d1fae5; padding:1px 7px; border-radius:999px; border:1.5px solid #065f46;">健康 +5%</span>
+                        </div>
+                        <div class="merge-chip-desc">終於休假了！暫時離開訊息轟炸，好好喘口氣。</div>
                     </div>
                 </div>
 
-                <div id="calActivePage" class="desk-calendar-page active-page">
-                    <div class="cal-punch-strip">
-                        <span class="cal-punch-hole"></span>
-                        <span class="cal-punch-hole"></span>
-                        <span class="cal-punch-hole"></span>
-                        <span class="cal-punch-hole"></span>
-                    </div>
-                    <div class="cal-perforation"></div>
-                    <div id="calActiveHeader" class="cal-page-header">
-                        <span id="calActiveWeek" class="cal-page-week">第 1 週</span>
-                        <span id="calActiveTag" class="cal-page-tag">平日實務</span>
-                    </div>
-                    <div id="calActiveBody" class="cal-page-body">
-                        <div id="calActiveNum" class="cal-big-num">DAY 04</div>
-                        <div id="calActiveNote" class="cal-note-text"></div>
-                        <div id="calActiveDelta" class="cal-delta-pill"></div>
-                    </div>
+                <!-- 週末後「又要週一了😭」手繪提醒 -->
+                <div id="mondayCryStrip" class="monday-cry-strip">
+                    <svg width="46" height="38" viewBox="0 0 118 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="59" cy="50" r="28" fill="#ffffff" stroke="#1e1b4b" stroke-width="4"/>
+                        <path d="M35 28 C29 22, 37 15, 44 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M83 28 C89 22, 81 15, 74 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M46 49 Q49.5 46 53 49" stroke="#1e1b4b" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                        <path d="M65 49 Q68.5 46 72 49" stroke="#1e1b4b" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                        <path d="M47 51 C44 61, 43 72, 46 82" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M71 51 C74 61, 75 72, 72 82" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M52 62 Q55.5 58 59 62 Q62.5 58 66 62" stroke="#1e1b4b" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                    </svg>
+                    <span id="mondayCryText" class="monday-cry-text">……又要週一了 😭 準備迎接第 2 週！</span>
                 </div>
             </div>
-            <div id="calSkipHint" class="cal-skip-hint">手繪日曆翻閱中 · 點擊畫面可快速翻下一頁 ⏩</div>
+
+            <!-- 選項直接附加在下方，減少遊戲複雜度 -->
+            <div class="merge-options-panel">
+                <div id="mergeOptionsPrompt" class="merge-options-prompt">✨ 這段日常空檔，你想優先配置哪一項重心？</div>
+                <div id="mergeOptionsContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
+            </div>
         </div>
     </div>
 
@@ -780,7 +940,7 @@
         <div id="tutorialScreen" class="screen-panel hidden">
             <h2 style="font-size: 1.25rem; margin-bottom: 18px; color: #b45309; font-weight: 900;">運用管理策略 🧭</h2>
             <div style="font-size: 0.94rem; line-height: 1.88; color: var(--color-text); display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px;">
-                <p>1. <strong>【4 週節奏與日曆翻閱】</strong>：每週須挑戰主線與日常事件；非重要平日與週休二日將翻日曆帶過。</p>
+                <p>1. <strong>【4 週節奏與合併日程】</strong>：每週處理完關鍵事件後，該週其餘平日與週休二日將合併呈現，並直接選擇本週管理與喘息重心。</p>
                 <p>2. <strong>【工具箱】</strong>：每關提供 3 種策略，請善用社工管理技巧化解壓迫，同時存證以作護身底牌。</p>
                 <p>3. <strong>【健康、工時與薪資】</strong>：健康度過低會觸發眩暈或過勞警報，合理的工時與健康才能長久走下去。</p>
             </div>
@@ -789,13 +949,14 @@
 
         <!-- 遊戲主畫面 -->
         <div id="gamePlayScreen" class="hidden" style="display: flex; flex-direction: column; gap: 18px; width: 100%;">
-            <!-- 頂部狀態列 -->
+            <!-- 手繪手帳風頂部狀態列 -->
             <div id="topStatusBar" class="status-bar">
                 <div id="statusPhaseItem" class="status-item">
                     <div class="status-header">
-                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9.5" stroke="#b45309" stroke-width="2.2"/>
-                            <polygon points="15.8,8.2 13.6,13.6 8.2,15.8 10.4,10.4" fill="#d97706"/>
+                        <!-- 手繪指南針 SVG -->
+                        <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <path d="M12 2.5C17.4 2.2 21.8 6.8 21.5 12.2C21.2 17.5 16.8 21.7 11.7 21.5C6.5 21.3 2.3 17.1 2.5 11.8C2.7 6.6 6.8 2.8 12 2.5Z" fill="#fef3c7" stroke="#2c221e" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M15.8 8.2L13.5 13.7L8.2 15.8L10.5 10.3L15.8 8.2Z" fill="#f59e0b" stroke="#2c221e" stroke-width="1.8" stroke-linejoin="round"/>
                         </svg>
                         <span class="status-label">週期階段</span>
                     </div>
@@ -806,10 +967,12 @@
 
                 <div id="statusDayItem" class="status-item">
                     <div class="status-header">
-                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
-                            <rect x="3" y="4.5" width="18" height="16.5" rx="3" stroke="#dc2626" stroke-width="2.2"/>
-                            <path d="M3 9.5H21" stroke="#dc2626" stroke-width="2.2"/>
-                            <path d="M8 2.5V6M16 2.5V6" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- 手繪撕頁日曆 SVG -->
+                        <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <path d="M4 5.5C4 4.7 4.7 4 5.5 4H18.5C19.3 4 20 4.7 20 5.5V19C20 19.8 19.3 20.5 18.5 20.5H5.5C4.7 20.5 4 19.8 4 19V5.5Z" fill="#ffffff" stroke="#2c221e" stroke-width="2.2"/>
+                            <path d="M4 9.5H20" stroke="#2c221e" stroke-width="2.2"/>
+                            <path d="M4 5.5H20V9.5H4V5.5Z" fill="#ef4444"/>
+                            <path d="M8 2.5V6M16 2.5V6" stroke="#2c221e" stroke-width="2.3" stroke-linecap="round"/>
                         </svg>
                         <span class="status-label">日程天數</span>
                     </div>
@@ -820,8 +983,9 @@
 
                 <div id="statusHealthItem" class="status-item">
                     <div class="status-header">
-                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
-                            <path d="M12 20.5C12 20.5 3.5 15.1 3.5 8.9C3.5 6.1 5.7 4 8.4 4C10.1 4 11.4 4.8 12 6C12.6 4.8 13.9 4 15.6 4C18.3 4 20.5 6.1 20.5 8.9C20.5 15.1 12 20.5 12 20.5Z" fill="#e11d48"/>
+                        <!-- 手繪愛心 SVG -->
+                        <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <path d="M12 20.4C12 20.4 3.6 15 3.6 8.9C3.6 6.1 5.8 4.1 8.4 4.1C10.1 4.1 11.4 4.9 12 6.1C12.6 4.9 13.9 4.1 15.6 4.1C18.2 4.1 20.4 6.1 20.4 8.9C20.4 15 12 20.4 12 20.4Z" fill="#fb7185" stroke="#2c221e" stroke-width="2.1" stroke-linejoin="round"/>
                         </svg>
                         <span class="status-label">身心健康 (<span id="healthLabel">100%</span>)</span>
                     </div>
@@ -832,22 +996,32 @@
 
                 <div id="statusHoursItem" class="status-item">
                     <div class="status-header">
-                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9.5" stroke="#0284c7" stroke-width="2.2"/>
-                            <path d="M12 7V12L15.5 14" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- 手繪時鐘 SVG -->
+                        <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" fill="#e0f2fe" stroke="#2c221e" stroke-width="2.2"/>
+                            <path d="M12 7V12L15.6 14.2" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                         <span class="status-label">日均工時 (<span id="hoursLabel">8.0h</span>)</span>
                     </div>
                     <div class="status-body">
-                        <div id="pieChart" class="pie-chart-box" title="以全日 24 小時比例呈現"></div>
+                        <div class="pie-chart-wrap" title="以全日 24 小時比例呈現（8h = 三分之一圓）">
+                            <div id="pieChart" class="pie-chart-box"></div>
+                            <!-- 24 小時三等分刻度（0h / 8h / 16h） -->
+                            <svg class="pie-clock-ticks" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <line x1="18" y1="2" x2="18" y2="5.5" stroke="#2c221e" stroke-width="1.6" stroke-linecap="round"/>
+                                <line x1="31.8" y1="26" x2="28.8" y2="24.2" stroke="#2c221e" stroke-width="1.6" stroke-linecap="round"/>
+                                <line x1="4.2" y1="26" x2="7.2" y2="24.2" stroke="#2c221e" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
                     </div>
                 </div>
 
                 <div id="statusSalaryItem" class="status-item">
                     <div class="status-header">
-                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9.5" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
-                            <path d="M12 6.8V17.2M14.8 9.2C14.8 8.1 13.6 7.4 12 7.4C10.4 7.4 9.2 8.1 9.2 9.3C9.2 10.6 10.4 11.2 12 11.7C13.6 12.2 14.8 12.8 14.8 14.2C14.8 15.5 13.6 16.3 12 16.3C10.3 16.3 9.1 15.5 9.1 14.3" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+                        <!-- 手繪金幣 SVG -->
+                        <svg class="status-svg-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" fill="#fde68a" stroke="#2c221e" stroke-width="2.2"/>
+                            <path d="M12 6.8V17.2M14.7 9.2C14.7 8.1 13.5 7.4 12 7.4C10.5 7.4 9.3 8.1 9.3 9.3C9.3 10.6 10.5 11.2 12 11.7C13.5 12.2 14.7 12.8 14.7 14.2C14.7 15.5 13.5 16.3 12 16.3C10.4 16.3 9.2 15.5 9.2 14.3" stroke="#047857" stroke-width="2.1" stroke-linecap="round"/>
                         </svg>
                         <span class="status-label">實拿薪資</span>
                     </div>
@@ -887,59 +1061,166 @@
             </div>
         </div>
 
-        <!-- 結算畫面 -->
-        <div id="endingScreen" class="screen-panel hidden" style="background: transparent; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 12px 0;">
-            <div id="captureArea" class="ending-card-wrapper">
-                <div class="ending-kicker">SOCIAL WORK MANAGEMENT SIMULATION · 28 DAYS</div>
-                <div id="endingTitle" class="ending-title"></div>
+        <!-- 社群分享級手繪 Zine 海報風結算畫面 -->
+        <div id="endingScreen" class="screen-panel hidden" style="background: transparent; border: none; box-shadow: none; padding: 12px 0;">
+            <div id="captureArea" class="ending-poster-card">
+                <div class="poster-washi-tape">28 DAYS REPORT</div>
+
+                <div class="poster-header-row">
+                    <div class="poster-title-block">
+                        <div class="poster-series-tag">是人，是工具？更是工具人！</div>
+                        <div id="endingTitle" class="ending-title"></div>
+                    </div>
+                    <!-- 動態生成手繪成就郵戳章 -->
+                    <div id="posterStampSeal" class="poster-stamp-seal"></div>
+                </div>
+
+                <!-- 主題全幅手繪情境插畫 -->
                 <div id="endingVisual" class="ending-visual-banner"></div>
 
-                <div class="ending-grid">
-                    <div class="ending-stat-card">
-                        <span class="ending-stat-label">最終實拿薪資</span>
-                        <span id="endSalary" class="ending-stat-val"></span>
+                <!-- 手繪貼紙風個人結算指標 -->
+                <div class="poster-stickers-grid">
+                    <div class="sticker-badge">
+                        <div class="sticker-icon-wrap">
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="18" cy="18" r="15" fill="#fde68a" stroke="#2c221e" stroke-width="2.5"/>
+                                <path d="M18 9V27M22 13C22 11.2 20.2 10.2 18 10.2C15.8 10.2 14 11.2 14 13C14 15 15.8 15.8 18 16.6C20.2 17.4 22 18.2 22 20.4C22 22.4 20.2 23.6 18 23.6C15.6 23.6 13.8 22.4 13.8 20.6" stroke="#047857" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="sticker-info">
+                            <span class="ending-stat-label">最終實拿薪資</span>
+                            <span id="endSalary" class="ending-stat-val"></span>
+                        </div>
                     </div>
-                    <div class="ending-stat-card">
-                        <span class="ending-stat-label">工作日平均工時</span>
-                        <span id="endHours" class="ending-stat-val" style="color: #d97706;"></span>
+
+                    <div class="sticker-badge">
+                        <div class="sticker-icon-wrap">
+                            <div id="endPieMini" class="pie-chart-box" style="width: 32px; height: 32px;"></div>
+                        </div>
+                        <div class="sticker-info">
+                            <span class="ending-stat-label">工作日均工時（24h 制）</span>
+                            <span id="endHours" class="ending-stat-val" style="color: #d97706;"></span>
+                        </div>
                     </div>
-                    <div class="ending-stat-card">
-                        <span class="ending-stat-label">剩餘健康續航</span>
-                        <span id="endHealth" class="ending-stat-val"></span>
+
+                    <div class="sticker-badge">
+                        <div class="sticker-icon-wrap">
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M18 31C18 31 5 22.8 5 13.5C5 9.2 8.4 6 12.4 6C15 6 17 7.3 18 9.2C19 7.3 21 6 23.6 6C27.6 6 31 9.2 31 13.5C31 22.8 18 31 18 31Z" fill="#fb7185" stroke="#2c221e" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M11 16H14.5L16.5 12L19.5 20L21.5 16H25" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="sticker-info">
+                            <span class="ending-stat-label">剩餘健康續航</span>
+                            <span id="endHealth" class="ending-stat-val"></span>
+                        </div>
                     </div>
-                    <div class="ending-stat-card">
-                        <span class="ending-stat-label">累積可休補休</span>
-                        <span id="endCompTime" class="ending-stat-val" style="color: #0284c7;">0 小時</span>
+
+                    <div class="sticker-badge">
+                        <div class="sticker-icon-wrap">
+                            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 6H26M10 30H26M12 6C12 13 18 15 18 18C18 21 12 23 12 30M24 6C24 13 18 15 18 18C18 21 24 23 24 30" stroke="#2c221e" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M14 27H22L18 22L14 27Z" fill="#38bdf8"/>
+                            </svg>
+                        </div>
+                        <div class="sticker-info">
+                            <span class="ending-stat-label">累積可休補休</span>
+                            <span id="endCompTime" class="ending-stat-val" style="color: #0284c7;">0 小時</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="stats-pill-row">
-                    <div class="stats-pill">
-                        <div class="stats-pill-num">78.18%</div>
-                        <div class="stats-pill-txt">中度以上慢性過勞</div>
+                <!-- 台灣社工現況：含過勞、替代創傷手繪圖示 -->
+                <div class="tw-reality-section">
+                    <div class="tw-reality-heading">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M12 2L22 20H2L12 2Z" fill="#fbbf24" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M12 9V14M12 17.2H12.01" stroke="#2c221e" stroke-width="2.4" stroke-linecap="round"/>
+                        </svg>
+                        <span>台灣社工現況：</span>
                     </div>
-                    <div class="stats-pill">
-                        <div class="stats-pill-num">67.27%</div>
-                        <div class="stats-pill-txt">中度以上替代創傷</div>
-                    </div>
-                    <div class="stats-pill">
-                        <div class="stats-pill-num">$38,898</div>
-                        <div class="stats-pill-txt">2026 基準薪資參考</div>
+
+                    <div class="tw-reality-cards">
+                        <!-- 1. 慢性過勞圖示（燃燒耗盡的蠟燭與過熱電池） -->
+                        <div class="reality-card">
+                            <div class="reality-illus">
+                                <svg width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <!-- 過熱煙霧螺旋 -->
+                                    <path d="M16 10 C13 7, 19 5, 16 2" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M38 11 C35 8, 41 6, 38 3" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+                                    <!-- 手繪低電量過熱電池 -->
+                                    <rect x="11" y="14" width="30" height="24" rx="5" fill="#fee2e2" stroke="#2c221e" stroke-width="2.4"/>
+                                    <rect x="41" y="21" width="4" height="10" rx="1.5" fill="#2c221e"/>
+                                    <rect x="15" y="18" width="7" height="16" rx="2" fill="#dc2626"/>
+                                    <!-- 閃電警示 -->
+                                    <path d="M30 16 L25 26 H30 L27 36 L35 24 H30 L30 16 Z" fill="#f59e0b" stroke="#2c221e" stroke-width="1.4" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="reality-num">78.18%</div>
+                                <div class="reality-desc">中度以上慢性過勞</div>
+                            </div>
+                        </div>
+
+                        <!-- 2. 替代創傷圖示（承受風雨與淚滴波紋的受傷心靈） -->
+                        <div class="reality-card">
+                            <div class="reality-illus">
+                                <svg width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <!-- 烏雲與淚雨 -->
+                                    <path d="M16 14 C13 14, 11 12, 12 9.5 C13 7, 16 6.5, 18 8 C20 5.5, 25 5.5, 27 8.5 C29.5 8, 32 10, 31 12.5 C30.5 14, 29 14, 27 14 Z" fill="#94a3b8" stroke="#2c221e" stroke-width="2"/>
+                                    <!-- 承接創傷的心與OK繃 -->
+                                    <path d="M27 41 C27 41 14 33 14 24.5 C14 20.5 17 18 20.5 18 C23 18 25.2 19.3 27 21.5 C28.8 19.3 31 18 33.5 18 C37 18 40 20.5 40 24.5 C40 33 27 41 27 41 Z" fill="#fda4af" stroke="#2c221e" stroke-width="2.3" stroke-linejoin="round"/>
+                                    <!-- 裂痕與修補繃帶 -->
+                                    <path d="M26 22 L24 27 L28 30 L26 35" stroke="#881337" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <rect x="29" y="23" width="11" height="5" rx="2" transform="rotate(-25 29 23)" fill="#fef3c7" stroke="#2c221e" stroke-width="1.6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="reality-num">67.27%</div>
+                                <div class="reality-desc">中度以上替代創傷</div>
+                            </div>
+                        </div>
+
+                        <!-- 3. 2026 基準薪資參考圖示（薪資單與成堆案卷） -->
+                        <div class="reality-card">
+                            <div class="reality-illus">
+                                <svg width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                    <!-- 成堆案卷 -->
+                                    <rect x="8" y="28" width="22" height="6" rx="2" fill="#fde68a" stroke="#2c221e" stroke-width="2"/>
+                                    <rect x="10" y="22" width="20" height="6" rx="2" fill="#fed7aa" stroke="#2c221e" stroke-width="2"/>
+                                    <rect x="9" y="16" width="21" height="6" rx="2" fill="#fecaca" stroke="#2c221e" stroke-width="2"/>
+                                    <!-- 薪資幣徽章 -->
+                                    <circle cx="37" cy="24" r="11" fill="#a7f3d0" stroke="#2c221e" stroke-width="2.3"/>
+                                    <text x="37" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="#065f46">$</text>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="reality-num">$38,898</div>
+                                <div class="reality-desc">2026 基準起薪參考</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div id="endingQuote" class="ending-quote"></div>
+                <div class="ending-quote-box">
+                    <div id="endingQuote" class="ending-quote"></div>
+                </div>
+
+                <div class="poster-footer-tags">
+                    <span>#社工的勞動權益之路</span>
+                    <span>#專業管理 × 守護尊嚴</span>
+                </div>
             </div>
 
-            <button id="btnDownloadCard" class="btn-primary" style="max-width: 540px; margin: 20px auto 0 auto; display: block;" onclick="downloadCard()">
+            <button id="btnDownloadCard" class="btn-primary" style="max-width: 560px; margin: 20px auto 0 auto; display: block;" onclick="downloadCard()">
                 下載我的社工勞權結算圖 📸
             </button>
-            <button class="btn-secondary" style="max-width: 540px; margin: 8px auto 0 auto; display: block;" onclick="window.location.reload()">
+            <button class="btn-secondary" style="max-width: 560px; margin: 8px auto 0 auto; display: block;" onclick="window.location.reload()">
                 重新打卡上班 🔄
             </button>
 
             <!-- 參考文獻（APA 7，純文字折疊呈現） -->
-            <div style="max-width: 540px; margin: 8px auto 0 auto;">
+            <div style="max-width: 560px; margin: 8px auto 0 auto;">
                 <button type="button" id="refToggleBtn" class="ref-toggle-btn" onclick="toggleReferences()">
                     參考文獻（APA 7）▾
                 </button>
@@ -1101,16 +1382,9 @@
                         <rect x="350" y="40" width="305" height="100" rx="16" fill="#ffffff" stroke="#047857" stroke-width="3"/>
                         <text x="502" y="84" text-anchor="middle" font-size="20" font-weight="900" fill="#047857">勞資調解與制度倡議</text>
                         <text x="502" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">專業管理 × 權益保障</text>
-                    </svg>`,
-                daily: `
-                    <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
-                        <rect width="720" height="180" fill="#f1f5f9"/>
-                        <rect x="110" y="38" width="500" height="104" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
-                        <text x="360" y="82" text-anchor="middle" font-size="20" font-weight="900" fill="#1e293b">每週日常重心配置</text>
-                        <text x="360" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#64748b">選擇本週優先投入的管理與喘息方向</text>
                     </svg>`
             };
-            return scenes[themeKey] || scenes.daily;
+            return scenes[themeKey] || '';
         }
 
         /* ─── 4. 4 週（28 天）主線情境 ─── */
@@ -1153,7 +1427,7 @@
                     }
                 ]
             },
-            3: {
+            2: {
                 phase: "第 1 週 · 負荷管理",
                 speaker: "督導",
                 scene: "clock",
@@ -1194,7 +1468,7 @@
                     }
                 ]
             },
-            9: {
+            8: {
                 phase: "第 2 週 · 安全管理",
                 speaker: "督導",
                 scene: "crisis",
@@ -1234,7 +1508,7 @@
                     }
                 ]
             },
-            16: {
+            15: {
                 phase: "第 3 週 · 組織責信",
                 speaker: "執行長",
                 scene: "media",
@@ -1273,7 +1547,7 @@
                     }
                 ]
             },
-            23: {
+            22: {
                 phase: "第 4 週 · 制度倡議",
                 speaker: "工會與夥伴",
                 scene: "justice",
@@ -1310,392 +1584,156 @@
             }
         };
 
-        /* ─── 5. 每週 1 次的非重要日常選擇（共 4 次：第 2、8、15、22 天） ─── */
-        const weeklyRoutineDays = [2, 8, 15, 22];
-
-        const routinePrompts = [
-            "你決定這週空檔先強化哪一塊管理能力？",
-            "方案評鑑與家訪同時逼近，這週你想把重心放在哪裡？",
-            "面對高壓工作與行政期待，這週你希望優先......？",
-            "這週你打算如何配置時間與能量？"
-        ];
-
-        function showRoutineChoice(day) {
-            state.weeklyChoiceCount++;
-            const idx = (state.weeklyChoiceCount - 1) % routinePrompts.length;
-            setSceneBanner("daily");
-            setGlobalBackground("");
-            document.getElementById('speakerTag').innerText = `第 ${Math.ceil(day / 7)} 週 · 日常重心配置 (${state.weeklyChoiceCount}/4)`;
-            typeWriter(routinePrompts[idx], "dialogueText", () => {
-                const container = document.getElementById('optionsContainer');
-                container.innerHTML = '';
-
-                const opt1 = document.createElement('button');
-                opt1.className = 'option-btn';
-                opt1.innerText = "🧭 精簡紀錄流程與盤點派案負荷（工作日均工時 -0.4h / 健康度 -2%）";
-                opt1.onclick = (e) => {
-                    e.stopPropagation();
-                    if (isTyping) return;
-                    state.avgHours = Math.max(8.0, Number((state.avgHours - 0.4).toFixed(1)));
-                    state.health -= 2;
-                    floatText("均工時 -0.4h", "up", e);
-                    pushLog("精簡文書流程並盤點負荷，工時壓力略為下降。");
-                    nextStep();
-                };
-
-                const opt2 = document.createElement('button');
-                opt2.className = 'option-btn';
-                opt2.innerText = "📚 參與社工管理與專業實務進修（每月實拿薪資 +$1,500 / 健康度 -2%）";
-                opt2.onclick = (e) => {
-                    e.stopPropagation();
-                    if (isTyping) return;
-                    state.salary += 1500;
-                    state.health -= 2;
-                    floatText("實拿薪資 +$1,500", "up", e);
-                    pushLog("參與專業進修累積實務知能，薪資與專業籌碼提升。");
-                    nextStep();
-                };
-
-                const opt3 = document.createElement('button');
-                opt3.className = 'option-btn';
-                opt3.innerText = "🧘 安排督導支持討論與自我喘息（身心健康度 +10% / 累積補休 +1h）";
-                opt3.onclick = (e) => {
-                    e.stopPropagation();
-                    if (isTyping) return;
-                    state.health = Math.min(100, state.health + 10);
-                    state.compHours += 1;
-                    floatText("身心健康 +10%", "up", e);
-                    pushLog("透過支持性討論與喘息調適身心，並留存 1 小時補休。");
-                    nextStep();
-                };
-
-                container.appendChild(opt1);
-                container.appendChild(opt2);
-                container.appendChild(opt3);
-            });
-        }
-
-        /* ─── 6. 手繪風格連續日曆翻頁過場引擎（不翻週一；週末後單獨放大「又要週一了」） ─── */
-        const weekdayNotesByDay = {
-            4: "依序完成個案訪視紀錄與跨單位聯繫，穩步推進進度。",
-            5: "盤點本週服務量能與核銷單據，準備迎接週末。",
-            10: "完成夜間危機事件後續追蹤與網絡照會。",
-            11: "召開個案研討會，檢視高風險案家安全計畫。",
-            12: "整理方案評鑑佐證資料與週報表。",
-            17: "彙整歷次通報紀錄與處遇時間軸。",
-            18: "出席內部案情檢討會議，釐清系統分工邊界。",
-            19: "與基層夥伴互相支持，整理下週調解重點。",
-            24: "追蹤勞資調解會議紀錄與機構後續回應。",
-            25: "完成本月結案交接清冊與工作量盤點。",
-            26: "整理 4 週職場紀錄與個人專業成長筆記。"
+        /* ─── 5. 每週非重要事件日期合併呈現（黑畫面＋手繪日曆＋下方直接附加選項） ─── */
+        const weeklyMergedSchedules = {
+            3: {
+                weekNum: 1,
+                dayStart: 3,
+                dayEnd: 7,
+                weekdayRange: "DAY 03–05",
+                weekendRange: "DAY 06–07",
+                weekdaySummary: "依序完成個案訪視紀錄、服務量能盤點與核銷單據整理。",
+                prompt: "第 1 週日常空檔，你想優先強化哪一塊管理重心？",
+                showMondayCry: true,
+                nextWeekText: "……又要週一了 😭 準備迎接第 2 週！"
+            },
+            9: {
+                weekNum: 2,
+                dayStart: 9,
+                dayEnd: 14,
+                weekdayRange: "DAY 09–12",
+                weekendRange: "DAY 13–14",
+                weekdaySummary: "完成夜間危機追蹤照會、個案研討會與方案評鑑資料彙整。",
+                prompt: "方案評鑑與家訪同時逼近，第 2 週你想把重心放在哪裡？",
+                showMondayCry: true,
+                nextWeekText: "……又要週一了 😭 準備迎接第 3 週！"
+            },
+            16: {
+                weekNum: 3,
+                dayStart: 16,
+                dayEnd: 21,
+                weekdayRange: "DAY 16–19",
+                weekendRange: "DAY 20–21",
+                weekdaySummary: "彙整歷次依法通報時間軸、出席內部案情檢討並與夥伴互相支持。",
+                prompt: "面對高壓工作與行政期待，第 3 週你希望優先......？",
+                showMondayCry: true,
+                nextWeekText: "……又要週一了 😭 準備迎接第 4 週！"
+            },
+            23: {
+                weekNum: 4,
+                dayStart: 23,
+                dayEnd: 28,
+                weekdayRange: "DAY 23–26",
+                weekendRange: "DAY 27–28",
+                weekdaySummary: "追蹤勞資調解會議紀錄、完成本月結案交接清冊與職場紀錄盤點。",
+                prompt: "第 4 週收尾階段，你打算如何配置最後的能量與時間？",
+                showMondayCry: false,
+                nextWeekText: ""
+            }
         };
 
-        const mondayShockIllustrationSVG = `
-            <svg width="118" height="92" viewBox="0 0 118 92" fill="none" xmlns="${SVG_NS}" aria-hidden="true">
-                <!-- 手繪小鬧鐘 -->
-                <circle cx="59" cy="50" r="28" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.2"/>
-                <path d="M35 28 C29 22, 37 15, 44 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
-                <path d="M83 28 C89 22, 81 15, 74 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
-                <!-- 哭哭眉眼 -->
-                <path d="M46 42 L53 45" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M72 42 L65 45" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M46 49 Q49.5 46 53 49" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                <path d="M65 49 Q68.5 46 72 49" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                <!-- 瀑布淚水 -->
-                <path d="M47 51 C44 61, 43 72, 46 82" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-                <path d="M71 51 C74 61, 75 72, 72 82" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
-                <ellipse cx="44" cy="84" rx="6" ry="2.5" fill="#bae6fd"/>
-                <ellipse cx="74" cy="84" rx="6" ry="2.5" fill="#bae6fd"/>
-                <!-- 委屈波浪嘴 -->
-                <path d="M52 62 Q55.5 58 59 62 Q62.5 58 66 62" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                <!-- 震動線條 -->
-                <path d="M21 44 L14 41 M21 54 L13 55" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M97 44 L104 41 M97 54 L105 55" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>`;
+        function openWeeklyMergedOverlay(startDay) {
+            const block = weeklyMergedSchedules[startDay];
+            if (!block) {
+                nextStep();
+                return;
+            }
 
-        let flipQueue = [];
-        let flipIndex = 0;
-        let flipTimer = null;
-        let isFlippingAnimating = false;
-        let isCalendarSequenceActive = false;
-        let isPendingBurnoutClose = false;
+            state.weeklyChoiceCount++;
+            const overlay = document.getElementById('weeklyMergeOverlay');
+            const dStartStr = String(block.dayStart).padStart(2, '0');
+            const dEndStr = String(block.dayEnd).padStart(2, '0');
 
-        function isInteractiveDay(day) {
-            return Boolean(weeklyMajorEvents[day]) || weeklyRoutineDays.includes(day);
-        }
+            document.getElementById('mergeCalTitle').innerText = `第 ${block.weekNum} 週日程合併 · DAY ${dStartStr} – DAY ${dEndStr}`;
+            document.getElementById('mergeWeekdayLabel').innerText = `📅 ${block.weekdayRange} · 平日實務`;
+            document.getElementById('mergeWeekdayDesc').innerText = block.weekdaySummary;
+            document.getElementById('mergeWeekendLabel').innerText = `🌿 ${block.weekendRange} · 週休二日`;
 
-        function buildConsecutiveCalendarSteps(startDay) {
-            const steps = [];
-            let d = startDay;
-            while (d <= 28 && !isInteractiveDay(d)) {
-                const weekNum = Math.ceil(d / 7);
-                const dayInWeek = ((d - 1) % 7) + 1;
-                if (dayInWeek === 6) {
-                    const endDay = Math.min(28, d + 1);
-                    steps.push({
-                        dayStart: d,
-                        dayEnd: endDay,
-                        weekNum,
-                        isWeekend: true,
-                        isMondayShock: false,
-                        bigLabel: `DAY ${String(d).padStart(2, '0')}–${String(endDay).padStart(2, '0')}`,
-                        tag: "週休二日",
-                        note: "終於休假了！好好喘口氣 🌿",
-                        deltaText: "身心健康 +5%",
-                        healthDelta: 5,
-                        logMsg: `第 ${weekNum} 週週末休假（第 ${d}、${endDay} 天），身心健康恢復 +5%。`
-                    });
+            const mondayStrip = document.getElementById('mondayCryStrip');
+            if (block.showMondayCry) {
+                mondayStrip.classList.remove('hidden');
+                document.getElementById('mondayCryText').innerText = block.nextWeekText;
+            } else {
+                mondayStrip.classList.add('hidden');
+            }
 
-                    // 週六、日之後不翻到週一日期頁，而是往後一個畫面單獨放大呈現「又要週一了😭」
-                    if (endDay < 28) {
-                        steps.push({
-                            dayStart: endDay,
-                            dayEnd: endDay,
-                            weekNum,
-                            isWeekend: false,
-                            isMondayShock: true,
-                            shockTitle: "……又要週一了 😭",
-                            shockSub: `第 ${weekNum + 1} 週工作日即將開始`,
-                            healthDelta: 0,
-                            logMsg: ""
-                        });
+            document.getElementById('mergeOptionsPrompt').innerText = `✨ ${block.prompt}（${state.weeklyChoiceCount}/4）`;
+
+            const container = document.getElementById('mergeOptionsContainer');
+            container.innerHTML = '';
+
+            const choices = [
+                {
+                    label: "🧭 精簡紀錄流程與盤點派案負荷（工作日均工時 -0.4h / 週末淨健康 +3%）",
+                    apply: (e) => {
+                        state.avgHours = Math.max(8.0, Number((state.avgHours - 0.4).toFixed(1)));
+                        state.health = Math.max(0, Math.min(100, state.health + 5 - 2));
+                        floatText("均工時 -0.4h · 週末恢復", "up", e);
+                        pushLog(`第 ${block.dayStart}–${block.dayEnd} 天合併結算：週末休假恢復並精簡文書流程，均工時下降 0.4h。`, true);
                     }
-                    d += 2;
-                } else {
-                    const note = weekdayNotesByDay[d] || "處理日常個案紀錄與跨網絡聯繫，維持工作節奏。";
-                    steps.push({
-                        dayStart: d,
-                        dayEnd: d,
-                        weekNum,
-                        isWeekend: false,
-                        isMondayShock: false,
-                        bigLabel: `DAY ${String(d).padStart(2, '0')}`,
-                        tag: "平日實務",
-                        note,
-                        deltaText: "身心健康 -2%",
-                        healthDelta: -2,
-                        logMsg: note
-                    });
-                    d += 1;
+                },
+                {
+                    label: "📚 參與社工管理與專業實務進修（每月實拿薪資 +$1,500 / 週末淨健康 +3%）",
+                    apply: (e) => {
+                        state.salary += 1500;
+                        state.health = Math.max(0, Math.min(100, state.health + 5 - 2));
+                        floatText("實拿薪資 +$1,500", "up", e);
+                        pushLog(`第 ${block.dayStart}–${block.dayEnd} 天合併結算：週末休假恢復並完成專業進修，實拿薪資 +$1,500。`, true);
+                    }
+                },
+                {
+                    label: "🧘 安排督導支持討論與自我喘息（週末＋支持身心健康 +15% / 累積補休 +1h）",
+                    apply: (e) => {
+                        state.health = Math.max(0, Math.min(100, state.health + 5 + 10));
+                        state.compHours += 1;
+                        floatText("身心健康 +15% · 補休 +1h", "up", e);
+                        pushLog(`第 ${block.dayStart}–${block.dayEnd} 天合併結算：透過支持討論與週末充分喘息，健康大幅回升並留存 1h 補休。`, true);
+                    }
                 }
-            }
-            return steps;
-        }
+            ];
 
-        function fillCalendarPageDOM(prefix, step) {
-            const pageEl = document.getElementById(`${prefix}Page`);
-            const header = document.getElementById(`${prefix}Header`);
-            const weekEl = document.getElementById(`${prefix}Week`);
-            const tagEl = document.getElementById(`${prefix}Tag`);
-            const bodyEl = document.getElementById(`${prefix}Body`);
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'merge-option-btn';
+                btn.innerText = choice.label;
+                btn.onclick = (e) => {
+                    e.stopPropagation();
+                    state.currentDay = block.dayEnd;
+                    choice.apply(e);
+                    updateStatus();
 
-            if (step.isMondayShock) {
-                pageEl.classList.add('monday-shock-card');
-                bodyEl.innerHTML = `
-                    <div class="monday-doodle-box">${mondayShockIllustrationSVG}</div>
-                    <div class="monday-shock-title">${step.shockTitle}</div>
-                    <div class="monday-shock-sub">${step.shockSub}</div>
-                `;
-                return;
-            }
+                    const calEl = document.getElementById('inlineCalendar');
+                    if (calEl) {
+                        document.getElementById('calendarDayLabel').innerText = String(block.dayEnd).padStart(2, '0');
+                    }
 
-            pageEl.classList.remove('monday-shock-card');
-            header.classList.toggle('weekend-header', Boolean(step.isWeekend));
-            weekEl.innerText = `第 ${step.weekNum} 週`;
-            tagEl.innerText = step.tag;
+                    overlay.classList.remove('active');
 
-            bodyEl.innerHTML = `
-                <div id="${prefix}Num" class="cal-big-num${step.isWeekend ? ' weekend-num' : ''}">${step.bigLabel}</div>
-                <div id="${prefix}Note" class="cal-note-text">${step.note}</div>
-                <div id="${prefix}Delta" class="cal-delta-pill${step.isWeekend ? ' heal' : ''}">${step.deltaText}</div>
-            `;
-        }
+                    const logCard = document.getElementById('logSideCard');
+                    if (logCard) {
+                        logCard.classList.add('log-flash');
+                        setTimeout(() => logCard.classList.remove('log-flash'), 750);
+                    }
 
-        function applyCalendarStepEffect(step) {
-            const stage = document.getElementById('deskCalendarStage');
-            const hint = document.getElementById('calSkipHint');
-            if (stage) {
-                stage.classList.toggle('monday-shock-mode', Boolean(step.isMondayShock));
-            }
-            if (hint) {
-                hint.innerText = step.isMondayShock
-                    ? "點擊畫面繼續迎接新的一週 💼"
-                    : "手繪日曆翻閱中 · 點擊畫面可快速翻下一頁 ⏩";
-            }
+                    if (state.health <= 0) {
+                        endGame("burnout");
+                        return;
+                    }
 
-            if (step.isMondayShock) return;
+                    state.currentDay = block.dayEnd + 1;
+                    if (state.currentDay > 28) {
+                        endGame(state.pendingEnding || "reform");
+                    } else {
+                        triggerEvent(state.currentDay);
+                    }
+                };
+                container.appendChild(btn);
+            });
 
-            state.currentDay = step.dayStart;
-            state.health = Math.max(0, Math.min(100, state.health + step.healthDelta));
-            updateStatus();
-            const calEl = document.getElementById('inlineCalendar');
-            if (calEl) {
-                document.getElementById('calendarDayLabel').innerText = String(step.dayEnd).padStart(2, '0');
-            }
-            if (step.logMsg) {
-                pushLog(step.logMsg, true);
-            }
-        }
-
-        function startCalendarFlipSequence(startDay) {
-            flipQueue = buildConsecutiveCalendarSteps(startDay);
-            if (flipQueue.length === 0) {
-                triggerEvent(startDay);
-                return;
-            }
-
-            flipIndex = 0;
-            isCalendarSequenceActive = true;
-            isFlippingAnimating = false;
-            isPendingBurnoutClose = false;
-
-            const overlay = document.getElementById('calendarFlipOverlay');
-            const activePage = document.getElementById('calActivePage');
-            activePage.classList.remove('tearing-away');
-
-            fillCalendarPageDOM('calActive', flipQueue[0]);
-            if (flipQueue[1]) {
-                fillCalendarPageDOM('calUnder', flipQueue[1]);
-            } else {
-                fillCalendarPageDOM('calUnder', {
-                    weekNum: flipQueue[0].weekNum,
-                    isWeekend: false,
-                    isMondayShock: false,
-                    bigLabel: flipQueue[0].dayEnd >= 28 ? "DAY 28 · 結算" : "準備就緒",
-                    tag: flipQueue[0].dayEnd >= 28 ? "4 週完成" : "實務現場",
-                    note: flipQueue[0].dayEnd >= 28 ? "28 天社工勞權模擬完成，準備檢視結算成果！" : "進入下一個關鍵工作日。",
-                    deltaText: "即將展開"
-                });
-            }
-
-            applyCalendarStepEffect(flipQueue[0]);
             overlay.classList.add('active');
-
-            if (state.health <= 0) {
-                isPendingBurnoutClose = true;
-                clearTimeout(flipTimer);
-                flipTimer = setTimeout(() => closeCalendarFlipSequence("burnout"), 950);
-                return;
-            }
-
-            scheduleNextCalendarFlip();
         }
 
-        function scheduleNextCalendarFlip() {
-            clearTimeout(flipTimer);
-            const curr = flipQueue[flipIndex];
-            let delay = 1050;
-            if (curr && curr.isWeekend) delay = 1250;
-            if (curr && curr.isMondayShock) delay = 1350;
-
-            flipTimer = setTimeout(() => {
-                if (curr && curr.isMondayShock) {
-                    const lastDay = curr.dayEnd;
-                    closeCalendarFlipSequence(null, lastDay + 1);
-                } else {
-                    performSingleCalendarTear();
-                }
-            }, delay);
-        }
-
-        function advanceCalendarFlipManual() {
-            if (!isCalendarSequenceActive || isFlippingAnimating) return;
-            clearTimeout(flipTimer);
-            if (isPendingBurnoutClose) {
-                closeCalendarFlipSequence("burnout");
-                return;
-            }
-            const curr = flipQueue[flipIndex];
-            if (curr && curr.isMondayShock) {
-                closeCalendarFlipSequence(null, curr.dayEnd + 1);
-                return;
-            }
-            performSingleCalendarTear();
-        }
-
-        function performSingleCalendarTear() {
-            if (!isCalendarSequenceActive || isFlippingAnimating) return;
-            isFlippingAnimating = true;
-
-            const activePage = document.getElementById('calActivePage');
-            activePage.classList.remove('tearing-away');
-            void activePage.offsetWidth;
-            activePage.classList.add('tearing-away');
-
-            setTimeout(() => {
-                flipIndex++;
-                if (flipIndex >= flipQueue.length) {
-                    const lastDay = flipQueue[flipQueue.length - 1].dayEnd;
-                    closeCalendarFlipSequence(null, lastDay + 1);
-                    return;
-                }
-
-                fillCalendarPageDOM('calActive', flipQueue[flipIndex]);
-                activePage.classList.remove('tearing-away');
-
-                const nextStepObj = flipQueue[flipIndex + 1];
-                if (nextStepObj) {
-                    fillCalendarPageDOM('calUnder', nextStepObj);
-                } else {
-                    const currStep = flipQueue[flipIndex];
-                    fillCalendarPageDOM('calUnder', {
-                        weekNum: currStep.weekNum,
-                        isWeekend: false,
-                        isMondayShock: false,
-                        bigLabel: currStep.dayEnd >= 28 ? "DAY 28 · 結算" : "準備就緒",
-                        tag: currStep.dayEnd >= 28 ? "4 週完成" : "實務現場",
-                        note: currStep.dayEnd >= 28 ? "28 天社工勞權模擬完成，準備檢視結算成果！" : "進入下一個關鍵工作日。",
-                        deltaText: "即將展開"
-                    });
-                }
-
-                applyCalendarStepEffect(flipQueue[flipIndex]);
-                isFlippingAnimating = false;
-
-                if (state.health <= 0) {
-                    isPendingBurnoutClose = true;
-                    clearTimeout(flipTimer);
-                    flipTimer = setTimeout(() => closeCalendarFlipSequence("burnout"), 900);
-                    return;
-                }
-
-                scheduleNextCalendarFlip();
-            }, 540);
-        }
-
-        function closeCalendarFlipSequence(forcedEnding, nextDayNum) {
-            clearTimeout(flipTimer);
-            isCalendarSequenceActive = false;
-            isFlippingAnimating = false;
-            isPendingBurnoutClose = false;
-
-            const overlay = document.getElementById('calendarFlipOverlay');
-            const activePage = document.getElementById('calActivePage');
-            const stage = document.getElementById('deskCalendarStage');
-            overlay.classList.remove('active');
-            activePage.classList.remove('tearing-away', 'monday-shock-card');
-            if (stage) stage.classList.remove('monday-shock-mode');
-
-            const logCard = document.getElementById('logSideCard');
-            if (logCard) {
-                logCard.classList.add('log-flash');
-                setTimeout(() => logCard.classList.remove('log-flash'), 750);
-            }
-
-            if (forcedEnding) {
-                endGame(forcedEnding);
-                return;
-            }
-
-            state.currentDay = nextDayNum;
-            if (state.currentDay > 28) {
-                endGame(state.pendingEnding || "reform");
-            } else {
-                triggerEvent(state.currentDay);
-            }
-        }
-
-        /* ─── 7. 流程控制與畫面更新 ─── */
+        /* ─── 6. 流程控制與畫面更新 ─── */
         function setGlobalBackground(bgClass) {
             const bgLayer = document.getElementById('gameBgLayer');
             if (!bgLayer) return;
@@ -1765,14 +1803,12 @@
                         container.appendChild(btn);
                     });
                 });
-            } else if (weeklyRoutineDays.includes(day)) {
+            } else if (weeklyMergedSchedules[day]) {
                 setGlobalBackground("");
-                document.getElementById('phaseLabel').innerText = `第 ${weekNum} 週 · 日常配置`;
-                showRoutineChoice(day);
+                document.getElementById('phaseLabel').innerText = `第 ${weekNum} 週 · 合併日程`;
+                openWeeklyMergedOverlay(day);
             } else {
-                setGlobalBackground("");
-                document.getElementById('phaseLabel').innerText = `第 ${weekNum} 週 · 實務日常`;
-                startCalendarFlipSequence(day);
+                nextStep();
             }
         }
 
@@ -1823,7 +1859,7 @@
             el.style.color = type === 'down' ? '#f87171' : (type === 'warn' ? '#fbbf24' : '#34d399');
 
             let targetId = 'statusPhaseItem';
-            if (msg.includes("健康")) targetId = 'statusHealthItem';
+            if (msg.includes("健康") || msg.includes("恢復")) targetId = 'statusHealthItem';
             else if (msg.includes("工時") || msg.includes("補休")) targetId = 'statusHoursItem';
             else if (msg.includes("薪資")) targetId = 'statusSalaryItem';
 
@@ -1896,7 +1932,7 @@
             const pie = document.getElementById('pieChart');
             if (pie) {
                 const col = state.avgHours > 10 ? '#ef4444' : (state.avgHours > 8.5 ? '#f59e0b' : '#10b981');
-                pie.style.background = `conic-gradient(${col} 0% ${pct.toFixed(2)}%, rgba(0, 0, 0, 0.08) ${pct.toFixed(2)}% 100%)`;
+                pie.style.background = `conic-gradient(${col} 0% ${pct.toFixed(2)}%, #f5efe6 ${pct.toFixed(2)}% 100%)`;
             }
 
             const bag = document.getElementById('bagContent');
@@ -1938,20 +1974,67 @@
             }
         }
 
-        /* ─── 8. 結算畫面 ─── */
-        function makeEndingBannerSVG(bg1, bg2, accent, badge, sub, emoji) {
+        /* ─── 7. 社群分享級手繪 Zine 結算畫面 ─── */
+        function makeStampSealSVG(color, topTxt, bottomTxt) {
+            return `<svg width="82" height="82" viewBox="0 0 82 82" fill="none" xmlns="${SVG_NS}">
+                <circle cx="41" cy="41" r="36" fill="#ffffff" stroke="${color}" stroke-width="3.2" stroke-dasharray="6 3"/>
+                <circle cx="41" cy="41" r="29" stroke="${color}" stroke-width="2"/>
+                <text x="41" y="37" text-anchor="middle" font-size="11" font-weight="900" fill="${color}">${topTxt}</text>
+                <line x1="20" y1="42" x2="62" y2="42" stroke="${color}" stroke-width="1.8"/>
+                <text x="41" y="55" text-anchor="middle" font-size="10" font-weight="900" fill="${color}">${bottomTxt}</text>
+            </svg>`;
+        }
+
+        function makeEndingBannerSVG(type) {
+            if (type === "reform") {
+                return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
+                    <rect width="720" height="200" fill="#d1fae5"/>
+                    <circle cx="600" cy="44" r="78" fill="#fef08a" fill-opacity="0.75"/>
+                    <!-- 手繪平衡天平與嫩芽 -->
+                    <line x1="175" y1="42" x2="175" y2="152" stroke="#2c221e" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="125" y1="152" x2="225" y2="152" stroke="#2c221e" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="100" y1="68" x2="250" y2="68" stroke="#047857" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M84 104 L116 104 L100 68 Z" fill="#a7f3d0" stroke="#2c221e" stroke-width="2.5"/>
+                    <path d="M234 104 L266 104 L250 68 Z" fill="#fde68a" stroke="#2c221e" stroke-width="2.5"/>
+                    <!-- 嫩芽 -->
+                    <path d="M175 42 C175 24, 198 18, 206 32 C194 38, 182 38, 175 42 Z" fill="#10b981" stroke="#2c221e" stroke-width="2.2"/>
+                    <rect x="310" y="36" width="356" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
+                    <text x="488" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#047857">SYSTEM ADVOCACY · 制度倡議</text>
+                    <text x="488" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">以專業管理轉譯風險，建立永續工作規範</text>
+                </svg>`;
+            }
+            if (type === "good") {
+                return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
+                    <rect width="720" height="200" fill="#e0f2fe"/>
+                    <!-- 手繪盾牌與紀錄卷宗 -->
+                    <path d="M170 30 L236 54 V104 C236 142 170 170 170 170 C170 170 104 142 104 104 V54 L170 30 Z" fill="#38bdf8" stroke="#2c221e" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M144 98 L163 117 L200 78" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="305" y="36" width="360" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
+                    <text x="485" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#0369a1">RIGHTS &amp; COALITION · 依法維權</text>
+                    <text x="485" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">結合紀錄留存與工會支持，守住勞動底線</text>
+                </svg>`;
+            }
+            if (type === "compromise") {
+                return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
+                    <rect width="720" height="200" fill="#fef3c7"/>
+                    <!-- 手繪指南針與道路 -->
+                    <circle cx="170" cy="100" r="62" fill="#ffffff" stroke="#2c221e" stroke-width="3.5"/>
+                    <polygon points="198,72 182,112 142,128 158,88" fill="#f59e0b" stroke="#2c221e" stroke-width="2.5"/>
+                    <circle cx="170" cy="100" r="7" fill="#2c221e"/>
+                    <rect x="300" y="36" width="366" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
+                    <text x="483" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#b45309">PRAGMATIC STEP · 務實調整</text>
+                    <text x="483" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">盤點自身承受度，為下一段職涯保留能量</text>
+                </svg>`;
+            }
+            /* burnout 過勞結局：強化手繪過勞與警訊張力 */
             return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
-                <defs>
-                    <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="${bg1}"/>
-                        <stop offset="100%" stop-color="${bg2}"/>
-                    </linearGradient>
-                </defs>
-                <rect width="720" height="200" fill="url(#eg)"/>
-                <rect x="34" y="24" width="652" height="152" rx="20" fill="#0f172a" fill-opacity="0.88" stroke="${accent}" stroke-width="3"/>
-                <text x="122" y="118" text-anchor="middle" font-size="58">${emoji}</text>
-                <text x="205" y="92" font-size="25" font-weight="900" fill="#ffffff">${badge}</text>
-                <text x="205" y="128" font-size="16" font-weight="700" fill="#fde68a">${sub}</text>
+                <rect width="720" height="200" fill="#fee2e2"/>
+                <!-- 裂開的過熱愛心與閃電 -->
+                <path d="M170 166 C170 166 86 114 86 64 C86 38 106 22 130 22 C146 22 160 30 170 42 C180 30 194 22 210 22 C234 22 254 38 254 64 C254 114 170 166 170 166 Z" fill="#ef4444" stroke="#2c221e" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M170 44 L154 84 L182 102 L162 152" stroke="#fef08a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="300" y="36" width="366" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
+                <text x="483" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#b91c1c">BURNOUT ALERT · 過勞警訊</text>
+                <text x="483" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">當負荷超出承載，及時停損與求助至關重要</text>
             </svg>`;
         }
 
@@ -1962,34 +2045,47 @@
             document.body.classList.remove('dizzy-mode', 'danger-border');
 
             document.getElementById('endSalary').innerText = `$${state.salary.toLocaleString()}`;
-            document.getElementById('endHours').innerText = `${state.avgHours.toFixed(1)} h / 工作日`;
+            document.getElementById('endHours').innerText = `${state.avgHours.toFixed(1)} h / 日`;
             document.getElementById('endHealth').innerText = `${Math.max(0, state.health)}%`;
             document.getElementById('endCompTime').innerText = `${state.compHours} 小時`;
 
+            /* 結算卡也同步顯示 24 小時比例圓餅圖 */
+            const pct = Math.min(100, Math.max(0, (state.avgHours / 24) * 100));
+            const endPie = document.getElementById('endPieMini');
+            if (endPie) {
+                const col = state.avgHours > 10 ? '#ef4444' : (state.avgHours > 8.5 ? '#f59e0b' : '#10b981');
+                endPie.style.background = `conic-gradient(${col} 0% ${pct.toFixed(2)}%, #f5efe6 ${pct.toFixed(2)}% 100%)`;
+            }
+
             const titleEl = document.getElementById('endingTitle');
+            const stampEl = document.getElementById('posterStampSeal');
             const visualEl = document.getElementById('endingVisual');
             const quoteEl = document.getElementById('endingQuote');
 
             if (type === "reform") {
                 titleEl.innerText = "制度倡議與雙贏：推動管理的社工實踐者";
                 titleEl.className = "ending-title good";
-                visualEl.innerHTML = makeEndingBannerSVG("#10b981", "#047857", "#34d399", "SYSTEM ADVOCACY · 制度倡議", "以專業管理轉譯風險，建立永續工作規範", "🌱");
-                quoteEl.innerText = "善用管理語言與制度倡議，讓專業尊嚴與組織運作找到可長久的平衡。";
+                stampEl.innerHTML = makeStampSealSVG("#047857", "ADVOCATE", "制度倡議");
+                visualEl.innerHTML = makeEndingBannerSVG("reform");
+                quoteEl.innerText = "「善用管理語言與制度倡議，讓專業尊嚴與組織運作找到可長久的平衡。」";
             } else if (type === "good") {
                 titleEl.innerText = "依法維權與協作：穩健守護權益的行動者";
                 titleEl.className = "ending-title good";
-                visualEl.innerHTML = makeEndingBannerSVG("#0ea5e9", "#0369a1", "#7dd3fc", "RIGHTS & COALITION · 依法維權", "結合紀錄留存與工會支持，守住勞動底線", "⚖️");
-                quoteEl.innerText = "有界線、有紀錄、有夥伴，勞權爭取不必靠孤軍奮戰。";
+                stampEl.innerHTML = makeStampSealSVG("#0369a1", "SOLIDARITY", "依法維權");
+                visualEl.innerHTML = makeEndingBannerSVG("good");
+                quoteEl.innerText = "「有界線、有紀錄、有夥伴，勞權爭取不必靠孤軍奮戰。」";
             } else if (type === "compromise") {
                 titleEl.innerText = "務實調整與再出發：在現實中尋找下一步";
                 titleEl.className = "ending-title normal";
-                visualEl.innerHTML = makeEndingBannerSVG("#f59e0b", "#b45309", "#fcd34d", "PRAGMATIC STEP · 務實調整", "盤點自身承受度，為下一段職涯保留能量", "🧭");
-                quoteEl.innerText = "每一次選擇都是對當下處境的回應，照顧好自己永遠是起點。";
+                stampEl.innerHTML = makeStampSealSVG("#b45309", "NEXT STEP", "務實調整");
+                visualEl.innerHTML = makeEndingBannerSVG("compromise");
+                quoteEl.innerText = "「每一次選擇都是對當下處境的回應，照顧好自己永遠是起點。」";
             } else {
                 titleEl.innerText = "過勞警訊：高壓消耗下的喘息提醒";
                 titleEl.className = "ending-title bad";
-                visualEl.innerHTML = makeEndingBannerSVG("#ef4444", "#991b1b", "#fca5a5", "BURNOUT ALERT · 過勞警訊", "當負荷超出承載，及時停損與求助至關重要", "🚑");
-                quoteEl.innerText = "大愛不是無限透支，看見消耗界線才能走得更遠。";
+                stampEl.innerHTML = makeStampSealSVG("#b91c1c", "WARNING", "過勞警訊");
+                visualEl.innerHTML = makeEndingBannerSVG("burnout");
+                quoteEl.innerText = "「大愛不是無限透支，看見消耗界線才能走得更遠。」";
             }
         }
 
@@ -2014,7 +2110,7 @@
             btn.innerText = "⏳ 正在產出結算圖...";
 
             requestAnimationFrame(() => {
-                html2canvas(area, { scale: 2, useCORS: true, logging: false, backgroundColor: "#fffdf9" })
+                html2canvas(area, { scale: 2, useCORS: true, logging: false, backgroundColor: "#fcf7ed" })
                     .then(canvas => {
                         const link = document.createElement('a');
                         link.download = "社工勞權爭取模擬器_結算成就卡.png";
