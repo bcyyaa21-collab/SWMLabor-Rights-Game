@@ -48,7 +48,6 @@
             background-position: center, center, center;
             background-repeat: no-repeat;
         }
-        /* 僅在「第 9 天夜間家訪」關卡時切換成夜間走廊背景圖 */
         .game-full-bg.scene-corridor {
             background-image:
                 linear-gradient(135deg, rgba(28, 22, 20, 0.34) 0%, rgba(20, 15, 14, 0.45) 100%),
@@ -66,7 +65,7 @@
         }
         .hidden { display: none !important; }
 
-        /* ─── 美化版頂部狀態列（SVG 圖示 + 響應式防擠壓卡片排版） ─── */
+        /* ─── 頂部狀態列（SVG 圖示 + 響應式防擠壓卡片排版） ─── */
         .status-bar {
             display: grid;
             grid-template-columns: 1.35fr 0.9fr 1.05fr 1.05fr 0.95fr;
@@ -163,12 +162,13 @@
             width: 100%;
             transition: width 0.4s ease, background-color 0.4s ease;
         }
+        /* 全日 24 小時比例圓餅圖（8h = 33.33% = 1/3 圓） */
         .pie-chart-box {
             width: 34px;
             height: 34px;
             border-radius: 50%;
             border: 2px solid #2c2520;
-            background: conic-gradient(var(--color-warning) 0% 50%, rgba(0, 0, 0, 0.08) 50% 100%);
+            background: conic-gradient(var(--color-success) 0% 33.33%, rgba(0, 0, 0, 0.08) 33.33% 100%);
             box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
             transition: background 0.5s ease;
             flex-shrink: 0;
@@ -190,19 +190,31 @@
             font-size: 0.9rem; font-weight: 700; letter-spacing: 0.8px;
             box-shadow: 4px 4px 0px #2c2520; border: 2px solid #2c2520; z-index: 20;
         }
+        /* 右上角迷你手繪小日曆 */
         .inline-calendar-card {
-            position: absolute; top: 18px; right: 22px; background: #fff; border: 2px solid #2c2520;
-            border-radius: 10px; width: 54px; height: 58px; display: flex; flex-direction: column;
-            overflow: hidden; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16); transform: rotate(2deg); z-index: 20;
+            position: absolute; top: 18px; right: 22px; background: #fffdf8; border: 2.5px solid #2c2520;
+            border-radius: 11px 7px 12px 8px / 8px 12px 7px 11px; width: 54px; height: 58px; display: flex; flex-direction: column;
+            overflow: hidden; box-shadow: 3px 4px 0px #2c2520; transform: rotate(2.2deg); z-index: 20;
         }
         .inline-calendar-card.flip-anim { animation: calendarFlip 0.55s cubic-bezier(0.25, 0.8, 0.25, 1.25); }
         @keyframes calendarFlip {
-            0%, 100% { transform: scale(1) rotate(2deg); }
+            0%, 100% { transform: scale(1) rotate(2.2deg); }
             35% { transform: scale(1.15) rotate(-7deg); }
             75% { transform: scale(1.04) rotate(5deg); }
         }
-        .inline-calendar-top { background: #ef4444; height: 15px; border-bottom: 2px solid #2c2520; }
-        .inline-calendar-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #f8fafc; font-weight: 900; line-height: 1.1; }
+        .inline-calendar-top {
+            background: #ef4444; height: 15px; border-bottom: 2px solid #2c2520;
+            display: flex; justify-content: space-around; align-items: center; padding: 0 6px;
+        }
+        .inline-calendar-top::before, .inline-calendar-top::after {
+            content: ""; width: 5px; height: 5px; border-radius: 50%;
+            background: #fffdf8; border: 1.2px solid #2c2520;
+        }
+        .inline-calendar-body {
+            flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: repeating-linear-gradient(to bottom, #fffdf8 0px, #fffdf8 7px, rgba(148, 163, 184, 0.2) 8px);
+            font-weight: 900; line-height: 1.1;
+        }
         .inline-calendar-prefix { font-size: 0.5rem; color: var(--color-muted); text-transform: uppercase; font-weight: 700; }
         .inline-calendar-num { font-size: 1.1rem; color: #1e293b; font-variant-numeric: tabular-nums; }
 
@@ -285,10 +297,10 @@
             100% { transform: translate(-50%, 28px) scale(0.95); opacity: 0; }
         }
 
-        /* ─── 連續日曆翻頁過場（單一持續黑底舞台，不再反覆開關閃爍） ─── */
+        /* ─── 手繪風格日曆翻頁過場 + 週末後「又要週一了」獨立放大卡 ─── */
         .calendar-flip-overlay {
             position: fixed; inset: 0; z-index: 9500;
-            background: rgba(14, 11, 16, 0.92);
+            background: rgba(24, 18, 15, 0.88);
             backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             padding: 24px; opacity: 0; pointer-events: none;
@@ -301,66 +313,104 @@
         .desk-calendar-stage {
             perspective: 1400px;
             width: 100%;
-            max-width: 390px;
+            max-width: 400px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
         }
 
+        /* 手繪雙線圈裝訂環（SVG） */
         .desk-calendar-wire {
-            display: flex;
-            justify-content: space-around;
-            width: 240px;
-            margin-bottom: -14px;
+            width: 280px;
+            height: 34px;
+            margin-bottom: -18px;
             z-index: 30;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
-        .desk-calendar-ring {
-            width: 12px;
-            height: 24px;
-            border-radius: 6px;
-            background: linear-gradient(180deg, #e2e8f0 0%, #64748b 100%);
-            border: 2px solid #1e293b;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+        .desk-calendar-stage.monday-shock-mode .desk-calendar-wire {
+            opacity: 0;
+            transform: translateY(-10px) scale(0.9);
         }
 
         .desk-calendar-stack {
             position: relative;
             width: 100%;
-            height: 310px;
+            height: 325px;
             transform-style: preserve-3d;
+            transition: transform 0.38s cubic-bezier(0.22, 1.25, 0.36, 1);
+        }
+        /* 「又要週一了😭」獨立畫面放大模式 */
+        .desk-calendar-stage.monday-shock-mode .desk-calendar-stack {
+            transform: scale(1.07);
         }
 
+        /* 手繪質感撕頁紙張 */
         .desk-calendar-page {
             position: absolute;
             inset: 0;
-            background: linear-gradient(180deg, #fffdf9 0%, #f7efe2 100%);
-            border: 3.5px solid #2c2520;
-            border-radius: 22px;
-            box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), 0 6px 0 #d6c7b2, 0 12px 0 #b8a68e;
+            background-color: #fffdf7;
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+                repeating-linear-gradient(to bottom, transparent 0px, transparent 23px, rgba(168, 162, 158, 0.16) 24px);
+            border: 3.5px solid #2c221e;
+            /* 不規則手繪圓角 */
+            border-radius: 26px 14px 28px 16px / 16px 26px 14px 24px;
+            box-shadow: 7px 8px 0px #1e1512, 0 22px 44px rgba(0, 0, 0, 0.5);
             display: flex;
             flex-direction: column;
             overflow: hidden;
             transform-origin: top center;
             backface-visibility: hidden;
+            transform: rotate(-0.6deg);
         }
-        .desk-calendar-page.under-page { z-index: 1; }
+        .desk-calendar-page.under-page {
+            z-index: 1;
+            transform: rotate(0.7deg) translate(2px, 3px);
+        }
         .desk-calendar-page.active-page { z-index: 2; }
+
+        /* 撕頁動畫（帶有手繪紙張微扭轉感） */
         .desk-calendar-page.tearing-away {
             z-index: 5;
             animation: tearPageUp 0.56s cubic-bezier(0.32, 0.04, 0.25, 1) forwards;
         }
         @keyframes tearPageUp {
-            0% { transform: rotateX(0deg) translateY(0) scale(1); opacity: 1; }
-            45% { transform: rotateX(58deg) translateY(-18px) scale(1.02); opacity: 0.96; }
-            100% { transform: rotateX(118deg) translateY(-65px) scale(0.95); opacity: 0; }
+            0% { transform: rotate(-0.6deg) rotateX(0deg) translateY(0) scale(1); opacity: 1; }
+            45% { transform: rotate(2.5deg) rotateX(56deg) translateY(-18px) scale(1.02); opacity: 0.96; }
+            100% { transform: rotate(-3deg) rotateX(118deg) translateY(-68px) scale(0.95); opacity: 0; }
         }
 
+        /* 手繪紙張頂部打孔與撕線 */
+        .cal-punch-strip {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 12px 48px 4px 48px;
+            background: transparent;
+        }
+        .cal-punch-hole {
+            width: 13px;
+            height: 13px;
+            border-radius: 55% 45% 50% 50% / 45% 55% 45% 55%;
+            background: #2c221e;
+            box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+        .cal-perforation {
+            margin: 4px 16px 0 16px;
+            border-bottom: 2px dashed rgba(44, 34, 30, 0.35);
+        }
+
+        /* 手繪塗鴉風格日曆標頭 */
         .cal-page-header {
-            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            margin: 8px 16px 0 16px;
+            background: #ef4444;
             color: #ffffff;
-            padding: 14px 20px;
-            border-bottom: 3px solid #2c2520;
+            padding: 9px 16px;
+            border: 2.5px solid #2c221e;
+            border-radius: 14px 8px 16px 10px / 10px 14px 8px 12px;
+            box-shadow: 3px 3px 0px #2c221e;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -368,36 +418,40 @@
             letter-spacing: 1px;
         }
         .cal-page-header.weekend-header {
-            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            background: #10b981;
         }
-        .cal-page-week { font-size: 0.84rem; opacity: 0.95; }
+        .cal-page-week { font-size: 0.86rem; }
         .cal-page-tag {
             font-size: 0.76rem;
-            background: rgba(0, 0, 0, 0.24);
-            padding: 3px 10px;
+            background: rgba(44, 34, 30, 0.25);
+            padding: 2px 10px;
             border-radius: 999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
         }
 
         .cal-page-body {
             flex: 1;
-            padding: 18px 22px;
+            padding: 14px 22px 18px 22px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             gap: 10px;
+            position: relative;
         }
         .cal-big-num {
-            font-size: 3.3rem;
+            font-size: 3.15rem;
             font-weight: 900;
-            line-height: 1;
+            line-height: 1.05;
             color: #1e293b;
             letter-spacing: -1px;
+            text-shadow: 2px 2px 0px rgba(245, 158, 11, 0.25);
         }
         .cal-big-num.weekend-num {
-            font-size: 2.55rem;
+            font-size: 2.45rem;
             color: #047857;
+            text-shadow: 2px 2px 0px rgba(16, 185, 129, 0.25);
         }
         .cal-note-text {
             font-size: 0.98rem;
@@ -405,7 +459,7 @@
             color: #2c221e;
             line-height: 1.65;
             white-space: pre-line;
-            min-height: 3.3em;
+            min-height: 2.8em;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -413,22 +467,81 @@
         .cal-delta-pill {
             display: inline-block;
             padding: 4px 14px;
-            border-radius: 999px;
+            border-radius: 14px 8px 16px 10px;
             font-size: 0.8rem;
             font-weight: 900;
             background: #fef3c7;
             color: #92400e;
-            border: 1.5px solid #f59e0b;
+            border: 2px solid #2c221e;
+            box-shadow: 2px 2px 0px #2c221e;
         }
         .cal-delta-pill.heal {
             background: #d1fae5;
             color: #065f46;
-            border-color: #10b981;
         }
+
+        /* ─── 「又要週一了😭」獨立放大哭哭畫面樣式 ─── */
+        .desk-calendar-page.monday-shock-card {
+            background: linear-gradient(165deg, #eff6ff 0%, #dbeafe 55%, #e0e7ff 100%);
+            border: 4px solid #1e1b4b;
+            border-radius: 30px 16px 32px 18px / 18px 30px 16px 28px;
+            box-shadow: 9px 10px 0px #1e1b4b, 0 28px 55px rgba(0, 0, 0, 0.6);
+            transform: rotate(-1.2deg);
+        }
+        .desk-calendar-page.monday-shock-card.active-page {
+            animation: mondayShockPop 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+        }
+        @keyframes mondayShockPop {
+            0% { transform: scale(0.86) rotate(2deg); opacity: 0.5; }
+            65% { transform: scale(1.03) rotate(-1.8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-1.2deg); opacity: 1; }
+        }
+        .monday-shock-card .cal-punch-strip,
+        .monday-shock-card .cal-perforation,
+        .monday-shock-card .cal-page-header {
+            display: none;
+        }
+        .monday-shock-card .cal-page-body {
+            padding: 24px 22px;
+            gap: 12px;
+        }
+        .monday-doodle-box {
+            width: 118px;
+            height: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: sobTremble 0.9s ease-in-out infinite;
+        }
+        @keyframes sobTremble {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(2px) rotate(-1.5deg); }
+            75% { transform: translateY(2px) rotate(1.5deg); }
+        }
+        .monday-shock-title {
+            font-size: 1.95rem;
+            font-weight: 900;
+            color: #1e3a8a;
+            letter-spacing: 1px;
+            line-height: 1.3;
+            text-shadow: 2px 2px 0px #ffffff;
+        }
+        .monday-shock-sub {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #334155;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #1e1b4b;
+            border-radius: 999px;
+            padding: 5px 16px;
+            box-shadow: 3px 3px 0px #1e1b4b;
+        }
+
         .cal-skip-hint {
             font-size: 0.82rem;
-            color: #cbd5e1;
+            color: #e2e8f0;
             letter-spacing: 0.8px;
+            font-weight: 700;
         }
 
         .log-entry-new { animation: logHighlight 1.6s ease; border-left: 3px solid #f59e0b; padding-left: 6px; margin-bottom: 4px; }
@@ -525,7 +638,6 @@
             .game-container { padding: 12px; gap: 14px; }
             .screen-panel { padding: 22px 18px; border-radius: 20px; }
 
-            /* 狀態欄改為「頂部橫幅 + 2x2 對稱卡片」，完全不擠壓 */
             .status-bar {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 8px;
@@ -562,15 +674,17 @@
             .event-scene-banner { width: calc(100% - 52px); height: 116px; margin-bottom: 12px; }
             .dialogue-text { font-size: 0.98rem; line-height: 1.82; padding-right: 0; margin-top: 8px; }
             .inline-calendar-card { top: 8px; right: 14px; width: 42px; height: 46px; }
-            .inline-calendar-top { height: 10px; }
+            .inline-calendar-top { height: 11px; }
+            .inline-calendar-top::before, .inline-calendar-top::after { width: 4px; height: 4px; }
             .inline-calendar-prefix { font-size: 0.4rem; }
             .inline-calendar-num { font-size: 0.82rem; }
             .dialogue-speaker { left: 16px; font-size: 0.82rem; padding: 4px 14px; }
             .stats-pill-row { grid-template-columns: 1fr; }
-            .desk-calendar-stack { height: 290px; }
+            .desk-calendar-stack { height: 300px; }
+            .desk-calendar-stage.monday-shock-mode .desk-calendar-stack { transform: scale(1.03); }
+            .monday-shock-title { font-size: 1.65rem; }
         }
 
-        /* 極窄螢幕（<= 380px）微調保護 */
         @media (max-width: 380px) {
             .status-bar { padding: 8px; gap: 6px; }
             .status-item { padding: 7px 6px; }
@@ -583,40 +697,68 @@
 <body id="gameBody">
     <div id="gameBgLayer" class="game-full-bg"></div>
 
-    <!-- 連續日曆翻頁過場（單一持續黑底舞台，無反覆開關閃爍） -->
+    <!-- 手繪風格連續日曆翻頁過場 + 週末後「又要週一了」獨立放大卡 -->
     <div id="calendarFlipOverlay" class="calendar-flip-overlay" onclick="advanceCalendarFlipManual()">
-        <div class="desk-calendar-stage">
-            <div class="desk-calendar-wire">
-                <div class="desk-calendar-ring"></div>
-                <div class="desk-calendar-ring"></div>
-                <div class="desk-calendar-ring"></div>
-                <div class="desk-calendar-ring"></div>
-            </div>
+        <div id="deskCalendarStage" class="desk-calendar-stage">
+            <!-- 手繪雙線圈裝訂環 -->
+            <svg class="desk-calendar-wire" width="280" height="34" viewBox="0 0 280 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M36 28 C33 10, 48 6, 47 28" stroke="#1e1512" stroke-width="5" stroke-linecap="round"/>
+                <path d="M36 28 C33 10, 48 6, 47 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                <path d="M43 29 C41 12, 54 8, 53 29" stroke="#1e1512" stroke-width="4" stroke-linecap="round"/>
+
+                <path d="M104 28 C101 10, 116 6, 115 28" stroke="#1e1512" stroke-width="5" stroke-linecap="round"/>
+                <path d="M104 28 C101 10, 116 6, 115 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                <path d="M111 29 C109 12, 122 8, 121 29" stroke="#1e1512" stroke-width="4" stroke-linecap="round"/>
+
+                <path d="M172 28 C169 10, 184 6, 183 28" stroke="#1e1512" stroke-width="5" stroke-linecap="round"/>
+                <path d="M172 28 C169 10, 184 6, 183 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                <path d="M179 29 C177 12, 190 8, 189 29" stroke="#1e1512" stroke-width="4" stroke-linecap="round"/>
+
+                <path d="M236 28 C233 10, 248 6, 247 28" stroke="#1e1512" stroke-width="5" stroke-linecap="round"/>
+                <path d="M236 28 C233 10, 248 6, 247 28" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                <path d="M243 29 C241 12, 254 8, 253 29" stroke="#1e1512" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+
             <div class="desk-calendar-stack">
                 <div id="calUnderPage" class="desk-calendar-page under-page">
+                    <div class="cal-punch-strip">
+                        <span class="cal-punch-hole"></span>
+                        <span class="cal-punch-hole"></span>
+                        <span class="cal-punch-hole"></span>
+                        <span class="cal-punch-hole"></span>
+                    </div>
+                    <div class="cal-perforation"></div>
                     <div id="calUnderHeader" class="cal-page-header">
                         <span id="calUnderWeek" class="cal-page-week">第 1 週</span>
                         <span id="calUnderTag" class="cal-page-tag">平日實務</span>
                     </div>
-                    <div class="cal-page-body">
+                    <div id="calUnderBody" class="cal-page-body">
                         <div id="calUnderNum" class="cal-big-num">DAY 05</div>
                         <div id="calUnderNote" class="cal-note-text"></div>
                         <div id="calUnderDelta" class="cal-delta-pill"></div>
                     </div>
                 </div>
+
                 <div id="calActivePage" class="desk-calendar-page active-page">
+                    <div class="cal-punch-strip">
+                        <span class="cal-punch-hole"></span>
+                        <span class="cal-punch-hole"></span>
+                        <span class="cal-punch-hole"></span>
+                        <span class="cal-punch-hole"></span>
+                    </div>
+                    <div class="cal-perforation"></div>
                     <div id="calActiveHeader" class="cal-page-header">
                         <span id="calActiveWeek" class="cal-page-week">第 1 週</span>
                         <span id="calActiveTag" class="cal-page-tag">平日實務</span>
                     </div>
-                    <div class="cal-page-body">
+                    <div id="calActiveBody" class="cal-page-body">
                         <div id="calActiveNum" class="cal-big-num">DAY 04</div>
                         <div id="calActiveNote" class="cal-note-text"></div>
                         <div id="calActiveDelta" class="cal-delta-pill"></div>
                     </div>
                 </div>
             </div>
-            <div id="calSkipHint" class="cal-skip-hint">日曆自動翻閱中 · 點擊畫面可快速翻下一頁 ⏩</div>
+            <div id="calSkipHint" class="cal-skip-hint">手繪日曆翻閱中 · 點擊畫面可快速翻下一頁 ⏩</div>
         </div>
     </div>
 
@@ -647,7 +789,7 @@
 
         <!-- 遊戲主畫面 -->
         <div id="gamePlayScreen" class="hidden" style="display: flex; flex-direction: column; gap: 18px; width: 100%;">
-            <!-- 美化後頂部狀態列：自訂向量 SVG 圖示 + 手機防擠壓卡片排版 -->
+            <!-- 頂部狀態列 -->
             <div id="topStatusBar" class="status-bar">
                 <div id="statusPhaseItem" class="status-item">
                     <div class="status-header">
@@ -697,7 +839,7 @@
                         <span class="status-label">日均工時 (<span id="hoursLabel">8.0h</span>)</span>
                     </div>
                     <div class="status-body">
-                        <div id="pieChart" class="pie-chart-box"></div>
+                        <div id="pieChart" class="pie-chart-box" title="以全日 24 小時比例呈現"></div>
                     </div>
                 </div>
 
@@ -1190,7 +1332,7 @@
 
                 const opt1 = document.createElement('button');
                 opt1.className = 'option-btn';
-                opt1.innerText = "🧭 精簡流程並盤點負荷（工作日均工時 -0.4h / 健康度 -2%）";
+                opt1.innerText = "🧭 精簡紀錄流程與盤點派案負荷（工作日均工時 -0.4h / 健康度 -2%）";
                 opt1.onclick = (e) => {
                     e.stopPropagation();
                     if (isTyping) return;
@@ -1233,7 +1375,7 @@
             });
         }
 
-        /* ─── 6. 連續日曆翻頁過場引擎（合併連續非互動日，單一持續遮罩不閃爍） ─── */
+        /* ─── 6. 手繪風格連續日曆翻頁過場引擎（不翻週一；週末後單獨放大「又要週一了」） ─── */
         const weekdayNotesByDay = {
             4: "依序完成個案訪視紀錄與跨單位聯繫，穩步推進進度。",
             5: "盤點本週服務量能與核銷單據，準備迎接週末。",
@@ -1247,6 +1389,29 @@
             25: "完成本月結案交接清冊與工作量盤點。",
             26: "整理 4 週職場紀錄與個人專業成長筆記。"
         };
+
+        const mondayShockIllustrationSVG = `
+            <svg width="118" height="92" viewBox="0 0 118 92" fill="none" xmlns="${SVG_NS}" aria-hidden="true">
+                <!-- 手繪小鬧鐘 -->
+                <circle cx="59" cy="50" r="28" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.2"/>
+                <path d="M35 28 C29 22, 37 15, 44 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+                <path d="M83 28 C89 22, 81 15, 74 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+                <!-- 哭哭眉眼 -->
+                <path d="M46 42 L53 45" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M72 42 L65 45" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M46 49 Q49.5 46 53 49" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                <path d="M65 49 Q68.5 46 72 49" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                <!-- 瀑布淚水 -->
+                <path d="M47 51 C44 61, 43 72, 46 82" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <path d="M71 51 C74 61, 75 72, 72 82" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="44" cy="84" rx="6" ry="2.5" fill="#bae6fd"/>
+                <ellipse cx="74" cy="84" rx="6" ry="2.5" fill="#bae6fd"/>
+                <!-- 委屈波浪嘴 -->
+                <path d="M52 62 Q55.5 58 59 62 Q62.5 58 66 62" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                <!-- 震動線條 -->
+                <path d="M21 44 L14 41 M21 54 L13 55" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M97 44 L104 41 M97 54 L105 55" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>`;
 
         let flipQueue = [];
         let flipIndex = 0;
@@ -1272,13 +1437,29 @@
                         dayEnd: endDay,
                         weekNum,
                         isWeekend: true,
+                        isMondayShock: false,
                         bigLabel: `DAY ${String(d).padStart(2, '0')}–${String(endDay).padStart(2, '0')}`,
                         tag: "週休二日",
-                        note: "終於休假了！\n......\n又要週一了😭",
+                        note: "終於休假了！好好喘口氣 🌿",
                         deltaText: "身心健康 +5%",
                         healthDelta: 5,
                         logMsg: `第 ${weekNum} 週週末休假（第 ${d}、${endDay} 天），身心健康恢復 +5%。`
                     });
+
+                    // 週六、日之後不翻到週一日期頁，而是往後一個畫面單獨放大呈現「又要週一了😭」
+                    if (endDay < 28) {
+                        steps.push({
+                            dayStart: endDay,
+                            dayEnd: endDay,
+                            weekNum,
+                            isWeekend: false,
+                            isMondayShock: true,
+                            shockTitle: "……又要週一了 😭",
+                            shockSub: `第 ${weekNum + 1} 週工作日即將開始`,
+                            healthDelta: 0,
+                            logMsg: ""
+                        });
+                    }
                     d += 2;
                 } else {
                     const note = weekdayNotesByDay[d] || "處理日常個案紀錄與跨網絡聯繫，維持工作節奏。";
@@ -1287,6 +1468,7 @@
                         dayEnd: d,
                         weekNum,
                         isWeekend: false,
+                        isMondayShock: false,
                         bigLabel: `DAY ${String(d).padStart(2, '0')}`,
                         tag: "平日實務",
                         note,
@@ -1301,24 +1483,48 @@
         }
 
         function fillCalendarPageDOM(prefix, step) {
+            const pageEl = document.getElementById(`${prefix}Page`);
             const header = document.getElementById(`${prefix}Header`);
             const weekEl = document.getElementById(`${prefix}Week`);
             const tagEl = document.getElementById(`${prefix}Tag`);
-            const numEl = document.getElementById(`${prefix}Num`);
-            const noteEl = document.getElementById(`${prefix}Note`);
-            const deltaEl = document.getElementById(`${prefix}Delta`);
+            const bodyEl = document.getElementById(`${prefix}Body`);
 
-            header.classList.toggle('weekend-header', step.isWeekend);
+            if (step.isMondayShock) {
+                pageEl.classList.add('monday-shock-card');
+                bodyEl.innerHTML = `
+                    <div class="monday-doodle-box">${mondayShockIllustrationSVG}</div>
+                    <div class="monday-shock-title">${step.shockTitle}</div>
+                    <div class="monday-shock-sub">${step.shockSub}</div>
+                `;
+                return;
+            }
+
+            pageEl.classList.remove('monday-shock-card');
+            header.classList.toggle('weekend-header', Boolean(step.isWeekend));
             weekEl.innerText = `第 ${step.weekNum} 週`;
             tagEl.innerText = step.tag;
-            numEl.innerText = step.bigLabel;
-            numEl.classList.toggle('weekend-num', step.isWeekend);
-            noteEl.innerText = step.note;
-            deltaEl.innerText = step.deltaText;
-            deltaEl.classList.toggle('heal', step.isWeekend);
+
+            bodyEl.innerHTML = `
+                <div id="${prefix}Num" class="cal-big-num${step.isWeekend ? ' weekend-num' : ''}">${step.bigLabel}</div>
+                <div id="${prefix}Note" class="cal-note-text">${step.note}</div>
+                <div id="${prefix}Delta" class="cal-delta-pill${step.isWeekend ? ' heal' : ''}">${step.deltaText}</div>
+            `;
         }
 
         function applyCalendarStepEffect(step) {
+            const stage = document.getElementById('deskCalendarStage');
+            const hint = document.getElementById('calSkipHint');
+            if (stage) {
+                stage.classList.toggle('monday-shock-mode', Boolean(step.isMondayShock));
+            }
+            if (hint) {
+                hint.innerText = step.isMondayShock
+                    ? "點擊畫面繼續迎接新的一週 💼"
+                    : "手繪日曆翻閱中 · 點擊畫面可快速翻下一頁 ⏩";
+            }
+
+            if (step.isMondayShock) return;
+
             state.currentDay = step.dayStart;
             state.health = Math.max(0, Math.min(100, state.health + step.healthDelta));
             updateStatus();
@@ -1326,7 +1532,9 @@
             if (calEl) {
                 document.getElementById('calendarDayLabel').innerText = String(step.dayEnd).padStart(2, '0');
             }
-            pushLog(step.logMsg, true);
+            if (step.logMsg) {
+                pushLog(step.logMsg, true);
+            }
         }
 
         function startCalendarFlipSequence(startDay) {
@@ -1350,12 +1558,13 @@
                 fillCalendarPageDOM('calUnder', flipQueue[1]);
             } else {
                 fillCalendarPageDOM('calUnder', {
-                    weekNum: Math.min(4, Math.ceil((flipQueue[0].dayEnd + 1) / 7)),
+                    weekNum: flipQueue[0].weekNum,
                     isWeekend: false,
-                    bigLabel: flipQueue[0].dayEnd >= 28 ? "DAY 28 · 結算" : `DAY ${String(flipQueue[0].dayEnd + 1).padStart(2, '0')}`,
-                    tag: flipQueue[0].dayEnd >= 28 ? "4 週完成" : "新的一週",
+                    isMondayShock: false,
+                    bigLabel: flipQueue[0].dayEnd >= 28 ? "DAY 28 · 結算" : "準備就緒",
+                    tag: flipQueue[0].dayEnd >= 28 ? "4 週完成" : "實務現場",
                     note: flipQueue[0].dayEnd >= 28 ? "28 天社工勞權模擬完成，準備檢視結算成果！" : "進入下一個關鍵工作日。",
-                    deltaText: "準備就緒"
+                    deltaText: "即將展開"
                 });
             }
 
@@ -1375,9 +1584,17 @@
         function scheduleNextCalendarFlip() {
             clearTimeout(flipTimer);
             const curr = flipQueue[flipIndex];
-            const delay = curr && curr.isWeekend ? 1350 : 1050;
+            let delay = 1050;
+            if (curr && curr.isWeekend) delay = 1250;
+            if (curr && curr.isMondayShock) delay = 1350;
+
             flipTimer = setTimeout(() => {
-                performSingleCalendarTear();
+                if (curr && curr.isMondayShock) {
+                    const lastDay = curr.dayEnd;
+                    closeCalendarFlipSequence(null, lastDay + 1);
+                } else {
+                    performSingleCalendarTear();
+                }
             }, delay);
         }
 
@@ -1386,6 +1603,11 @@
             clearTimeout(flipTimer);
             if (isPendingBurnoutClose) {
                 closeCalendarFlipSequence("burnout");
+                return;
+            }
+            const curr = flipQueue[flipIndex];
+            if (curr && curr.isMondayShock) {
+                closeCalendarFlipSequence(null, curr.dayEnd + 1);
                 return;
             }
             performSingleCalendarTear();
@@ -1415,14 +1637,15 @@
                 if (nextStepObj) {
                     fillCalendarPageDOM('calUnder', nextStepObj);
                 } else {
-                    const afterDay = flipQueue[flipIndex].dayEnd + 1;
+                    const currStep = flipQueue[flipIndex];
                     fillCalendarPageDOM('calUnder', {
-                        weekNum: Math.min(4, Math.ceil(afterDay / 7)),
+                        weekNum: currStep.weekNum,
                         isWeekend: false,
-                        bigLabel: afterDay > 28 ? "DAY 28 · 結算" : `DAY ${String(afterDay).padStart(2, '0')}`,
-                        tag: afterDay > 28 ? "4 週完成" : "新的一週",
-                        note: afterDay > 28 ? "28 天社工勞權模擬完成，準備檢視結算成果！" : "進入下一個關鍵工作日。",
-                        deltaText: "準備就緒"
+                        isMondayShock: false,
+                        bigLabel: currStep.dayEnd >= 28 ? "DAY 28 · 結算" : "準備就緒",
+                        tag: currStep.dayEnd >= 28 ? "4 週完成" : "實務現場",
+                        note: currStep.dayEnd >= 28 ? "28 天社工勞權模擬完成，準備檢視結算成果！" : "進入下一個關鍵工作日。",
+                        deltaText: "即將展開"
                     });
                 }
 
@@ -1448,8 +1671,10 @@
 
             const overlay = document.getElementById('calendarFlipOverlay');
             const activePage = document.getElementById('calActivePage');
+            const stage = document.getElementById('deskCalendarStage');
             overlay.classList.remove('active');
-            activePage.classList.remove('tearing-away');
+            activePage.classList.remove('tearing-away', 'monday-shock-card');
+            if (stage) stage.classList.remove('monday-shock-mode');
 
             const logCard = document.getElementById('logSideCard');
             if (logCard) {
@@ -1666,11 +1891,12 @@
                 fill.style.backgroundColor = state.health < 35 ? '#ef4444' : (state.health < 65 ? '#f59e0b' : '#10b981');
             }
 
-            const pct = Math.min(100, (state.avgHours / 16) * 100);
+            /* 依照全日 24 小時比例計算圓餅圖角度（8h = 33.33% = 1/3 圓） */
+            const pct = Math.min(100, Math.max(0, (state.avgHours / 24) * 100));
             const pie = document.getElementById('pieChart');
             if (pie) {
                 const col = state.avgHours > 10 ? '#ef4444' : (state.avgHours > 8.5 ? '#f59e0b' : '#10b981');
-                pie.style.background = `conic-gradient(${col} 0% ${pct}%, rgba(0, 0, 0, 0.08) ${pct}% 100%)`;
+                pie.style.background = `conic-gradient(${col} 0% ${pct.toFixed(2)}%, rgba(0, 0, 0, 0.08) ${pct.toFixed(2)}% 100%)`;
             }
 
             const bag = document.getElementById('bagContent');
