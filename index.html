@@ -64,7 +64,7 @@
         }
         .hidden { display: none !important; }
 
-        /* ─── 1. 手繪手帳風頂部狀態列（不規則墨線外框 + 紙張紋理 + 手繪 SVG 圖示） ─── */
+        /* ─── 手繪手帳風頂部狀態列（不規則墨線外框 + 紙張紋理 + 手繪 SVG 圖示） ─── */
         .status-bar {
             display: grid;
             grid-template-columns: 1.38fr 0.88fr 1.06fr 1.06fr 0.94fr;
@@ -332,7 +332,7 @@
             100% { transform: translate(-50%, 28px) scale(0.95); opacity: 0; }
         }
 
-        /* ─── 2. 每週合併非重要日期黑畫面＋手繪日曆＋下方直接附加選項 ─── */
+        /* ─── 每週合併非重要日期黑畫面＋手繪日曆＋下方直接附加選項 ─── */
         .weekly-merge-overlay {
             position: fixed; inset: 0; z-index: 9500;
             background: rgba(15, 11, 10, 0.91);
@@ -457,25 +457,6 @@
             line-height: 1.55;
         }
 
-        /* 週末後「又要週一了😭」手繪提醒橫幅 */
-        .monday-cry-strip {
-            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-            border: 2.5px solid #1e1b4b;
-            border-radius: 18px 9px 18px 10px;
-            box-shadow: 3px 3px 0px #1e1b4b;
-            padding: 8px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-        .monday-cry-text {
-            font-size: 1.05rem;
-            font-weight: 900;
-            color: #1e3a8a;
-            letter-spacing: 0.5px;
-        }
-
         /* 黑畫面下方直接附加的本週選項區 */
         .merge-options-panel {
             width: 100%;
@@ -518,6 +499,75 @@
             box-shadow: 6px 6px 0px #f59e0b;
         }
 
+        /* ─── 非重要事件選擇後的獨立「又要週一了😭」放大畫面 ─── */
+        .monday-shock-stage {
+            width: 100%;
+            max-width: 430px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+        }
+        .monday-shock-card {
+            width: 100%;
+            background: linear-gradient(165deg, #eff6ff 0%, #dbeafe 55%, #e0e7ff 100%);
+            border: 4px solid #1e1b4b;
+            border-radius: 32px 16px 34px 18px / 18px 32px 16px 30px;
+            box-shadow: 10px 11px 0px #090706, 0 28px 60px rgba(0, 0, 0, 0.65);
+            padding: 34px 24px 30px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 14px;
+            animation: mondayShockPop 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+        }
+        @keyframes mondayShockPop {
+            0% { transform: scale(0.84) rotate(2.5deg); opacity: 0; }
+            65% { transform: scale(1.04) rotate(-1.6deg); opacity: 1; }
+            100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+        }
+        .monday-doodle-box {
+            width: 126px;
+            height: 98px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: sobTremble 0.85s ease-in-out infinite;
+        }
+        @keyframes sobTremble {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(2px) rotate(-1.8deg); }
+            75% { transform: translateY(2px) rotate(1.8deg); }
+        }
+        .monday-shock-title {
+            font-size: 2.05rem;
+            font-weight: 900;
+            color: #1e3a8a;
+            letter-spacing: 1px;
+            line-height: 1.3;
+            text-shadow: 2px 2px 0px #ffffff;
+        }
+        .monday-shock-sub {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #1e293b;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2.5px solid #1e1b4b;
+            border-radius: 999px;
+            padding: 6px 18px;
+            box-shadow: 3px 3px 0px #1e1b4b;
+        }
+        .monday-shock-hint {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            letter-spacing: 0.8px;
+        }
+
         .log-entry-new { animation: logHighlight 1.6s ease; border-left: 3px solid #f59e0b; padding-left: 6px; margin-bottom: 4px; }
         @keyframes logHighlight { 0% { background-color: rgba(245, 158, 11, 0.32); } 100% { background-color: transparent; } }
 
@@ -539,7 +589,7 @@
         }
         .btn-secondary:hover { background: #fff; color: var(--color-text); transform: translate(-1px, -1px); }
 
-        /* ─── 3. 社群分享級手繪 Zine 海報風結算成就卡（非呆版方框） ─── */
+        /* ─── 社群分享級手繪 Zine 海報風結算成就卡 ─── */
         .ending-poster-card {
             position: relative;
             width: 100%;
@@ -621,7 +671,7 @@
             transform: rotate(8deg);
         }
 
-        /* 全幅主題插畫（帶手繪拍立得/畫框質感） */
+        /* 全幅主題插畫 */
         .ending-visual-banner {
             width: 100%;
             height: 168px;
@@ -634,7 +684,7 @@
         }
         .ending-visual-banner svg { width: 100%; height: 100%; display: block; }
 
-        /* 不規則手繪貼紙風個人戰績區（非呆版對稱方格） */
+        /* 不規則手繪貼紙風個人戰績區 */
         .poster-stickers-grid {
             display: grid;
             grid-template-columns: 1.05fr 0.95fr;
@@ -833,6 +883,7 @@
             .merge-calendar-sheet { padding: 14px 14px 16px 14px; }
             .merge-options-panel { padding: 12px; }
             .merge-option-btn { font-size: 0.86rem; padding: 10px 12px; }
+            .monday-shock-title { font-size: 1.7rem; }
 
             .ending-poster-card { padding: 32px 18px 22px 18px; }
             .poster-stickers-grid { grid-template-columns: 1fr; }
@@ -853,9 +904,10 @@
 <body id="gameBody">
     <div id="gameBgLayer" class="game-full-bg"></div>
 
-    <!-- 每週非重要事件日期合併黑畫面＋手繪日曆＋下方直接附加選項 -->
-    <div id="weeklyMergeOverlay" class="weekly-merge-overlay">
-        <div class="weekly-merge-container">
+    <!-- 每週非重要事件日期合併黑畫面＋手繪日曆＋下方直接附加選項；選擇後獨立呈現週一哭哭訊息 -->
+    <div id="weeklyMergeOverlay" class="weekly-merge-overlay" onclick="handleOverlayBackgroundClick()">
+        <!-- 第一階段：合併日程與日常選項 -->
+        <div id="weeklyMergeContainer" class="weekly-merge-container" onclick="event.stopPropagation()">
             <!-- 手繪雙線圈裝訂環 -->
             <svg class="merge-wire-svg" width="280" height="30" viewBox="0 0 280 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M36 26 C33 9, 48 5, 47 26" stroke="#f8fafc" stroke-width="5" stroke-linecap="round"/>
@@ -897,28 +949,45 @@
                         <div class="merge-chip-desc">終於休假了！暫時離開訊息轟炸，好好喘口氣。</div>
                     </div>
                 </div>
-
-                <!-- 週末後「又要週一了😭」手繪提醒 -->
-                <div id="mondayCryStrip" class="monday-cry-strip">
-                    <svg width="46" height="38" viewBox="0 0 118 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <circle cx="59" cy="50" r="28" fill="#ffffff" stroke="#1e1b4b" stroke-width="4"/>
-                        <path d="M35 28 C29 22, 37 15, 44 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M83 28 C89 22, 81 15, 74 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M46 49 Q49.5 46 53 49" stroke="#1e1b4b" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                        <path d="M65 49 Q68.5 46 72 49" stroke="#1e1b4b" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                        <path d="M47 51 C44 61, 43 72, 46 82" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-                        <path d="M71 51 C74 61, 75 72, 72 82" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-                        <path d="M52 62 Q55.5 58 59 62 Q62.5 58 66 62" stroke="#1e1b4b" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-                    </svg>
-                    <span id="mondayCryText" class="monday-cry-text">……又要週一了 😭 準備迎接第 2 週！</span>
-                </div>
             </div>
 
-            <!-- 選項直接附加在下方，減少遊戲複雜度 -->
+            <!-- 選項直接附加在下方 -->
             <div class="merge-options-panel">
                 <div id="mergeOptionsPrompt" class="merge-options-prompt">✨ 這段日常空檔，你想優先配置哪一項重心？</div>
                 <div id="mergeOptionsContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
             </div>
+        </div>
+
+        <!-- 第二階段：非重要事件選擇後，獨立呈現的「又要週一了😭」放大畫面 -->
+        <div id="mondayShockContainer" class="monday-shock-stage hidden" onclick="event.stopPropagation(); finishMondayShock();">
+            <div class="monday-shock-card">
+                <div class="monday-doodle-box">
+                    <svg width="126" height="98" viewBox="0 0 118 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- 手繪小鬧鐘 -->
+                        <circle cx="59" cy="50" r="28" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.2"/>
+                        <path d="M35 28 C29 22, 37 15, 44 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M83 28 C89 22, 81 15, 74 22" fill="#f59e0b" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+                        <!-- 哭哭眉眼 -->
+                        <path d="M46 42 L53 45" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M72 42 L65 45" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M46 49 Q49.5 46 53 49" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                        <path d="M65 49 Q68.5 46 72 49" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                        <!-- 瀑布淚水 -->
+                        <path d="M47 51 C44 61, 43 72, 46 82" stroke="#38bdf8" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M71 51 C74 61, 75 72, 72 82" stroke="#38bdf8" stroke-width="4.2" stroke-linecap="round"/>
+                        <ellipse cx="44" cy="84" rx="6" ry="2.5" fill="#bae6fd"/>
+                        <ellipse cx="74" cy="84" rx="6" ry="2.5" fill="#bae6fd"/>
+                        <!-- 委屈波浪嘴 -->
+                        <path d="M52 62 Q55.5 58 59 62 Q62.5 58 66 62" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                        <!-- 震動線條 -->
+                        <path d="M21 44 L14 41 M21 54 L13 55" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M97 44 L104 41 M97 54 L105 55" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div id="mondayShockTitle" class="monday-shock-title">……又要週一了 😭</div>
+                <div id="mondayShockSub" class="monday-shock-sub">第 2 週工作日即將開始</div>
+            </div>
+            <div id="mondayShockHint" class="monday-shock-hint">點擊畫面繼續迎接新的一週 💼</div>
         </div>
     </div>
 
@@ -1141,18 +1210,15 @@
                     </div>
 
                     <div class="tw-reality-cards">
-                        <!-- 1. 慢性過勞圖示（燃燒耗盡的蠟燭與過熱電池） -->
+                        <!-- 1. 慢性過勞圖示 -->
                         <div class="reality-card">
                             <div class="reality-illus">
                                 <svg width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <!-- 過熱煙霧螺旋 -->
                                     <path d="M16 10 C13 7, 19 5, 16 2" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
                                     <path d="M38 11 C35 8, 41 6, 38 3" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
-                                    <!-- 手繪低電量過熱電池 -->
                                     <rect x="11" y="14" width="30" height="24" rx="5" fill="#fee2e2" stroke="#2c221e" stroke-width="2.4"/>
                                     <rect x="41" y="21" width="4" height="10" rx="1.5" fill="#2c221e"/>
                                     <rect x="15" y="18" width="7" height="16" rx="2" fill="#dc2626"/>
-                                    <!-- 閃電警示 -->
                                     <path d="M30 16 L25 26 H30 L27 36 L35 24 H30 L30 16 Z" fill="#f59e0b" stroke="#2c221e" stroke-width="1.4" stroke-linejoin="round"/>
                                 </svg>
                             </div>
@@ -1162,15 +1228,12 @@
                             </div>
                         </div>
 
-                        <!-- 2. 替代創傷圖示（承受風雨與淚滴波紋的受傷心靈） -->
+                        <!-- 2. 替代創傷圖示 -->
                         <div class="reality-card">
                             <div class="reality-illus">
                                 <svg width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <!-- 烏雲與淚雨 -->
                                     <path d="M16 14 C13 14, 11 12, 12 9.5 C13 7, 16 6.5, 18 8 C20 5.5, 25 5.5, 27 8.5 C29.5 8, 32 10, 31 12.5 C30.5 14, 29 14, 27 14 Z" fill="#94a3b8" stroke="#2c221e" stroke-width="2"/>
-                                    <!-- 承接創傷的心與OK繃 -->
                                     <path d="M27 41 C27 41 14 33 14 24.5 C14 20.5 17 18 20.5 18 C23 18 25.2 19.3 27 21.5 C28.8 19.3 31 18 33.5 18 C37 18 40 20.5 40 24.5 C40 33 27 41 27 41 Z" fill="#fda4af" stroke="#2c221e" stroke-width="2.3" stroke-linejoin="round"/>
-                                    <!-- 裂痕與修補繃帶 -->
                                     <path d="M26 22 L24 27 L28 30 L26 35" stroke="#881337" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                                     <rect x="29" y="23" width="11" height="5" rx="2" transform="rotate(-25 29 23)" fill="#fef3c7" stroke="#2c221e" stroke-width="1.6"/>
                                 </svg>
@@ -1181,15 +1244,13 @@
                             </div>
                         </div>
 
-                        <!-- 3. 2026 基準薪資參考圖示（薪資單與成堆案卷） -->
+                        <!-- 3. 2026 基準薪資參考圖示 -->
                         <div class="reality-card">
                             <div class="reality-illus">
                                 <svg width="54" height="46" viewBox="0 0 54 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                    <!-- 成堆案卷 -->
                                     <rect x="8" y="28" width="22" height="6" rx="2" fill="#fde68a" stroke="#2c221e" stroke-width="2"/>
                                     <rect x="10" y="22" width="20" height="6" rx="2" fill="#fed7aa" stroke="#2c221e" stroke-width="2"/>
                                     <rect x="9" y="16" width="21" height="6" rx="2" fill="#fecaca" stroke="#2c221e" stroke-width="2"/>
-                                    <!-- 薪資幣徽章 -->
                                     <circle cx="37" cy="24" r="11" fill="#a7f3d0" stroke="#2c221e" stroke-width="2.3"/>
                                     <text x="37" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="#065f46">$</text>
                                 </svg>
@@ -1584,7 +1645,7 @@
             }
         };
 
-        /* ─── 5. 每週非重要事件日期合併呈現（黑畫面＋手繪日曆＋下方直接附加選項） ─── */
+        /* ─── 5. 每週非重要事件日期合併呈現（選擇後獨立呈現週一哭哭訊息） ─── */
         const weeklyMergedSchedules = {
             3: {
                 weekNum: 1,
@@ -1594,8 +1655,7 @@
                 weekendRange: "DAY 06–07",
                 weekdaySummary: "依序完成個案訪視紀錄、服務量能盤點與核銷單據整理。",
                 prompt: "第 1 週日常空檔，你想優先強化哪一塊管理重心？",
-                showMondayCry: true,
-                nextWeekText: "……又要週一了 😭 準備迎接第 2 週！"
+                showMondayCry: true
             },
             9: {
                 weekNum: 2,
@@ -1605,8 +1665,7 @@
                 weekendRange: "DAY 13–14",
                 weekdaySummary: "完成夜間危機追蹤照會、個案研討會與方案評鑑資料彙整。",
                 prompt: "方案評鑑與家訪同時逼近，第 2 週你想把重心放在哪裡？",
-                showMondayCry: true,
-                nextWeekText: "……又要週一了 😭 準備迎接第 3 週！"
+                showMondayCry: true
             },
             16: {
                 weekNum: 3,
@@ -1616,8 +1675,7 @@
                 weekendRange: "DAY 20–21",
                 weekdaySummary: "彙整歷次依法通報時間軸、出席內部案情檢討並與夥伴互相支持。",
                 prompt: "面對高壓工作與行政期待，第 3 週你希望優先......？",
-                showMondayCry: true,
-                nextWeekText: "……又要週一了 😭 準備迎接第 4 週！"
+                showMondayCry: true
             },
             23: {
                 weekNum: 4,
@@ -1627,10 +1685,13 @@
                 weekendRange: "DAY 27–28",
                 weekdaySummary: "追蹤勞資調解會議紀錄、完成本月結案交接清冊與職場紀錄盤點。",
                 prompt: "第 4 週收尾階段，你打算如何配置最後的能量與時間？",
-                showMondayCry: false,
-                nextWeekText: ""
+                showMondayCry: false
             }
         };
+
+        let mondayShockTimer = null;
+        let isMondayShockActive = false;
+        let pendingNextDayAfterShock = null;
 
         function openWeeklyMergedOverlay(startDay) {
             const block = weeklyMergedSchedules[startDay];
@@ -1639,8 +1700,18 @@
                 return;
             }
 
+            clearTimeout(mondayShockTimer);
+            isMondayShockActive = false;
+            pendingNextDayAfterShock = null;
+
             state.weeklyChoiceCount++;
             const overlay = document.getElementById('weeklyMergeOverlay');
+            const mergeContainer = document.getElementById('weeklyMergeContainer');
+            const shockContainer = document.getElementById('mondayShockContainer');
+
+            mergeContainer.classList.remove('hidden');
+            shockContainer.classList.add('hidden');
+
             const dStartStr = String(block.dayStart).padStart(2, '0');
             const dEndStr = String(block.dayEnd).padStart(2, '0');
 
@@ -1648,15 +1719,6 @@
             document.getElementById('mergeWeekdayLabel').innerText = `📅 ${block.weekdayRange} · 平日實務`;
             document.getElementById('mergeWeekdayDesc').innerText = block.weekdaySummary;
             document.getElementById('mergeWeekendLabel').innerText = `🌿 ${block.weekendRange} · 週休二日`;
-
-            const mondayStrip = document.getElementById('mondayCryStrip');
-            if (block.showMondayCry) {
-                mondayStrip.classList.remove('hidden');
-                document.getElementById('mondayCryText').innerText = block.nextWeekText;
-            } else {
-                mondayStrip.classList.add('hidden');
-            }
-
             document.getElementById('mergeOptionsPrompt').innerText = `✨ ${block.prompt}（${state.weeklyChoiceCount}/4）`;
 
             const container = document.getElementById('mergeOptionsContainer');
@@ -1707,8 +1769,6 @@
                         document.getElementById('calendarDayLabel').innerText = String(block.dayEnd).padStart(2, '0');
                     }
 
-                    overlay.classList.remove('active');
-
                     const logCard = document.getElementById('logSideCard');
                     if (logCard) {
                         logCard.classList.add('log-flash');
@@ -1716,21 +1776,68 @@
                     }
 
                     if (state.health <= 0) {
+                        overlay.classList.remove('active');
                         endGame("burnout");
                         return;
                     }
 
-                    state.currentDay = block.dayEnd + 1;
-                    if (state.currentDay > 28) {
-                        endGame(state.pendingEnding || "reform");
+                    if (block.showMondayCry) {
+                        /* 非重要事件選擇後，獨立呈現「又要週一了😭」放大畫面 */
+                        mergeContainer.classList.add('hidden');
+                        const nextWeek = block.weekNum + 1;
+                        document.getElementById('mondayShockTitle').innerText = "……又要週一了 😭";
+                        document.getElementById('mondayShockSub').innerText = `第 ${nextWeek} 週工作日即將開始`;
+                        document.getElementById('mondayShockHint').innerText = `點擊畫面立即迎接第 ${nextWeek} 週 💼`;
+                        shockContainer.classList.remove('hidden');
+
+                        isMondayShockActive = true;
+                        pendingNextDayAfterShock = block.dayEnd + 1;
+                        clearTimeout(mondayShockTimer);
+                        mondayShockTimer = setTimeout(() => {
+                            finishMondayShock();
+                        }, 1850);
                     } else {
-                        triggerEvent(state.currentDay);
+                        overlay.classList.remove('active');
+                        state.currentDay = block.dayEnd + 1;
+                        if (state.currentDay > 28) {
+                            endGame(state.pendingEnding || "reform");
+                        } else {
+                            triggerEvent(state.currentDay);
+                        }
                     }
                 };
                 container.appendChild(btn);
             });
 
             overlay.classList.add('active');
+        }
+
+        function handleOverlayBackgroundClick() {
+            if (isMondayShockActive) {
+                finishMondayShock();
+            }
+        }
+
+        function finishMondayShock() {
+            if (!isMondayShockActive) return;
+            clearTimeout(mondayShockTimer);
+            isMondayShockActive = false;
+
+            const overlay = document.getElementById('weeklyMergeOverlay');
+            const shockContainer = document.getElementById('mondayShockContainer');
+            overlay.classList.remove('active');
+            shockContainer.classList.add('hidden');
+
+            const nextDay = pendingNextDayAfterShock;
+            pendingNextDayAfterShock = null;
+            if (nextDay) {
+                state.currentDay = nextDay;
+                if (state.currentDay > 28) {
+                    endGame(state.pendingEnding || "reform");
+                } else {
+                    triggerEvent(state.currentDay);
+                }
+            }
         }
 
         /* ─── 6. 流程控制與畫面更新 ─── */
@@ -1990,13 +2097,11 @@
                 return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
                     <rect width="720" height="200" fill="#d1fae5"/>
                     <circle cx="600" cy="44" r="78" fill="#fef08a" fill-opacity="0.75"/>
-                    <!-- 手繪平衡天平與嫩芽 -->
                     <line x1="175" y1="42" x2="175" y2="152" stroke="#2c221e" stroke-width="4.5" stroke-linecap="round"/>
                     <line x1="125" y1="152" x2="225" y2="152" stroke="#2c221e" stroke-width="4.5" stroke-linecap="round"/>
                     <line x1="100" y1="68" x2="250" y2="68" stroke="#047857" stroke-width="4.5" stroke-linecap="round"/>
                     <path d="M84 104 L116 104 L100 68 Z" fill="#a7f3d0" stroke="#2c221e" stroke-width="2.5"/>
                     <path d="M234 104 L266 104 L250 68 Z" fill="#fde68a" stroke="#2c221e" stroke-width="2.5"/>
-                    <!-- 嫩芽 -->
                     <path d="M175 42 C175 24, 198 18, 206 32 C194 38, 182 38, 175 42 Z" fill="#10b981" stroke="#2c221e" stroke-width="2.2"/>
                     <rect x="310" y="36" width="356" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
                     <text x="488" y="84" text-anchor="middle" font-size="24" font-weight="900" fill="#047857">SYSTEM ADVOCACY · 制度倡議</text>
@@ -2006,7 +2111,6 @@
             if (type === "good") {
                 return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
                     <rect width="720" height="200" fill="#e0f2fe"/>
-                    <!-- 手繪盾牌與紀錄卷宗 -->
                     <path d="M170 30 L236 54 V104 C236 142 170 170 170 170 C170 170 104 142 104 104 V54 L170 30 Z" fill="#38bdf8" stroke="#2c221e" stroke-width="3.5" stroke-linejoin="round"/>
                     <path d="M144 98 L163 117 L200 78" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
                     <rect x="305" y="36" width="360" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
@@ -2017,7 +2121,6 @@
             if (type === "compromise") {
                 return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
                     <rect width="720" height="200" fill="#fef3c7"/>
-                    <!-- 手繪指南針與道路 -->
                     <circle cx="170" cy="100" r="62" fill="#ffffff" stroke="#2c221e" stroke-width="3.5"/>
                     <polygon points="198,72 182,112 142,128 158,88" fill="#f59e0b" stroke="#2c221e" stroke-width="2.5"/>
                     <circle cx="170" cy="100" r="7" fill="#2c221e"/>
@@ -2026,10 +2129,8 @@
                     <text x="483" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">盤點自身承受度，為下一段職涯保留能量</text>
                 </svg>`;
             }
-            /* burnout 過勞結局：強化手繪過勞與警訊張力 */
             return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
                 <rect width="720" height="200" fill="#fee2e2"/>
-                <!-- 裂開的過熱愛心與閃電 -->
                 <path d="M170 166 C170 166 86 114 86 64 C86 38 106 22 130 22 C146 22 160 30 170 42 C180 30 194 22 210 22 C234 22 254 38 254 64 C254 114 170 166 170 166 Z" fill="#ef4444" stroke="#2c221e" stroke-width="3.5" stroke-linejoin="round"/>
                 <path d="M170 44 L154 84 L182 102 L162 152" stroke="#fef08a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
                 <rect x="300" y="36" width="366" height="128" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3.2"/>
@@ -2049,7 +2150,6 @@
             document.getElementById('endHealth').innerText = `${Math.max(0, state.health)}%`;
             document.getElementById('endCompTime').innerText = `${state.compHours} 小時`;
 
-            /* 結算卡也同步顯示 24 小時比例圓餅圖 */
             const pct = Math.min(100, Math.max(0, (state.avgHours / 24) * 100));
             const endPie = document.getElementById('endPieMini');
             if (endPie) {
