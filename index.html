@@ -19,9 +19,10 @@
             --color-warning: #d97706;
             --shadow-game: 0 20px 50px rgba(0, 0, 0, 0.28);
             /* ─── 主頁面與辦公室預設背景圖（若你有自己的辦公室背景圖，可把下方 ./bg-office.webp 改成你的圖檔名稱） ─── */
-            --bg-office-image: url('./bg-office.webp'), url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22wallGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e8dcc8%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%23d8c5a8%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23bfa684%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sunBeam%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fffbeb%22%20stop-opacity%3D%220.55%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fef3c7%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22deskGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%239c6b43%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236e4729%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3C%21--%20%E7%89%86%E9%9D%A2%20--%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url%28%23wallGrad%29%22/%3E%0A%20%20%3C%21--%20%E7%89%86%E9%9D%A2%E6%9C%A8%E8%B3%AA%E8%85%B0%E6%9D%BF%20--%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22540%22%20width%3D%221600%22%20height%3D%22360%22%20fill%3D%22%23b89872%22/%3E%0A%20%20%3Cline%20x1%3D%220%22%20y1%3D%22540%22%20x2%3D%221600%22%20y2%3D%22540%22%20stroke%3D%22%236e5338%22%20stroke-width%3D%225%22/%3E%0A%20%20%3C%21--%20%E5%B7%A6%E5%81%B4%E5%A4%A7%E7%AA%97%E6%88%B6%E8%88%87%E7%99%BE%E8%91%89%E7%AA%97%20--%3E%0A%20%20%3Crect%20x%3D%22110%22%20y%3D%2295%22%20width%3D%22420%22%20height%3D%22390%22%20rx%3D%228%22%20fill%3D%22%23fef9c3%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%228%22/%3E%0A%20%20%3Crect%20x%3D%22126%22%20y%3D%22111%22%20width%3D%22388%22%20height%3D%22358%22%20fill%3D%22%23bae6fd%22%20fill-opacity%3D%220.45%22/%3E%0A%20%20%3C%21--%20%E7%AA%97%E5%A4%96%E9%81%A0%E6%99%AF%E7%B6%A0%E6%A8%B9%20--%3E%0A%20%20%3Ccircle%20cx%3D%22220%22%20cy%3D%22390%22%20r%3D%2285%22%20fill%3D%22%2386efac%22%20fill-opacity%3D%220.65%22/%3E%0A%20%20%3Ccircle%20cx%3D%22340%22%20cy%3D%22410%22%20r%3D%2295%22%20fill%3D%22%234ade80%22%20fill-opacity%3D%220.55%22/%3E%0A%20%20%3Ccircle%20cx%3D%22445%22%20cy%3D%22395%22%20r%3D%2275%22%20fill%3D%22%2386efac%22%20fill-opacity%3D%220.65%22/%3E%0A%20%20%3C%21--%20%E7%AA%97%E6%A1%86%E6%A0%BC%E7%B7%9A%20--%3E%0A%20%20%3Cline%20x1%3D%22320%22%20y1%3D%2295%22%20x2%3D%22320%22%20y2%3D%22485%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%227%22/%3E%0A%20%20%3Cline%20x1%3D%22110%22%20y1%3D%22290%22%20x2%3D%22530%22%20y2%3D%22290%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%227%22/%3E%0A%20%20%3C%21--%20%E9%99%BD%E5%85%89%E6%96%9C%E5%B0%84%E5%85%89%E6%9D%9F%20--%3E%0A%20%20%3Cpolygon%20points%3D%22110%2C95%20530%2C95%20960%2C900%20240%2C900%22%20fill%3D%22url%28%23sunBeam%29%22/%3E%0A%20%20%3C%21--%20%E7%89%86%E4%B8%8A%E7%A4%BE%E7%A6%8F%E5%AE%A3%E5%B0%8E%E6%B5%B7%E5%A0%B1%E8%88%87%E5%85%AC%E5%91%8A%E6%AC%84%20--%3E%0A%20%20%3Crect%20x%3D%22610%22%20y%3D%22135%22%20width%3D%22250%22%20height%3D%22190%22%20rx%3D%226%22%20fill%3D%22%23d97706%22%20stroke%3D%22%234a3520%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Crect%20x%3D%22624%22%20y%3D%22149%22%20width%3D%22222%22%20height%3D%22162%22%20fill%3D%22%23fef3c7%22/%3E%0A%20%20%3Crect%20x%3D%22642%22%20y%3D%22168%22%20width%3D%2290%22%20height%3D%2262%22%20rx%3D%224%22%20fill%3D%22%23fca5a5%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%22746%22%20y%3D%22174%22%20width%3D%2284%22%20height%3D%2272%22%20rx%3D%224%22%20fill%3D%22%2393c5fd%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%22652%22%20y%3D%22244%22%20width%3D%22165%22%20height%3D%2250%22%20rx%3D%224%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%2378350f%22%20stroke-width%3D%222%22/%3E%0A%20%20%3C%21--%20%E5%8F%B3%E5%81%B4%E9%AB%98%E5%A4%A7%E6%AA%94%E6%A1%88%E6%9B%B8%E6%AB%83%20--%3E%0A%20%20%3Crect%20x%3D%221080%22%20y%3D%22110%22%20width%3D%22410%22%20height%3D%22610%22%20rx%3D%226%22%20fill%3D%22%237c5638%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%226%22/%3E%0A%20%20%3Crect%20x%3D%221102%22%20y%3D%22132%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22/%3E%0A%20%20%3Crect%20x%3D%221102%22%20y%3D%22280%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22/%3E%0A%20%20%3Crect%20x%3D%221102%22%20y%3D%22428%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22/%3E%0A%20%20%3C%21--%20%E5%80%8B%E6%A1%88%E5%8D%B7%E5%AE%97%E5%A4%BE%20--%3E%0A%20%20%3Crect%20x%3D%221116%22%20y%3D%22152%22%20width%3D%2228%22%20height%3D%22110%22%20rx%3D%223%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221148%22%20y%3D%22158%22%20width%3D%2228%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221180%22%20y%3D%22150%22%20width%3D%2228%22%20height%3D%22112%22%20rx%3D%223%22%20fill%3D%22%232563eb%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221212%22%20y%3D%22162%22%20width%3D%2228%22%20height%3D%22100%22%20rx%3D%223%22%20fill%3D%22%23059669%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221244%22%20y%3D%22154%22%20width%3D%2232%22%20height%3D%22108%22%20rx%3D%223%22%20fill%3D%22%23e2e8f0%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221320%22%20y%3D%22300%22%20width%3D%2230%22%20height%3D%22110%22%20rx%3D%223%22%20fill%3D%22%23d97706%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221354%22%20y%3D%22306%22%20width%3D%2230%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22%237c3aed%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221388%22%20y%3D%22298%22%20width%3D%2234%22%20height%3D%22112%22%20rx%3D%223%22%20fill%3D%22%230284c7%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3C%21--%20%E7%AA%97%E9%82%8A%E5%B0%8F%E7%9B%86%E6%A0%BD%20--%3E%0A%20%20%3Cpolygon%20points%3D%22175%2C660%20235%2C660%20225%2C720%20185%2C720%22%20fill%3D%22%23c2410c%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%224%22/%3E%0A%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%22635%22%20rx%3D%2238%22%20ry%3D%2228%22%20fill%3D%22%2315803d%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cellipse%20cx%3D%22185%22%20cy%3D%22645%22%20rx%3D%2226%22%20ry%3D%2218%22%20fill%3D%22%2322c55e%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cellipse%20cx%3D%22225%22%20cy%3D%22645%22%20rx%3D%2226%22%20ry%3D%2218%22%20fill%3D%22%2316a34a%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22/%3E%0A%20%20%3C%21--%20%E5%89%8D%E6%99%AF%E7%A4%BE%E5%B7%A5%E8%BE%A6%E5%85%AC%E6%A1%8C%20--%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22715%22%20width%3D%221600%22%20height%3D%22185%22%20fill%3D%22url%28%23deskGrad%29%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%226%22/%3E%0A%20%20%3C%21--%20%E6%A1%8C%E4%B8%8A%E7%9A%84%E5%8D%B7%E5%AE%97%E3%80%81%E9%A6%AC%E5%85%8B%E6%9D%AF%E8%88%87%E6%AA%AF%E7%87%88%20--%3E%0A%20%20%3Crect%20x%3D%221220%22%20y%3D%22688%22%20width%3D%22170%22%20height%3D%2226%22%20rx%3D%224%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Crect%20x%3D%221235%22%20y%3D%22666%22%20width%3D%22150%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Crect%20x%3D%22290%22%20y%3D%22662%22%20width%3D%2244%22%20height%3D%2252%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M334%20674%20Q352%20674%20352%20688%20Q352%20702%20334%20702%22%20fill%3D%22none%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22/%3E%0A%3C/svg%3E");
-            --bg-corridor-image: url('./bg-corridor.webp'), url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22wallGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e8dcc8%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%23d8c5a8%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23bfa684%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22sunBeam%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fffbeb%22%20stop-opacity%3D%220.55%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fef3c7%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22deskGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%239c6b43%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236e4729%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3C%21--%20%E7%89%86%E9%9D%A2%20--%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url%28%23wallGrad%29%22/%3E%0A%20%20%3C%21--%20%E7%89%86%E9%9D%A2%E6%9C%A8%E8%B3%AA%E8%85%B0%E6%9D%BF%20--%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22540%22%20width%3D%221600%22%20height%3D%22360%22%20fill%3D%22%23b89872%22/%3E%0A%20%20%3Cline%20x1%3D%220%22%20y1%3D%22540%22%20x2%3D%221600%22%20y2%3D%22540%22%20stroke%3D%22%236e5338%22%20stroke-width%3D%225%22/%3E%0A%20%20%3C%21--%20%E5%B7%A6%E5%81%B4%E5%A4%A7%E7%AA%97%E6%88%B6%E8%88%87%E7%99%BE%E8%91%89%E7%AA%97%20--%3E%0A%20%20%3Crect%20x%3D%22110%22%20y%3D%2295%22%20width%3D%22420%22%20height%3D%22390%22%20rx%3D%228%22%20fill%3D%22%23fef9c3%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%228%22/%3E%0A%20%20%3Crect%20x%3D%22126%22%20y%3D%22111%22%20width%3D%22388%22%20height%3D%22358%22%20fill%3D%22%23bae6fd%22%20fill-opacity%3D%220.45%22/%3E%0A%20%20%3C%21--%20%E7%AA%97%E5%A4%96%E9%81%A0%E6%99%AF%E7%B6%A0%E6%A8%B9%20--%3E%0A%20%20%3Ccircle%20cx%3D%22220%22%20cy%3D%22390%22%20r%3D%2285%22%20fill%3D%22%2386efac%22%20fill-opacity%3D%220.65%22/%3E%0A%20%20%3Ccircle%20cx%3D%22340%22%20cy%3D%22410%22%20r%3D%2295%22%20fill%3D%22%234ade80%22%20fill-opacity%3D%220.55%22/%3E%0A%20%20%3Ccircle%20cx%3D%22445%22%20cy%3D%22395%22%20r%3D%2275%22%20fill%3D%22%2386efac%22%20fill-opacity%3D%220.65%22/%3E%0A%20%20%3C%21--%20%E7%AA%97%E6%A1%86%E6%A0%BC%E7%B7%9A%20--%3E%0A%20%20%3Cline%20x1%3D%22320%22%20y1%3D%2295%22%20x2%3D%22320%22%20y2%3D%22485%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%227%22/%3E%0A%20%20%3Cline%20x1%3D%22110%22%20y1%3D%22290%22%20x2%3D%22530%22%20y2%3D%22290%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%227%22/%3E%0A%20%20%3C%21--%20%E9%99%BD%E5%85%89%E6%96%9C%E5%B0%84%E5%85%89%E6%9D%9F%20--%3E%0A%20%20%3Cpolygon%20points%3D%22110%2C95%20530%2C95%20960%2C900%20240%2C900%22%20fill%3D%22url%28%23sunBeam%29%22/%3E%0A%20%20%3C%21--%20%E7%89%86%E4%B8%8A%E7%A4%BE%E7%A6%8F%E5%AE%A3%E5%B0%8E%E6%B5%B7%E5%A0%B1%E8%88%87%E5%85%AC%E5%91%8A%E6%AC%84%20--%3E%0A%20%20%3Crect%20x%3D%22610%22%20y%3D%22135%22%20width%3D%22250%22%20height%3D%22190%22%20rx%3D%226%22%20fill%3D%22%23d97706%22%20stroke%3D%22%234a3520%22%20stroke-width%3D%225%22/%3E%0A%20%20%3Crect%20x%3D%22624%22%20y%3D%22149%22%20width%3D%22222%22%20height%3D%22162%22%20fill%3D%22%23fef3c7%22/%3E%0A%20%20%3Crect%20x%3D%22642%22%20y%3D%22168%22%20width%3D%2290%22%20height%3D%2262%22%20rx%3D%224%22%20fill%3D%22%23fca5a5%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%22746%22%20y%3D%22174%22%20width%3D%2284%22%20height%3D%2272%22%20rx%3D%224%22%20fill%3D%22%2393c5fd%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%22652%22%20y%3D%22244%22%20width%3D%22165%22%20height%3D%2250%22%20rx%3D%224%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%2378350f%22%20stroke-width%3D%222%22/%3E%0A%20%20%3C%21--%20%E5%8F%B3%E5%81%B4%E9%AB%98%E5%A4%A7%E6%AA%94%E6%A1%88%E6%9B%B8%E6%AB%83%20--%3E%0A%20%20%3Crect%20x%3D%221080%22%20y%3D%22110%22%20width%3D%22410%22%20height%3D%22610%22%20rx%3D%226%22%20fill%3D%22%237c5638%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%226%22/%3E%0A%20%20%3Crect%20x%3D%221102%22%20y%3D%22132%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22/%3E%0A%20%20%3Crect%20x%3D%221102%22%20y%3D%22280%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22/%3E%0A%20%20%3Crect%20x%3D%221102%22%20y%3D%22428%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22/%3E%0A%20%20%3C%21--%20%E5%80%8B%E6%A1%88%E5%8D%B7%E5%AE%97%E5%A4%BE%20--%3E%0A%20%20%3Crect%20x%3D%221116%22%20y%3D%22152%22%20width%3D%2228%22%20height%3D%22110%22%20rx%3D%223%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221148%22%20y%3D%22158%22%20width%3D%2228%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221180%22%20y%3D%22150%22%20width%3D%2228%22%20height%3D%22112%22%20rx%3D%223%22%20fill%3D%22%232563eb%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221212%22%20y%3D%22162%22%20width%3D%2228%22%20height%3D%22100%22%20rx%3D%223%22%20fill%3D%22%23059669%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221244%22%20y%3D%22154%22%20width%3D%2232%22%20height%3D%22108%22%20rx%3D%223%22%20fill%3D%22%23e2e8f0%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221320%22%20y%3D%22300%22%20width%3D%2230%22%20height%3D%22110%22%20rx%3D%223%22%20fill%3D%22%23d97706%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221354%22%20y%3D%22306%22%20width%3D%2230%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22%237c3aed%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%221388%22%20y%3D%22298%22%20width%3D%2234%22%20height%3D%22112%22%20rx%3D%223%22%20fill%3D%22%230284c7%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22/%3E%0A%20%20%3C%21--%20%E7%AA%97%E9%82%8A%E5%B0%8F%E7%9B%86%E6%A0%BD%20--%3E%0A%20%20%3Cpolygon%20points%3D%22175%2C660%20235%2C660%20225%2C720%20185%2C720%22%20fill%3D%22%23c2410c%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%224%22/%3E%0A%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%22635%22%20rx%3D%2238%22%20ry%3D%2228%22%20fill%3D%22%2315803d%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cellipse%20cx%3D%22185%22%20cy%3D%22645%22%20rx%3D%2226%22%20ry%3D%2218%22%20fill%3D%22%2322c55e%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cellipse%20cx%3D%22225%22%20cy%3D%22645%22%20rx%3D%2226%22%20ry%3D%2218%22%20fill%3D%22%2316a34a%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22/%3E%0A%20%20%3C%21--%20%E5%89%8D%E6%99%AF%E7%A4%BE%E5%B7%A5%E8%BE%A6%E5%85%AC%E6%A1%8C%20--%3E%0A%20%20%3Crect%20x%3D%220%22%20y%3D%22715%22%20width%3D%221600%22%20height%3D%22185%22%20fill%3D%22url%28%23deskGrad%29%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%226%22/%3E%0A%20%20%3C%21--%20%E6%A1%8C%E4%B8%8A%E7%9A%84%E5%8D%B7%E5%AE%97%E3%80%81%E9%A6%AC%E5%85%8B%E6%9D%AF%E8%88%87%E6%AA%AF%E7%87%88%20--%3E%0A%20%20%3Crect%20x%3D%221220%22%20y%3D%22688%22%20width%3D%22170%22%20height%3D%2226%22%20rx%3D%224%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Crect%20x%3D%221235%22%20y%3D%22666%22%20width%3D%22150%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Crect%20x%3D%22290%22%20y%3D%22662%22%20width%3D%2244%22%20height%3D%2252%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Cpath%20d%3D%22M334%20674%20Q352%20674%20352%20688%20Q352%20702%20334%20702%22%20fill%3D%22none%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22/%3E%0A%3C/svg%3E");
+            --bg-office-image: url('./bg-office.webp'), url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22wallGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23e8dcc8%22%2F%3E%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%23d8c5a8%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23bfa684%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22sunBeam%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fffbeb%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fef3c7%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22deskGrad%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%239c6b43%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236e4729%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url(%23wallGrad)%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22540%22%20width%3D%221600%22%20height%3D%22360%22%20fill%3D%22%23b89872%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%22540%22%20x2%3D%221600%22%20y2%3D%22540%22%20stroke%3D%22%236e5338%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22110%22%20y%3D%2295%22%20width%3D%22420%22%20height%3D%22390%22%20rx%3D%228%22%20fill%3D%22%23fef9c3%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%228%22%2F%3E%3Crect%20x%3D%22126%22%20y%3D%22111%22%20width%3D%22388%22%20height%3D%22358%22%20fill%3D%22%23bae6fd%22%20fill-opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22390%22%20r%3D%2285%22%20fill%3D%22%2386efac%22%20fill-opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22340%22%20cy%3D%22410%22%20r%3D%2295%22%20fill%3D%22%234ade80%22%20fill-opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22445%22%20cy%3D%22395%22%20r%3D%2275%22%20fill%3D%22%2386efac%22%20fill-opacity%3D%220.65%22%2F%3E%3Cline%20x1%3D%22320%22%20y1%3D%2295%22%20x2%3D%22320%22%20y2%3D%22485%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%227%22%2F%3E%3Cline%20x1%3D%22110%22%20y1%3D%22290%22%20x2%3D%22530%22%20y2%3D%22290%22%20stroke%3D%22%235c432c%22%20stroke-width%3D%227%22%2F%3E%3Cpolygon%20points%3D%22110%2C95%20530%2C95%20960%2C900%20240%2C900%22%20fill%3D%22url(%23sunBeam)%22%2F%3E%3Crect%20x%3D%22610%22%20y%3D%22135%22%20width%3D%22250%22%20height%3D%22190%22%20rx%3D%226%22%20fill%3D%22%23d97706%22%20stroke%3D%22%234a3520%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22624%22%20y%3D%22149%22%20width%3D%22222%22%20height%3D%22162%22%20fill%3D%22%23fef3c7%22%2F%3E%3Crect%20x%3D%22642%22%20y%3D%22168%22%20width%3D%2290%22%20height%3D%2262%22%20rx%3D%224%22%20fill%3D%22%23fca5a5%22%20stroke%3D%22%237f1d1d%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22746%22%20y%3D%22174%22%20width%3D%2284%22%20height%3D%2272%22%20rx%3D%224%22%20fill%3D%22%2393c5fd%22%20stroke%3D%22%231e3a8a%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%22652%22%20y%3D%22244%22%20width%3D%22165%22%20height%3D%2250%22%20rx%3D%224%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%2378350f%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221080%22%20y%3D%22110%22%20width%3D%22410%22%20height%3D%22610%22%20rx%3D%226%22%20fill%3D%22%237c5638%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%221102%22%20y%3D%22132%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22%2F%3E%3Crect%20x%3D%221102%22%20y%3D%22280%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22%2F%3E%3Crect%20x%3D%221102%22%20y%3D%22428%22%20width%3D%22366%22%20height%3D%22130%22%20fill%3D%22%23593c24%22%2F%3E%3Crect%20x%3D%221116%22%20y%3D%22152%22%20width%3D%2228%22%20height%3D%22110%22%20rx%3D%223%22%20fill%3D%22%23dc2626%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221148%22%20y%3D%22158%22%20width%3D%2228%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221180%22%20y%3D%22150%22%20width%3D%2228%22%20height%3D%22112%22%20rx%3D%223%22%20fill%3D%22%232563eb%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221212%22%20y%3D%22162%22%20width%3D%2228%22%20height%3D%22100%22%20rx%3D%223%22%20fill%3D%22%23059669%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221244%22%20y%3D%22154%22%20width%3D%2232%22%20height%3D%22108%22%20rx%3D%223%22%20fill%3D%22%23e2e8f0%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221320%22%20y%3D%22300%22%20width%3D%2230%22%20height%3D%22110%22%20rx%3D%223%22%20fill%3D%22%23d97706%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221354%22%20y%3D%22306%22%20width%3D%2230%22%20height%3D%22104%22%20rx%3D%223%22%20fill%3D%22%237c3aed%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Crect%20x%3D%221388%22%20y%3D%22298%22%20width%3D%2234%22%20height%3D%22112%22%20rx%3D%223%22%20fill%3D%22%230284c7%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%222%22%2F%3E%3Cpolygon%20points%3D%22175%2C660%20235%2C660%20225%2C720%20185%2C720%22%20fill%3D%22%23c2410c%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%224%22%2F%3E%3Cellipse%20cx%3D%22205%22%20cy%3D%22635%22%20rx%3D%2238%22%20ry%3D%2228%22%20fill%3D%22%2315803d%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22%2F%3E%3Cellipse%20cx%3D%22185%22%20cy%3D%22645%22%20rx%3D%2226%22%20ry%3D%2218%22%20fill%3D%22%2322c55e%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22%2F%3E%3Cellipse%20cx%3D%22225%22%20cy%3D%22645%22%20rx%3D%2226%22%20ry%3D%2218%22%20fill%3D%22%2316a34a%22%20stroke%3D%22%2314532d%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22715%22%20width%3D%221600%22%20height%3D%22185%22%20fill%3D%22url(%23deskGrad)%22%20stroke%3D%22%233e2716%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%221220%22%20y%3D%22688%22%20width%3D%22170%22%20height%3D%2226%22%20rx%3D%224%22%20fill%3D%22%23fef3c7%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%221235%22%20y%3D%22666%22%20width%3D%22150%22%20height%3D%2222%22%20rx%3D%224%22%20fill%3D%22%23fde68a%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22290%22%20y%3D%22662%22%20width%3D%2244%22%20height%3D%2252%22%20rx%3D%226%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M334%20674%20Q352%20674%20352%20688%20Q352%20702%20334%20702%22%20fill%3D%22none%22%20stroke%3D%22%232c221e%22%20stroke-width%3D%223%22%2F%3E%3C%2Fsvg%3E");
+            --bg-corridor-image: url('./bg-corridor.webp'), url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201600%20900%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22nightWall%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231e293b%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22lampGlow%22%20x1%3D%220.5%22%20y1%3D%220%22%20x2%3D%220.5%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef08a%22%20stop-opacity%3D%220.42%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fef08a%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url(%23nightWall)%22%2F%3E%3Cpolygon%20points%3D%22320%2C0%201280%2C0%201600%2C900%200%2C900%22%20fill%3D%22%23334155%22%20fill-opacity%3D%220.55%22%2F%3E%3Cpolygon%20points%3D%22660%2C70%20940%2C70%201280%2C900%20320%2C900%22%20fill%3D%22url(%23lampGlow)%22%2F%3E%3Crect%20x%3D%22710%22%20y%3D%2252%22%20width%3D%22180%22%20height%3D%2222%22%20rx%3D%228%22%20fill%3D%22%23fef9c3%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%22180%22%20width%3D%22240%22%20height%3D%22560%22%20rx%3D%228%22%20fill%3D%22%23475569%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%221120%22%20y%3D%22180%22%20width%3D%22240%22%20height%3D%22560%22%20rx%3D%228%22%20fill%3D%22%23475569%22%20stroke%3D%22%230f172a%22%20stroke-width%3D%226%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%22740%22%20width%3D%221600%22%20height%3D%22160%22%20fill%3D%22%231e293b%22%2F%3E%3C%2Fsvg%3E");
         }
+
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
         body {
             font-family: 'Noto Sans TC', sans-serif;
@@ -35,7 +36,7 @@
             overflow-x: hidden;
         }
 
-        /* ─── 全螢幕背景設定（預設為溫暖社工辦公室，而非雜亂走廊圖） ─── */
+        /* ─── 全螢幕背景設定（預設為溫暖社工辦公室） ─── */
         .game-full-bg {
             position: fixed; inset: 0; width: 100vw; height: 100vh;
             z-index: 1; transition: background-image 0.6s ease, filter 0.6s ease;
@@ -47,7 +48,7 @@
             background-position: center, center, center;
             background-repeat: no-repeat;
         }
-        /* 僅在「第 9 天夜間家訪」關卡時切換成雜亂走廊背景圖 */
+        /* 僅在「第 9 天夜間家訪」關卡時切換成夜間走廊背景圖 */
         .game-full-bg.scene-corridor {
             background-image:
                 linear-gradient(135deg, rgba(28, 22, 20, 0.34) 0%, rgba(20, 15, 14, 0.45) 100%),
@@ -65,25 +66,112 @@
         }
         .hidden { display: none !important; }
 
-        /* ─── 頂部狀態列 ─── */
+        /* ─── 美化版頂部狀態列（SVG 圖示 + 響應式防擠壓卡片排版） ─── */
         .status-bar {
-            display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bg-card);
-            border: 3px solid #2c2520; border-radius: 16px; padding: 18px 14px;
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow-game);
-            align-items: center; gap: 8px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.9fr 1.05fr 1.05fr 0.95fr;
+            background: var(--bg-card);
+            border: 3px solid #2c2520;
+            border-radius: 18px;
+            padding: 12px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-game);
+            align-items: stretch;
+            gap: 10px;
         }
-        .status-item { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; }
-        .status-label { font-size: 0.76rem; color: var(--color-muted); font-weight: 700; letter-spacing: 0.6px; }
-        .status-value { font-size: 1.05rem; font-weight: 900; color: #1e293b; }
+        .status-item {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1.5px solid rgba(44, 37, 32, 0.14);
+            border-radius: 12px;
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            min-width: 0;
+        }
+        .status-header {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            max-width: 100%;
+        }
+        .status-svg-icon {
+            display: block;
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .status-label {
+            font-size: 0.76rem;
+            color: var(--color-muted);
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .status-body {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 28px;
+        }
+        .status-value {
+            font-size: 0.98rem;
+            font-weight: 900;
+            color: #1e293b;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.25;
+        }
+        .phase-pill {
+            display: inline-block;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1.5px solid #f59e0b;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
         .pixel-health-bar {
-            width: 106px; height: 14px; background: #3e322d; border: 2px solid #2c2520;
-            padding: 1px; display: flex; align-items: center; margin-top: 2px;
+            width: 100%;
+            max-width: 112px;
+            height: 13px;
+            background: #3e322d;
+            border: 2px solid #2c2520;
+            border-radius: 999px;
+            padding: 1.5px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
         }
-        .pixel-health-fill { height: 100%; background: var(--color-success); width: 100%; transition: width 0.4s ease, background-color 0.4s ease; }
+        .pixel-health-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--color-success);
+            width: 100%;
+            transition: width 0.4s ease, background-color 0.4s ease;
+        }
         .pie-chart-box {
-            width: 42px; height: 42px; border-radius: 50%; border: 2px solid #2c2520; margin-top: 2px;
-            background: conic-gradient(var(--color-warning) 0% 33.3%, rgba(0,0,0,0.08) 33.3% 100%);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 2px solid #2c2520;
+            background: conic-gradient(var(--color-warning) 0% 50%, rgba(0, 0, 0, 0.08) 50% 100%);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
             transition: background 0.5s ease;
+            flex-shrink: 0;
         }
 
         /* ─── 主舞台與對話框 ─── */
@@ -92,7 +180,7 @@
             background: linear-gradient(135deg, rgba(255, 254, 250, 0.97) 0%, rgba(252, 246, 238, 0.98) 100%);
             border: 3px solid #2c2520; border-radius: 28px 12px 32px 16px;
             padding: 42px 32px 28px 32px; position: relative; display: flex; flex-direction: column;
-            justify-content: space-between; min-height: 450px; box-shadow: 0 24px 60px rgba(19,15,22,0.35);
+            justify-content: space-between; min-height: 450px; box-shadow: 0 24px 60px rgba(19, 15, 22, 0.35);
             transform: rotate(-0.3deg);
         }
         .dialogue-speaker {
@@ -105,7 +193,7 @@
         .inline-calendar-card {
             position: absolute; top: 18px; right: 22px; background: #fff; border: 2px solid #2c2520;
             border-radius: 10px; width: 54px; height: 58px; display: flex; flex-direction: column;
-            overflow: hidden; box-shadow: 0 6px 14px rgba(0,0,0,0.16); transform: rotate(2deg); z-index: 20;
+            overflow: hidden; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16); transform: rotate(2deg); z-index: 20;
         }
         .inline-calendar-card.flip-anim { animation: calendarFlip 0.55s cubic-bezier(0.25, 0.8, 0.25, 1.25); }
         @keyframes calendarFlip {
@@ -116,7 +204,7 @@
         .inline-calendar-top { background: #ef4444; height: 15px; border-bottom: 2px solid #2c2520; }
         .inline-calendar-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #f8fafc; font-weight: 900; line-height: 1.1; }
         .inline-calendar-prefix { font-size: 0.5rem; color: var(--color-muted); text-transform: uppercase; font-weight: 700; }
-        .inline-calendar-num { font-size: 1.1rem; color: #1e293b; }
+        .inline-calendar-num { font-size: 1.1rem; color: #1e293b; font-variant-numeric: tabular-nums; }
 
         .event-scene-banner {
             width: calc(100% - 70px);
@@ -162,7 +250,7 @@
             min-height: 190px; box-shadow: var(--shadow-game); transition: box-shadow 0.35s ease, border-color 0.35s ease;
         }
         .side-card.log-flash { border-color: #f59e0b; box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.45), var(--shadow-game); }
-        .side-card-title { font-size: 0.82rem; color: var(--color-muted); border-bottom: 1px solid rgba(62,50,45,0.12); padding-bottom: 8px; font-weight: 700; }
+        .side-card-title { font-size: 0.82rem; color: var(--color-muted); border-bottom: 1px solid rgba(62, 50, 45, 0.12); padding-bottom: 8px; font-weight: 700; }
 
         .bag-grid-container {
             display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-height: 170px; overflow-y: auto; padding: 2px;
@@ -179,9 +267,9 @@
         .item-tooltip {
             position: fixed; z-index: 9999; background: #2c2520; color: #f8fafc; border: 2px solid #be123c;
             padding: 12px 15px; border-radius: 12px; font-size: 0.84rem; max-width: 250px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4); pointer-events: none; opacity: 0; transition: opacity 0.15s ease; line-height: 1.6;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); pointer-events: none; opacity: 0; transition: opacity 0.15s ease; line-height: 1.6;
         }
-        .item-tooltip-title { font-weight: 700; color: #fbbf24; margin-bottom: 4px; border-bottom: 1px dashed rgba(255,255,255,0.2); padding-bottom: 4px; }
+        .item-tooltip-title { font-weight: 700; color: #fbbf24; margin-bottom: 4px; border-bottom: 1px dashed rgba(255, 255, 255, 0.2); padding-bottom: 4px; }
 
         .floating-indicator {
             position: fixed; z-index: 9999; font-weight: 900; font-size: 0.9rem;
@@ -233,7 +321,7 @@
             border-radius: 6px;
             background: linear-gradient(180deg, #e2e8f0 0%, #64748b 100%);
             border: 2px solid #1e293b;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.45);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
         }
 
         .desk-calendar-stack {
@@ -348,7 +436,7 @@
 
         body.dizzy-mode { animation: dizzyShake 3s infinite; }
         body.danger-border { border: 5px solid var(--color-danger); }
-        @keyframes dizzyShake { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(1px,-1px); } }
+        @keyframes dizzyShake { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1px, -1px); } }
 
         .btn-primary {
             background: linear-gradient(135deg, #f59e0b, #d97706); color: white; border: 3px solid #2c2520;
@@ -399,7 +487,7 @@
             border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
         }
         .ending-stat-label { font-size: 0.74rem; color: var(--color-muted); font-weight: 700; }
-        .ending-stat-val { font-size: 1.15rem; font-weight: 900; color: #1e293b; }
+        .ending-stat-val { font-size: 1.15rem; font-weight: 900; color: #1e293b; font-variant-numeric: tabular-nums; }
 
         .stats-pill-row {
             display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
@@ -420,7 +508,7 @@
         /* 無美編純文字參考文獻折疊區 */
         .ref-toggle-btn {
             background: transparent; border: none; color: #f8fafc;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.65);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
             font-size: 0.9rem; cursor: pointer; padding: 6px 2px; margin-top: 14px;
             text-decoration: underline; font-family: inherit; display: inline-block;
         }
@@ -432,11 +520,45 @@
         .ref-panel p { margin-bottom: 8px; padding-left: 24px; text-indent: -24px; }
         .ref-panel p:last-child { margin-bottom: 0; }
 
+        /* ─── 手機與窄螢幕舒適自適應排版 ─── */
         @media (max-width: 768px) {
-            .status-bar { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 14px 12px; }
-            .status-bar .status-item:last-child { grid-column: span 2; }
+            .game-container { padding: 12px; gap: 14px; }
+            .screen-panel { padding: 22px 18px; border-radius: 20px; }
+
+            /* 狀態欄改為「頂部橫幅 + 2x2 對稱卡片」，完全不擠壓 */
+            .status-bar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+                padding: 10px;
+                border-radius: 16px;
+            }
+            #statusPhaseItem {
+                grid-column: 1 / -1;
+                order: 1;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 12px;
+                gap: 8px;
+            }
+            #statusPhaseItem .status-body {
+                flex: 0 1 auto;
+                width: auto;
+                min-height: 0;
+                justify-content: flex-end;
+            }
+            #statusDayItem { order: 2; }
+            #statusSalaryItem { order: 3; }
+            #statusHealthItem { order: 4; }
+            #statusHoursItem { order: 5; }
+
+            .status-item { padding: 8px; gap: 5px; }
+            .status-label { font-size: 0.74rem; }
+            .status-value { font-size: 0.95rem; }
+            .pie-chart-box { width: 30px; height: 30px; }
+
             .main-stage { grid-template-columns: 1fr; gap: 16px; }
-            .dialogue-box { min-height: 440px; padding: 36px 18px 20px 18px; transform: none; }
+            .dialogue-box { min-height: 430px; padding: 36px 18px 20px 18px; transform: none; }
             .event-scene-banner { width: calc(100% - 52px); height: 116px; margin-bottom: 12px; }
             .dialogue-text { font-size: 0.98rem; line-height: 1.82; padding-right: 0; margin-top: 8px; }
             .inline-calendar-card { top: 8px; right: 14px; width: 42px; height: 46px; }
@@ -446,6 +568,15 @@
             .dialogue-speaker { left: 16px; font-size: 0.82rem; padding: 4px 14px; }
             .stats-pill-row { grid-template-columns: 1fr; }
             .desk-calendar-stack { height: 290px; }
+        }
+
+        /* 極窄螢幕（<= 380px）微調保護 */
+        @media (max-width: 380px) {
+            .status-bar { padding: 8px; gap: 6px; }
+            .status-item { padding: 7px 6px; }
+            .status-label { font-size: 0.7rem; letter-spacing: 0; }
+            .phase-pill { font-size: 0.78rem; padding: 2px 8px; }
+            .pixel-health-bar { max-width: 88px; height: 11px; }
         }
     </style>
 </head>
@@ -496,7 +627,7 @@
                 是人，是工具？更是工具人！──社工的勞動權益之路
             </h1>
             <p style="line-height: 1.9; color: var(--color-text); margin-bottom: 28px; text-align: justify; font-size: 1.0rem; letter-spacing: 0.4px;">
-                「哇！你是社工師ㄟ，你一定超有大愛、超有愛心的齁(*´˘`)💖」<br>
+                「哇！你是社工師ㄟ，你一定超有大愛、超有愛心的齁(´˘`)💖」<br>
                 只有日復一日喘不過氣的你，知道光靠苦撐與憤怒換不到真正的改變。<br><br>
                 這一個月將帶你直擊台灣社福現場，請運用你的知識守住專業尊嚴與勞動權益！
             </p>
@@ -508,7 +639,7 @@
             <h2 style="font-size: 1.25rem; margin-bottom: 18px; color: #b45309; font-weight: 900;">運用管理策略 🧭</h2>
             <div style="font-size: 0.94rem; line-height: 1.88; color: var(--color-text); display: flex; flex-direction: column; gap: 14px; margin-bottom: 26px;">
                 <p>1. <strong>【4 週節奏與日曆翻閱】</strong>：每週須挑戰主線與日常事件；非重要平日與週休二日將翻日曆帶過。</p>
-                <p>2. <strong>【工具箱】</strong>：每關提供 3 種策略，請善用社工管技巧化解壓迫，同時存證以作護身底牌。</p>
+                <p>2. <strong>【工具箱】</strong>：每關提供 3 種策略，請善用社工管理技巧化解壓迫，同時存證以作護身底牌。</p>
                 <p>3. <strong>【健康、工時與薪資】</strong>：健康度過低會觸發眩暈或過勞警報，合理的工時與健康才能長久走下去。</p>
             </div>
             <button class="btn-primary" onclick="startGame()">我明白了，打卡上班 💼</button>
@@ -516,26 +647,71 @@
 
         <!-- 遊戲主畫面 -->
         <div id="gamePlayScreen" class="hidden" style="display: flex; flex-direction: column; gap: 18px; width: 100%;">
+            <!-- 美化後頂部狀態列：自訂向量 SVG 圖示 + 手機防擠壓卡片排版 -->
             <div id="topStatusBar" class="status-bar">
                 <div id="statusPhaseItem" class="status-item">
-                    <span class="status-label">🧭 週期階段</span>
-                    <span id="phaseLabel" class="status-value" style="color: #b45309; font-size: 0.92rem;">第 1 週 · 薪資與工時</span>
+                    <div class="status-header">
+                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.5" stroke="#b45309" stroke-width="2.2"/>
+                            <polygon points="15.8,8.2 13.6,13.6 8.2,15.8 10.4,10.4" fill="#d97706"/>
+                        </svg>
+                        <span class="status-label">週期階段</span>
+                    </div>
+                    <div class="status-body">
+                        <span id="phaseLabel" class="phase-pill">第 1 週 · 薪資與工時</span>
+                    </div>
                 </div>
+
                 <div id="statusDayItem" class="status-item">
-                    <span class="status-label">📅 日程天數</span>
-                    <span id="dayLabel" class="status-value" style="font-size: 0.95rem;">第 1 天 / 28</span>
+                    <div class="status-header">
+                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <rect x="3" y="4.5" width="18" height="16.5" rx="3" stroke="#dc2626" stroke-width="2.2"/>
+                            <path d="M3 9.5H21" stroke="#dc2626" stroke-width="2.2"/>
+                            <path d="M8 2.5V6M16 2.5V6" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="status-label">日程天數</span>
+                    </div>
+                    <div class="status-body">
+                        <span id="dayLabel" class="status-value">第 1 天 / 28</span>
+                    </div>
                 </div>
+
                 <div id="statusHealthItem" class="status-item">
-                    <span class="status-label">❤️ 身心健康 (<span id="healthLabel">100%</span>)</span>
-                    <div class="pixel-health-bar"><div id="healthFill" class="pixel-health-fill"></div></div>
+                    <div class="status-header">
+                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <path d="M12 20.5C12 20.5 3.5 15.1 3.5 8.9C3.5 6.1 5.7 4 8.4 4C10.1 4 11.4 4.8 12 6C12.6 4.8 13.9 4 15.6 4C18.3 4 20.5 6.1 20.5 8.9C20.5 15.1 12 20.5 12 20.5Z" fill="#e11d48"/>
+                        </svg>
+                        <span class="status-label">身心健康 (<span id="healthLabel">100%</span>)</span>
+                    </div>
+                    <div class="status-body">
+                        <div class="pixel-health-bar"><div id="healthFill" class="pixel-health-fill"></div></div>
+                    </div>
                 </div>
+
                 <div id="statusHoursItem" class="status-item">
-                    <span class="status-label">⏳ 工作日均工時 (<span id="hoursLabel">8.0h</span>)</span>
-                    <div id="pieChart" class="pie-chart-box"></div>
+                    <div class="status-header">
+                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.5" stroke="#0284c7" stroke-width="2.2"/>
+                            <path d="M12 7V12L15.5 14" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="status-label">日均工時 (<span id="hoursLabel">8.0h</span>)</span>
+                    </div>
+                    <div class="status-body">
+                        <div id="pieChart" class="pie-chart-box"></div>
+                    </div>
                 </div>
+
                 <div id="statusSalaryItem" class="status-item">
-                    <span class="status-label">💰 實拿薪資</span>
-                    <span id="salaryLabel" class="status-value" style="font-size: 0.95rem;">$38,898</span>
+                    <div class="status-header">
+                        <svg class="status-svg-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.5" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/>
+                            <path d="M12 6.8V17.2M14.8 9.2C14.8 8.1 13.6 7.4 12 7.4C10.4 7.4 9.2 8.1 9.2 9.3C9.2 10.6 10.4 11.2 12 11.7C13.6 12.2 14.8 12.8 14.8 14.2C14.8 15.5 13.6 16.3 12 16.3C10.3 16.3 9.1 15.5 9.1 14.3" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="status-label">實拿薪資</span>
+                    </div>
+                    <div class="status-body">
+                        <span id="salaryLabel" class="status-value">$38,898</span>
+                    </div>
                 </div>
             </div>
 
@@ -572,7 +748,7 @@
         <!-- 結算畫面 -->
         <div id="endingScreen" class="screen-panel hidden" style="background: transparent; border: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 12px 0;">
             <div id="captureArea" class="ending-card-wrapper">
-                <div class="ending-kicker">SOCIAL WORK MANAGEMENT SIMULATION / 28 DAYS</div>
+                <div class="ending-kicker">SOCIAL WORK MANAGEMENT SIMULATION · 28 DAYS</div>
                 <div id="endingTitle" class="ending-title"></div>
                 <div id="endingVisual" class="ending-visual-banner"></div>
 
@@ -640,7 +816,7 @@
     <script>
         const SVG_NS = "http://www.w3.org/2000/svg";
 
-        // ─── 1. 遊戲狀態（4 週 = 28 天） ───
+        /* ─── 1. 遊戲狀態（4 週 = 28 天） ─── */
         let state = {
             currentDay: 1,
             health: 100,
@@ -659,7 +835,7 @@
         let currentFullText = "";
         let currentTypeCallback = null;
 
-        // ─── 2. 管理策略與證據道具圖鑑 ───
+        /* ─── 2. 管理策略與證據道具圖鑑 ─── */
         const itemDatabase = {
             "財務風險轉譯": {
                 title: "💡 策略：財務風險轉譯",
@@ -688,7 +864,7 @@
             },
             "安全管理與網絡協作": {
                 title: "🛡️ 策略：安全管理 SOP",
-                desc: "高危機現場啟動雙人/警消跨網絡協作，落實機構照顧責任。",
+                desc: "高危機現場啟動雙人警消跨網絡協作，落實機構照顧責任。",
                 icon: `data:image/svg+xml;utf8,<svg xmlns='${SVG_NS}' viewBox='0 0 24 24' fill='%23dc2626'><path d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z'/></svg>`
             },
             "督導功能啟動術": {
@@ -717,11 +893,11 @@
             if (!state.items.includes(name)) state.items.push(name);
         }
 
-        // ─── 3. 內嵌 SVG 向量情境插畫庫 ───
+        /* ─── 3. 內嵌 SVG 向量情境插畫庫 ─── */
         function renderSceneSVG(themeKey) {
             const scenes = {
                 salary: `
-                    <svg viewBox="0 0 720 180" xmlns="${SVG_NS}">
+                    <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#fef3c7"/>
                         <circle cx="610" cy="36" r="95" fill="#f59e0b" fill-opacity="0.18"/>
                         <rect x="58" y="24" width="205" height="132" rx="12" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
@@ -737,7 +913,7 @@
                         <line x1="492" y1="122" x2="632" y2="122" stroke="#fca5a5" stroke-width="3" stroke-dasharray="6 4"/>
                     </svg>`,
                 clock: `
-                    <svg viewBox="0 0 720 180" xmlns="${SVG_NS}">
+                    <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#e0f2fe"/>
                         <circle cx="135" cy="90" r="52" fill="#ffffff" stroke="#2c221e" stroke-width="3.5"/>
                         <line x1="135" y1="90" x2="135" y2="54" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
@@ -751,7 +927,7 @@
                         <text x="565" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#f8fafc">負荷排序與補休</text>
                     </svg>`,
                 crisis: `
-                    <svg viewBox="0 0 720 180" xmlns="${SVG_NS}">
+                    <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#fee2e2"/>
                         <rect x="85" y="32" width="130" height="116" rx="12" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
                         <rect x="175" y="86" width="14" height="14" rx="7" fill="#2c221e"/>
@@ -762,7 +938,7 @@
                         <text x="560" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#2c221e">安全 SOP 與網絡協作</text>
                     </svg>`,
                 media: `
-                    <svg viewBox="0 0 720 180" xmlns="${SVG_NS}">
+                    <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#ede9fe"/>
                         <rect x="90" y="34" width="210" height="112" rx="16" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
                         <text x="195" y="76" text-anchor="middle" font-size="18" font-weight="900" fill="#5b21b6">組織責信檢視</text>
@@ -773,7 +949,7 @@
                         <text x="587" y="96" text-anchor="middle" font-size="17" font-weight="900" fill="#7c3aed">工會與紀錄</text>
                     </svg>`,
                 justice: `
-                    <svg viewBox="0 0 720 180" xmlns="${SVG_NS}">
+                    <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#dcfce7"/>
                         <line x1="210" y1="40" x2="210" y2="142" stroke="#2c221e" stroke-width="4"/>
                         <line x1="165" y1="142" x2="255" y2="142" stroke="#2c221e" stroke-width="4"/>
@@ -785,7 +961,7 @@
                         <text x="502" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">專業管理 × 權益保障</text>
                     </svg>`,
                 daily: `
-                    <svg viewBox="0 0 720 180" xmlns="${SVG_NS}">
+                    <svg width="720" height="180" viewBox="0 0 720 180" xmlns="${SVG_NS}">
                         <rect width="720" height="180" fill="#f1f5f9"/>
                         <rect x="110" y="38" width="500" height="104" rx="18" fill="#ffffff" stroke="#2c221e" stroke-width="3"/>
                         <text x="360" y="82" text-anchor="middle" font-size="20" font-weight="900" fill="#1e293b">每週日常重心配置</text>
@@ -795,7 +971,7 @@
             return scenes[themeKey] || scenes.daily;
         }
 
-        // ─── 4. 4 週（28 天）主線情境 ───
+        /* ─── 4. 4 週（28 天）主線情境 ─── */
         const weeklyMajorEvents = {
             1: {
                 phase: "第 1 週 · 薪資與工時",
@@ -826,7 +1002,7 @@
                     {
                         text: "直接翻臉拒絕：當場表態要檢舉，保住薪資但隔天被塞入棘手舊案",
                         resolve: (e) => {
-                            state.avgHours += 1.5;
+                            state.avgHours = Number((state.avgHours + 1.5).toFixed(1));
                             state.health -= 10;
                             floatText("工作日均工時 +1.5h", "warn", e);
                             pushLog("正面衝突保住薪資，但後續被指派較多高耗能舊案。");
@@ -854,7 +1030,7 @@
                     {
                         text: "結構化模板＋報備補休：用重點摘要模板加快進度，正式申請 1 小時補休並排休",
                         resolve: (e) => {
-                            state.avgHours += 0.2;
+                            state.avgHours = Number((state.avgHours + 0.2).toFixed(1));
                             state.compHours += 1;
                             state.health -= 3;
                             addItemUnique("負荷透明化");
@@ -866,7 +1042,7 @@
                     {
                         text: "配合刷卡＋留存軌跡：先刷卡但拍下關機時間與存檔畫面留底",
                         resolve: (e) => {
-                            state.avgHours += 1.5;
+                            state.avgHours = Number((state.avgHours + 1.5).toFixed(1));
                             state.health -= 8;
                             addItemUnique("隱形工時紀錄");
                             floatText("留存隱形工時紀錄", "warn", e);
@@ -894,7 +1070,7 @@
                         }
                     },
                     {
-                        text: "啟動督導支持與行政功能：請求調度備勤/救援支援，並安排事後減壓討論",
+                        text: "啟動督導支持與行政功能：請求調度備勤救援支援，並安排事後減壓討論",
                         resolve: (e) => {
                             state.health -= 2;
                             addItemUnique("督導功能啟動術");
@@ -906,7 +1082,7 @@
                     {
                         text: "警消會同出勤＋留存派工紀錄：依規協作處理後，留存夜間派工交辦紀錄",
                         resolve: (e) => {
-                            state.avgHours += 1.2;
+                            state.avgHours = Number((state.avgHours + 1.2).toFixed(1));
                             state.health -= 8;
                             addItemUnique("夜間違法派工紀錄");
                             floatText("留存夜間派工紀錄", "warn", e);
@@ -992,7 +1168,7 @@
             }
         };
 
-        // ─── 5. 每週 1 次的非重要日常選擇（共 4 次：第 2、8、15、22 天） ───
+        /* ─── 5. 每週 1 次的非重要日常選擇（共 4 次：第 2、8、15、22 天） ─── */
         const weeklyRoutineDays = [2, 8, 15, 22];
 
         const routinePrompts = [
@@ -1057,7 +1233,7 @@
             });
         }
 
-        // ─── 6. 連續日曆翻頁過場引擎（合併連續非互動日，單一持續遮罩不閃爍） ───
+        /* ─── 6. 連續日曆翻頁過場引擎（合併連續非互動日，單一持續遮罩不閃爍） ─── */
         const weekdayNotesByDay = {
             4: "依序完成個案訪視紀錄與跨單位聯繫，穩步推進進度。",
             5: "盤點本週服務量能與核銷單據，準備迎接週末。",
@@ -1077,6 +1253,7 @@
         let flipTimer = null;
         let isFlippingAnimating = false;
         let isCalendarSequenceActive = false;
+        let isPendingBurnoutClose = false;
 
         function isInteractiveDay(day) {
             return Boolean(weeklyMajorEvents[day]) || weeklyRoutineDays.includes(day);
@@ -1089,17 +1266,18 @@
                 const weekNum = Math.ceil(d / 7);
                 const dayInWeek = ((d - 1) % 7) + 1;
                 if (dayInWeek === 6) {
+                    const endDay = Math.min(28, d + 1);
                     steps.push({
                         dayStart: d,
-                        dayEnd: Math.min(28, d + 1),
+                        dayEnd: endDay,
                         weekNum,
                         isWeekend: true,
-                        bigLabel: `DAY ${String(d).padStart(2, '0')}–${String(Math.min(28, d + 1)).padStart(2, '0')}`,
+                        bigLabel: `DAY ${String(d).padStart(2, '0')}–${String(endDay).padStart(2, '0')}`,
                         tag: "週休二日",
                         note: "終於休假了！\n......\n又要週一了😭",
                         deltaText: "身心健康 +5%",
                         healthDelta: 5,
-                        logMsg: `第 ${weekNum} 週週末休假（第 ${d}、${Math.min(28, d + 1)} 天），身心健康恢復 +5%。`
+                        logMsg: `第 ${weekNum} 週週末休假（第 ${d}、${endDay} 天），身心健康恢復 +5%。`
                     });
                     d += 2;
                 } else {
@@ -1161,6 +1339,7 @@
             flipIndex = 0;
             isCalendarSequenceActive = true;
             isFlippingAnimating = false;
+            isPendingBurnoutClose = false;
 
             const overlay = document.getElementById('calendarFlipOverlay');
             const activePage = document.getElementById('calActivePage');
@@ -1184,6 +1363,7 @@
             overlay.classList.add('active');
 
             if (state.health <= 0) {
+                isPendingBurnoutClose = true;
                 clearTimeout(flipTimer);
                 flipTimer = setTimeout(() => closeCalendarFlipSequence("burnout"), 950);
                 return;
@@ -1204,6 +1384,10 @@
         function advanceCalendarFlipManual() {
             if (!isCalendarSequenceActive || isFlippingAnimating) return;
             clearTimeout(flipTimer);
+            if (isPendingBurnoutClose) {
+                closeCalendarFlipSequence("burnout");
+                return;
+            }
             performSingleCalendarTear();
         }
 
@@ -1246,6 +1430,7 @@
                 isFlippingAnimating = false;
 
                 if (state.health <= 0) {
+                    isPendingBurnoutClose = true;
                     clearTimeout(flipTimer);
                     flipTimer = setTimeout(() => closeCalendarFlipSequence("burnout"), 900);
                     return;
@@ -1259,6 +1444,7 @@
             clearTimeout(flipTimer);
             isCalendarSequenceActive = false;
             isFlippingAnimating = false;
+            isPendingBurnoutClose = false;
 
             const overlay = document.getElementById('calendarFlipOverlay');
             const activePage = document.getElementById('calActivePage');
@@ -1284,7 +1470,7 @@
             }
         }
 
-        // ─── 7. 流程控制與畫面更新 ───
+        /* ─── 7. 流程控制與畫面更新 ─── */
         function setGlobalBackground(bgClass) {
             const bgLayer = document.getElementById('gameBgLayer');
             if (!bgLayer) return;
@@ -1447,14 +1633,27 @@
         const tooltipEl = document.createElement('div');
         tooltipEl.className = 'item-tooltip';
         document.body.appendChild(tooltipEl);
+
+        function showTooltipAt(info, clientX, clientY) {
+            tooltipEl.innerHTML = `<div class="item-tooltip-title">${info.title}</div><div>${info.desc}</div>`;
+            tooltipEl.style.left = Math.min(clientX + 14, window.innerWidth - 265) + "px";
+            tooltipEl.style.top = Math.min(clientY + 14, window.innerHeight - 120) + "px";
+            tooltipEl.style.opacity = 1;
+        }
+
         document.addEventListener('mousemove', (e) => {
             if (tooltipEl.style.opacity === "1") {
                 tooltipEl.style.left = Math.min(e.clientX + 14, window.innerWidth - 265) + "px";
-                tooltipEl.style.top = (e.clientY + 14) + "px";
+                tooltipEl.style.top = Math.min(e.clientY + 14, window.innerHeight - 120) + "px";
             }
         });
 
+        document.addEventListener('click', () => {
+            tooltipEl.style.opacity = 0;
+        });
+
         function updateStatus() {
+            state.health = Math.max(0, Math.min(100, state.health));
             document.getElementById('dayLabel').innerText = `第 ${Math.min(28, state.currentDay)} 天 / 28`;
             document.getElementById('healthLabel').innerText = `${state.health}%`;
             document.getElementById('hoursLabel').innerText = `${state.avgHours.toFixed(1)}h`;
@@ -1463,7 +1662,7 @@
 
             const fill = document.getElementById('healthFill');
             if (fill) {
-                fill.style.width = `${Math.max(0, state.health)}%`;
+                fill.style.width = `${state.health}%`;
                 fill.style.backgroundColor = state.health < 35 ? '#ef4444' : (state.health < 65 ? '#f59e0b' : '#10b981');
             }
 
@@ -1471,7 +1670,7 @@
             const pie = document.getElementById('pieChart');
             if (pie) {
                 const col = state.avgHours > 10 ? '#ef4444' : (state.avgHours > 8.5 ? '#f59e0b' : '#10b981');
-                pie.style.background = `conic-gradient(${col} 0% ${pct}%, rgba(0,0,0,0.08) ${pct}% 100%)`;
+                pie.style.background = `conic-gradient(${col} 0% ${pct}%, rgba(0, 0, 0, 0.08) ${pct}% 100%)`;
             }
 
             const bag = document.getElementById('bagContent');
@@ -1489,13 +1688,12 @@
                         icon.className = 'bag-icon';
                         icon.style.backgroundImage = `url("${info.icon}")`;
                         slot.appendChild(icon);
-                        slot.onmouseenter = (ev) => {
-                            tooltipEl.innerHTML = `<div class="item-tooltip-title">${info.title}</div><div>${info.desc}</div>`;
-                            tooltipEl.style.left = Math.min(ev.clientX + 14, window.innerWidth - 265) + "px";
-                            tooltipEl.style.top = (ev.clientY + 14) + "px";
-                            tooltipEl.style.opacity = "1";
+                        slot.onmouseenter = (ev) => showTooltipAt(info, ev.clientX, ev.clientY);
+                        slot.onclick = (ev) => {
+                            ev.stopPropagation();
+                            showTooltipAt(info, ev.clientX, ev.clientY);
                         };
-                        slot.onmouseleave = () => { tooltipEl.style.opacity = "0"; };
+                        slot.onmouseleave = () => { tooltipEl.style.opacity = 0; };
                         bag.appendChild(slot);
                     });
                     const slots = Math.max(4, Math.ceil(state.items.length / 4) * 4);
@@ -1514,9 +1712,9 @@
             }
         }
 
-        // ─── 8. 結算畫面 ───
+        /* ─── 8. 結算畫面 ─── */
         function makeEndingBannerSVG(bg1, bg2, accent, badge, sub, emoji) {
-            return `<svg viewBox="0 0 720 200" xmlns="${SVG_NS}">
+            return `<svg width="720" height="200" viewBox="0 0 720 200" xmlns="${SVG_NS}">
                 <defs>
                     <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0%" stop-color="${bg1}"/>
@@ -1549,22 +1747,22 @@
             if (type === "reform") {
                 titleEl.innerText = "制度倡議與雙贏：推動管理的社工實踐者";
                 titleEl.className = "ending-title good";
-                visualEl.innerHTML = makeEndingBannerSVG("#10b981", "#047857", "#34d399", "SYSTEM ADVOCACY / 制度倡議", "以專業管理轉譯風險，建立永續工作規範", "🌱");
+                visualEl.innerHTML = makeEndingBannerSVG("#10b981", "#047857", "#34d399", "SYSTEM ADVOCACY · 制度倡議", "以專業管理轉譯風險，建立永續工作規範", "🌱");
                 quoteEl.innerText = "善用管理語言與制度倡議，讓專業尊嚴與組織運作找到可長久的平衡。";
             } else if (type === "good") {
                 titleEl.innerText = "依法維權與協作：穩健守護權益的行動者";
                 titleEl.className = "ending-title good";
-                visualEl.innerHTML = makeEndingBannerSVG("#0ea5e9", "#0369a1", "#7dd3fc", "RIGHTS & COALITION / 依法維權", "結合紀錄留存與工會支持，守住勞動底線", "⚖️");
+                visualEl.innerHTML = makeEndingBannerSVG("#0ea5e9", "#0369a1", "#7dd3fc", "RIGHTS & COALITION · 依法維權", "結合紀錄留存與工會支持，守住勞動底線", "⚖️");
                 quoteEl.innerText = "有界線、有紀錄、有夥伴，勞權爭取不必靠孤軍奮戰。";
             } else if (type === "compromise") {
                 titleEl.innerText = "務實調整與再出發：在現實中尋找下一步";
                 titleEl.className = "ending-title normal";
-                visualEl.innerHTML = makeEndingBannerSVG("#f59e0b", "#b45309", "#fcd34d", "PRAGMATIC STEP / 務實調整", "盤點自身承受度，為下一段職涯保留能量", "🧭");
+                visualEl.innerHTML = makeEndingBannerSVG("#f59e0b", "#b45309", "#fcd34d", "PRAGMATIC STEP · 務實調整", "盤點自身承受度，為下一段職涯保留能量", "🧭");
                 quoteEl.innerText = "每一次選擇都是對當下處境的回應，照顧好自己永遠是起點。";
             } else {
                 titleEl.innerText = "過勞警訊：高壓消耗下的喘息提醒";
                 titleEl.className = "ending-title bad";
-                visualEl.innerHTML = makeEndingBannerSVG("#ef4444", "#991b1b", "#fca5a5", "BURNOUT ALERT / 過勞警訊", "當負荷超出承載，及時停損與求助至關重要", "🚑");
+                visualEl.innerHTML = makeEndingBannerSVG("#ef4444", "#991b1b", "#fca5a5", "BURNOUT ALERT · 過勞警訊", "當負荷超出承載，及時停損與求助至關重要", "🚑");
                 quoteEl.innerText = "大愛不是無限透支，看見消耗界線才能走得更遠。";
             }
         }
